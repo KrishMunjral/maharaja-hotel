@@ -35,7 +35,7 @@ export function Location() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal className="space-y-6 lg:col-span-5">
-              <div className="border border-stone-border bg-paper p-7 sm:p-8 space-y-5">
+              <div className="rounded-2xl border border-stone-border bg-paper p-7 sm:p-8 space-y-5">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
                   <div>
@@ -101,7 +101,7 @@ export function Location() {
             </Reveal>
 
             <Reveal className="lg:col-span-7" delayMs={80}>
-              <div className="h-full min-h-[380px] overflow-hidden border border-stone-border bg-alabaster">
+              <div className="h-full min-h-[380px] overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
                 <iframe
                   title="Interactive Google Map of Maharaja Hotel, Suratgarh Road, Hardeep Colony, Sri Ganganagar"
                   src={HOTEL.mapsEmbedUrl}
@@ -123,7 +123,7 @@ export function Location() {
             Verified Nearby Landmarks
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-px border border-stone-border bg-stone-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-stone-border bg-stone-border sm:grid-cols-2 lg:grid-cols-4">
             {NEARBY_LANDMARKS.map((lm) => (
               <div key={lm.name} className="bg-paper p-7">
                 <p className="eyebrow tabular-nums">{lm.distance}</p>
@@ -133,7 +133,7 @@ export function Location() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-stone-border bg-paper p-6 sm:p-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-border bg-paper p-6 sm:p-8">
             <div>
               <p className="font-serif text-2xl text-espresso">Arriving soon? Let our desk assist.</p>
               <p className="mt-1 text-[14px] text-umber">

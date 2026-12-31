@@ -53,7 +53,7 @@ export function About() {
                 and visiting families.
               </p>
 
-              <div className="border border-stone-border bg-paper p-6 sm:p-7">
+              <div className="rounded-2xl border border-stone-border bg-paper p-6 sm:p-7">
                 <p className="eyebrow flex items-center gap-2 text-burgundy">
                   <Info className="h-4 w-4" aria-hidden="true" />
                   <span>Important Branch Distinction</span>
@@ -80,7 +80,7 @@ export function About() {
 
             <Reveal className="lg:col-span-6" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="overflow-hidden border border-stone-border bg-charcoal sm:col-span-2">
+                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal sm:col-span-2">
                   <img
                     src={assetUrl('images/exterior-facade.webp')}
                     alt="Daylight facade of Maharaja Hotel Sri Ganganagar along Suratgarh Road"
@@ -89,7 +89,7 @@ export function About() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-stone-border bg-charcoal">
+                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal">
                   <img
                     src={assetUrl('images/restaurant-hall.webp')}
                     alt="Restaurant dining area with carved jali screens and burgundy booths"
@@ -99,7 +99,7 @@ export function About() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-stone-border bg-charcoal">
+                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal">
                   <img
                     src={assetUrl('images/room-super-deluxe.webp')}
                     alt="Super Deluxe guest room interior at Maharaja Hotel Sri Ganganagar"
@@ -120,7 +120,7 @@ export function About() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="border border-stone-border bg-paper p-8">
+              <div className="rounded-2xl border border-stone-border bg-paper p-8">
                 <p className="eyebrow">Public Google Maps Snapshot</p>
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="font-serif text-5xl text-burgundy tabular-nums">

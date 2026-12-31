@@ -66,7 +66,7 @@ export function Dining() {
                 official Sri Ganganagar webpage.
               </p>
 
-              <div className="mt-7 border border-stone-border bg-alabaster p-5 text-[13px] leading-relaxed text-espresso">
+              <div className="mt-7 rounded-2xl border border-stone-border bg-alabaster p-5 text-[13px] leading-relaxed text-espresso">
                 <p className="flex items-center gap-2 font-medium text-burgundy">
                   <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Dining Hours &amp; Menu</span>
@@ -84,7 +84,7 @@ export function Dining() {
 
             <Reveal className="lg:col-span-7" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="overflow-hidden border border-stone-border bg-charcoal sm:col-span-2">
+                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal sm:col-span-2">
                   <img
                     src={assetUrl('images/restaurant-classic.webp')}
                     alt="Warmly illuminated dining tables and booth seating inside Maharaja Hotel restaurant"
@@ -94,7 +94,7 @@ export function Dining() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-stone-border bg-charcoal sm:col-span-2">
+                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal sm:col-span-2">
                   <img
                     src={assetUrl('images/restaurant-booth.webp')}
                     alt="Private group and family dining booth with dark leatherette banquettes and gold table runner"
@@ -116,7 +116,7 @@ export function Dining() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <Reveal className="lg:col-span-7 lg:order-2">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="overflow-hidden border border-[#F5F0E8]/15 sm:col-span-12">
+                <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-12">
                   <img
                     src={assetUrl('images/madira-bar-counter.webp')}
                     alt="Madira Bar illuminated counter and lounge area at Maharaja Hotel Sri Ganganagar"
@@ -126,7 +126,7 @@ export function Dining() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-[#F5F0E8]/15 sm:col-span-12">
+                <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-12">
                   <img
                     src={assetUrl('images/madira-bar-lounge.webp')}
                     alt="Curved wood armchairs and round tables inside Madira Bar lounge"
@@ -176,7 +176,7 @@ export function Dining() {
       {/* Editorial Honesty Note on Menu & Photography */}
       <section className="border-t border-stone-border bg-alabaster py-14">
         <div className="container-editorial">
-          <div className="flex items-start gap-3.5 border border-stone-border bg-paper p-6 sm:p-8 max-w-4xl">
+          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-paper p-6 sm:p-8 max-w-4xl">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
             <div className="text-[14px] leading-relaxed text-umber">
               <p className="font-medium text-espresso">No Fabricated Menus or Dish Photos</p>

@@ -64,7 +64,7 @@
   --rgb-brass-pale: 234 217 188;
 
   /* Component tokens */
-  --header-height: 5rem;
+  --header-height: 4rem;
   --focus-ring: var(--color-burgundy);
 }
 
@@ -133,19 +133,19 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] bg-burgundy px-6 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-burgundy px-6 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline-dark {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
   }
 
   .btn-outline-light {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#F5F0E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#F5F0E8] transition-colors duration-200 hover:border-[#F5F0E8]/70 hover:bg-[#F5F0E8]/10 active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#F5F0E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#F5F0E8] transition-colors duration-200 hover:border-[#F5F0E8]/70 hover:bg-[#F5F0E8]/10 active:scale-[0.99];
   }
 
   .btn-ivory {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] bg-ivory px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-ivory px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
   }
 
   .link-underline {
@@ -171,7 +171,7 @@
   }
 
   .field-input {
-    @apply min-h-[44px] w-full rounded-[2px] border border-stone-border bg-ivory/60 px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:bg-paper focus:outline-none;
+    @apply min-h-[44px] w-full rounded-xl border border-stone-border bg-ivory/60 px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:bg-paper focus:outline-none;
   }
 }
 

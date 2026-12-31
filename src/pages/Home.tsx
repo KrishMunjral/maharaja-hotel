@@ -26,14 +26,14 @@ import { Reveal } from '../components/Reveal';
 import { GoogleMapsIcon } from '../components/GoogleMapsIcon';
 
 const HOME_FACILITIES = [
-  { icon: Wifi, label: 'Free Wi-Fi', note: 'In rooms and public areas' },
-  { icon: Wind, label: 'Air-conditioned', note: 'Climate-controlled rooms' },
-  { icon: Car, label: 'Free parking', note: 'On-site guest parking' },
-  { icon: UtensilsCrossed, label: 'Restaurant', note: 'Family and group seating' },
-  { icon: Wine, label: 'Madira Bar', note: 'Dedicated lounge bar' },
-  { icon: Coffee, label: 'Free breakfast', note: 'Confirm plan inclusion' },
-  { icon: Clock, label: '24/7 room service', note: 'Round-the-clock service' },
-  { icon: Accessibility, label: 'Accessible entry', note: 'Ramp at front entrance' },
+  { icon: Wifi, label: 'Free Wi-Fi' },
+  { icon: Wind, label: 'Air-conditioned' },
+  { icon: Car, label: 'Free parking' },
+  { icon: UtensilsCrossed, label: 'Restaurant' },
+  { icon: Wine, label: 'Madira Bar' },
+  { icon: Coffee, label: 'Free breakfast' },
+  { icon: Clock, label: '24/7 room service' },
+  { icon: Accessibility, label: 'Accessible entry' },
 ] as const;
 
 export function Home() {
@@ -65,8 +65,8 @@ export function Home() {
 
   return (
     <div>
-      {/* 1. Hero */}
-      <section className="on-dark relative flex min-h-[640px] sm:min-h-[704px] lg:h-[min(100svh,840px)] flex-col justify-between overflow-hidden bg-charcoal text-[#F5F0E8] pt-20">
+      {/* 1. Hero — clean, zero description */}
+      <section className="on-dark relative flex min-h-[600px] sm:min-h-[660px] lg:h-[min(100svh,800px)] flex-col justify-between overflow-hidden bg-charcoal text-[#F5F0E8] pt-16">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <img
             src={assetUrl('images/room-suite-modern.webp')}
@@ -81,27 +81,23 @@ export function Home() {
           <div className="hero-scrim-vertical absolute inset-0" />
         </div>
 
-        <div className="container-editorial relative z-10 flex flex-1 flex-col justify-center py-12 sm:py-20 lg:py-24">
+        <div className="container-editorial relative z-10 flex flex-1 flex-col justify-center py-12 sm:py-20">
           <div className="max-w-2xl">
             <p className="hero-rise eyebrow-dark">
               Suratgarh Road (NH 62) · Sri Ganganagar
             </p>
-            <h1 className="hero-rise-delay-1 mt-4 font-serif text-[clamp(3rem,7.2vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+            <h1 className="hero-rise-delay-1 mt-4 font-serif text-[clamp(3.1rem,7.6vw,5.8rem)] font-medium leading-[1.01] tracking-[-0.02em] text-[#F5F0E8]">
               Maharaja Hotel
             </h1>
-            <p className="hero-rise-delay-2 mt-6 max-w-xl text-[16px] sm:text-[18px] leading-[1.65] text-[#D8CFC3]">
-              Air-conditioned rooms, an in-house restaurant, and Madira Bar in Hardeep Colony near
-              Shiv Circle — 3 km from Sri Ganganagar Junction Railway Station.
-            </p>
 
-            <div className="hero-rise-delay-3 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="hero-rise-delay-2 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link to="/contact" className="btn-ivory">
                 <span>Reservation inquiry</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
               <a href={HOTEL.phoneHref} className="btn-outline-light">
                 <Phone className="h-4 w-4 text-[#D8CFC3]" strokeWidth={1.5} aria-hidden="true" />
-                <span className="tabular-nums">Call {HOTEL.phoneDisplay}</span>
+                <span className="tabular-nums">{HOTEL.phoneDisplay}</span>
               </a>
             </div>
           </div>
@@ -127,7 +123,7 @@ export function Home() {
                   type="date"
                   value={quickCheckIn}
                   onChange={(e) => setQuickCheckIn(e.target.value)}
-                  className="min-h-[44px] w-full rounded-[2px] border border-[#F5F0E8]/20 bg-[#251F1C] px-3 text-[14px] text-[#F5F0E8] [color-scheme:dark] focus:border-brass-light focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#F5F0E8]/20 bg-[#251F1C] px-3.5 text-[14px] text-[#F5F0E8] [color-scheme:dark] focus:border-brass-light focus:outline-none"
                 />
               </div>
               <div className="lg:col-span-3">
@@ -142,7 +138,7 @@ export function Home() {
                   type="date"
                   value={quickCheckOut}
                   onChange={(e) => setQuickCheckOut(e.target.value)}
-                  className="min-h-[44px] w-full rounded-[2px] border border-[#F5F0E8]/20 bg-[#251F1C] px-3 text-[14px] text-[#F5F0E8] [color-scheme:dark] focus:border-brass-light focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#F5F0E8]/20 bg-[#251F1C] px-3.5 text-[14px] text-[#F5F0E8] [color-scheme:dark] focus:border-brass-light focus:outline-none"
                 />
               </div>
               <div className="lg:col-span-2">
@@ -156,7 +152,7 @@ export function Home() {
                   id="hero-adults"
                   value={quickAdults}
                   onChange={(e) => setQuickAdults(e.target.value)}
-                  className="min-h-[44px] w-full rounded-[2px] border border-[#F5F0E8]/20 bg-[#251F1C] px-3 text-[14px] text-[#F5F0E8] focus:border-brass-light focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#F5F0E8]/20 bg-[#251F1C] px-3.5 text-[14px] text-[#F5F0E8] focus:border-brass-light focus:outline-none"
                 >
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <option key={n} value={String(n)}>
@@ -176,7 +172,7 @@ export function Home() {
                   id="hero-room"
                   value={quickRoom}
                   onChange={(e) => setQuickRoom(e.target.value)}
-                  className="min-h-[44px] w-full rounded-[2px] border border-[#F5F0E8]/20 bg-[#251F1C] px-3 text-[14px] text-[#F5F0E8] focus:border-brass-light focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#F5F0E8]/20 bg-[#251F1C] px-3.5 text-[14px] text-[#F5F0E8] focus:border-brass-light focus:outline-none"
                 >
                   <option value="">Any category</option>
                   {ROOM_CATEGORIES.map((room) => (
@@ -197,15 +193,15 @@ export function Home() {
       </section>
 
       {/* 2. Verified property details strip */}
-      <section className="border-b border-stone-border bg-alabaster" aria-label="Verified hotel details">
+      <section className="border-b border-stone-border bg-alabaster" aria-label="Hotel contact details">
         <div className="container-editorial py-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:divide-x md:divide-stone-border">
             <div className="flex items-start gap-3 md:pr-6">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-umber" strokeWidth={1.5} aria-hidden="true" />
               <div>
                 <p className="text-[12px] font-medium text-umber">Address</p>
-                <p className="mt-1 text-[14px] leading-relaxed text-espresso">
-                  {HOTEL.streetAddress}, {HOTEL.city}, {HOTEL.state} {HOTEL.postalCode}
+                <p className="mt-1 text-[14px] text-espresso">
+                  {HOTEL.streetAddress}, {HOTEL.city} {HOTEL.postalCode}
                 </p>
               </div>
             </div>
@@ -213,33 +209,30 @@ export function Home() {
             <div className="flex items-start gap-3 md:px-6">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-umber" strokeWidth={1.5} aria-hidden="true" />
               <div>
-                <p className="text-[12px] font-medium text-umber">Front desk</p>
+                <p className="text-[12px] font-medium text-umber">Phone</p>
                 <a
                   href={HOTEL.phoneHref}
                   className="mt-1 inline-block text-[15px] font-medium tabular-nums text-espresso hover:text-burgundy transition-colors"
                 >
                   {HOTEL.phoneDisplay}
                 </a>
-                <p className="text-[12px] text-umber">Direct hotel telephone line</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 md:pl-6">
               <Star className="mt-0.5 h-4 w-4 shrink-0 text-umber" strokeWidth={1.5} aria-hidden="true" />
               <div>
-                <p className="text-[12px] font-medium text-umber">Google Maps listing</p>
-                <p className="mt-1 text-[14px] text-espresso tabular-nums">
-                  <span className="font-medium">{HOTEL.googleRating.score} / 5</span> ·{' '}
-                  {HOTEL.googleRating.reviewCount} reviews
-                </p>
+                <p className="text-[12px] font-medium text-umber">Google Maps</p>
                 <a
                   href={HOTEL.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-0.5 inline-flex items-center gap-1.5 text-[12px] text-burgundy underline underline-offset-4 hover:text-espresso transition-colors"
+                  className="mt-1 inline-flex items-center gap-1.5 text-[14px] font-medium tabular-nums text-espresso hover:text-burgundy transition-colors"
                 >
-                  <GoogleMapsIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>View listing ({HOTEL.googleRating.snapshotDate})</span>
+                  <GoogleMapsIcon className="h-3.5 w-3.5 shrink-0 text-umber" />
+                  <span>
+                    {HOTEL.googleRating.score} / 5 · {HOTEL.googleRating.reviewCount} reviews
+                  </span>
                 </a>
               </div>
             </div>
@@ -247,12 +240,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* 3. Property overview */}
+      {/* 3. Property overview — clean, no paragraph descriptions */}
       <section className="py-20 sm:py-24">
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
-              <div className="overflow-hidden border border-stone-border bg-alabaster">
+              <div className="overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
                 <img
                   src={assetUrl('images/exterior-elevation.webp')}
                   alt="Front elevation of Maharaja Hotel on Suratgarh Road, Hardeep Colony, Sri Ganganagar"
@@ -266,45 +259,32 @@ export function Home() {
 
             <Reveal className="lg:col-span-7" delayMs={80}>
               <p className="eyebrow">Hardeep Colony, Suratgarh Road</p>
-              <h2 className="mt-3 font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.015em] text-espresso">
-                Positioned along NH 62 for business stays and family journeys
+              <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.08] tracking-[-0.015em] text-espresso">
+                Sri Ganganagar, Rajasthan
               </h2>
-              <div className="mt-6 max-w-[60ch] space-y-4 text-[16px] leading-[1.7] text-umber">
-                <p>
-                  Set near Shiv Circle on Suratgarh Road, Maharaja Hotel serves travelers visiting
-                  Sri Ganganagar with straightforward highway access, air-conditioned rooms, and
-                  on-site dining.
-                </p>
-                <p>
-                  This site represents the <span className="font-medium text-espresso">Sri Ganganagar branch only</span> —
-                  kept distinct from sister Maharaja properties in Suratgarh. Amenities and location
-                  references come directly from the verified listing and official Sri Ganganagar
-                  page.
-                </p>
-              </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-6 border-t border-stone-border pt-6 sm:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-6 border-y border-stone-border py-7 sm:grid-cols-3">
                 <div>
                   <p className="font-serif text-3xl text-burgundy lining-nums tabular-nums">3 km</p>
-                  <p className="mt-1 text-[13px] text-umber">To Railway Junction</p>
+                  <p className="mt-1 text-[13px] text-umber">Railway Junction</p>
                 </div>
                 <div>
                   <p className="font-serif text-3xl text-burgundy lining-nums tabular-nums">9 min</p>
-                  <p className="mt-1 text-[13px] text-umber">Walk to Gauri Shankar Mandir</p>
+                  <p className="mt-1 text-[13px] text-umber">Gauri Shankar Mandir</p>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <p className="font-serif text-3xl text-burgundy lining-nums tabular-nums">NH 62</p>
-                  <p className="mt-1 text-[13px] text-umber">Suratgarh Road corridor</p>
+                  <p className="mt-1 text-[13px] text-umber">Suratgarh Road</p>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link to="/about" className="link-underline">
-                  <span>About Maharaja Hotel</span>
+                  <span>About us</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
                 <Link to="/location" className="link-underline text-umber hover:text-burgundy">
-                  <span>Location and landmarks</span>
+                  <span>Location</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </div>
@@ -315,7 +295,7 @@ export function Home() {
 
       <div className="jali-rule opacity-50" aria-hidden="true" />
 
-      {/* 4. Rooms & Suites featured 2-column split (balanced full bedroom photography) */}
+      {/* 4. Rooms & Suites */}
       <section className="border-b border-stone-border bg-alabaster py-20 sm:py-24">
         <div className="container-editorial">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -324,22 +304,18 @@ export function Home() {
               <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.12] text-espresso">
                 Rooms and suites
               </h2>
-              <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-umber">
-                Showing our two photographed bedroom categories. View all three categories —
-                including the Deluxe Room — on the rooms page.
-              </p>
             </Reveal>
             <Link to="/rooms" className="link-underline shrink-0 self-start md:self-auto">
-              <span>View all 3 room categories</span>
+              <span>View all rooms</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
             {featuredRooms.map((room, i) => (
               <Reveal key={room.id} delayMs={i * 60} className="flex">
-                <article className="flex w-full flex-col border border-stone-border bg-paper transition-colors duration-200 hover:border-espresso/30">
-                  <div className="overflow-hidden bg-charcoal">
+                <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-stone-border bg-paper p-3 transition-colors duration-200 hover:border-espresso/30">
+                  <div className="overflow-hidden rounded-xl bg-charcoal">
                     <img
                       src={room.image}
                       alt={room.imageAlt}
@@ -351,25 +327,21 @@ export function Home() {
                       }`}
                     />
                   </div>
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <p className="text-[13px] font-medium text-brass-text tabular-nums">
-                      {room.code} · {room.subtitle}
-                    </p>
-                    <h3 className="mt-2 font-serif text-[30px] leading-snug text-espresso">
-                      {room.name}
-                    </h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-[1.65] text-umber">
-                      {room.description}
-                    </p>
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-stone-border pt-5">
-                      <span className="text-[13px] text-umber">{room.tariffNote}</span>
-                      <Link
-                        to={`/contact?room=${encodeURIComponent(room.name)}`}
-                        className="btn-outline-dark"
-                      >
-                        Inquire for {room.name}
-                      </Link>
+                  <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-2 pt-5">
+                    <div>
+                      <p className="text-[12px] font-medium text-brass-text tabular-nums">
+                        {room.code}
+                      </p>
+                      <h3 className="font-serif text-[28px] leading-tight text-espresso">
+                        {room.name}
+                      </h3>
                     </div>
+                    <Link
+                      to={`/contact?room=${encodeURIComponent(room.name)}`}
+                      className="btn-outline-dark"
+                    >
+                      Inquire
+                    </Link>
                   </div>
                 </article>
               </Reveal>
@@ -383,23 +355,14 @@ export function Home() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
-              <p className="eyebrow-dark">In-house dining and lounge</p>
+              <p className="eyebrow-dark">Dining and lounge</p>
               <h2 className="mt-3 font-serif text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.1] text-[#F5F0E8]">
-                The Restaurant and Madira Bar
+                Restaurant &amp; Madira Bar
               </h2>
-              <p className="mt-5 text-[16px] leading-[1.7] text-[#D8CFC3]">
-                Gather beneath crescent cove lighting beside carved jali screens in the main
-                restaurant, book a quiet booth for family dinners, or visit the dedicated{' '}
-                <span className="font-medium text-[#F5F0E8]">Madira Bar</span> downstairs.
-              </p>
-              <p className="mt-4 text-[14px] leading-relaxed text-[#B8ABA0]">
-                Operating hours and current menu items are confirmed directly with reception prior
-                to your visit.
-              </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/dining" className="btn-ivory">
-                  <span>Explore dining and bar</span>
+                  <span>Explore dining</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
                 <Link to="/contact?inquiry=dining" className="btn-outline-light">
@@ -410,7 +373,7 @@ export function Home() {
 
             <Reveal className="lg:col-span-7" delayMs={80}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="overflow-hidden border border-[#F5F0E8]/15 sm:col-span-12">
+                <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-12">
                   <img
                     src={assetUrl('images/restaurant-hall.webp')}
                     alt="Maharaja Hotel restaurant featuring burgundy velvet booths, carved white jali screens, and warm crescent ceiling lighting"
@@ -420,7 +383,7 @@ export function Home() {
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-[#F5F0E8]/15 sm:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-6">
                   <img
                     src={assetUrl('images/restaurant-booth.webp')}
                     alt="Private family dining alcove with espresso leatherette seating and gold table runner"
@@ -430,7 +393,7 @@ export function Home() {
                     className="aspect-[3/2] w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden border border-[#F5F0E8]/15 sm:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-6">
                   <img
                     src={assetUrl('images/madira-bar-counter.webp')}
                     alt="Illuminated crimson bar counter and seating lounge inside Madira Bar"
@@ -446,35 +409,28 @@ export function Home() {
         </div>
       </section>
 
-      {/* 6. Verified guest amenities */}
+      {/* 6. Amenities */}
       <section className="py-20 sm:py-24">
         <div className="container-editorial">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <Reveal>
-              <p className="eyebrow">Facilities and services</p>
+              <p className="eyebrow">Facilities</p>
               <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.12] text-espresso">
-                Verified guest amenities
+                Amenities
               </h2>
-              <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-umber">
-                Only services confirmed on the Sri Ganganagar Google Maps listing or official
-                property page are listed here.
-              </p>
             </Reveal>
             <Link to="/facilities" className="link-underline shrink-0 self-start md:self-auto">
-              <span>View full facilities</span>
+              <span>View all</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 border-l border-t border-stone-border md:grid-cols-4">
-            {HOME_FACILITIES.map(({ icon: Icon, label, note }, idx) => (
-              <Reveal key={label} delayMs={idx * 30}>
-                <div className="flex h-full flex-col border-b border-r border-stone-border bg-paper p-6 transition-colors duration-200 hover:bg-alabaster/70">
-                  <Icon className="h-[18px] w-[18px] text-umber" strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="mt-4 font-serif text-[22px] leading-snug text-espresso">
-                    {label}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-umber">{note}</p>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {HOME_FACILITIES.map(({ icon: Icon, label }, idx) => (
+              <Reveal key={label} delayMs={idx * 25}>
+                <div className="flex items-center gap-3.5 rounded-2xl border border-stone-border bg-paper p-5 transition-colors duration-200 hover:bg-alabaster/70">
+                  <Icon className="h-[18px] w-[18px] shrink-0 text-umber" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="font-serif text-[21px] leading-snug text-espresso">{label}</span>
                 </div>
               </Reveal>
             ))}
@@ -482,7 +438,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 7. Property gallery preview */}
+      {/* 7. Gallery preview */}
       <section className="border-y border-stone-border bg-alabaster py-20 sm:py-24">
         <div className="container-editorial">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -493,16 +449,16 @@ export function Home() {
               </h2>
             </Reveal>
             <Link to="/gallery" className="link-underline shrink-0 self-start md:self-auto">
-              <span>Open fullscreen gallery</span>
+              <span>Open gallery</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
             {featuredGallery[0] && (
               <Link
                 to="/gallery"
-                className="overflow-hidden border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-7"
+                className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-7"
               >
                 <img
                   src={featuredGallery[0].src}
@@ -517,7 +473,7 @@ export function Home() {
             {featuredGallery[1] && (
               <Link
                 to="/gallery"
-                className="overflow-hidden border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-5"
+                className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-5"
               >
                 <img
                   src={featuredGallery[1].src}
@@ -533,7 +489,7 @@ export function Home() {
               <Link
                 key={item.id}
                 to="/gallery"
-                className="overflow-hidden border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-4"
+                className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-4"
               >
                 <img
                   src={item.src}
@@ -549,20 +505,15 @@ export function Home() {
         </div>
       </section>
 
-      {/* 8. Location overview */}
+      {/* 8. Location */}
       <section className="py-20 sm:py-24">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-5">
               <p className="eyebrow">Location</p>
               <h2 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.12] text-espresso">
-                Direct access off Suratgarh Road
+                Suratgarh Road, Hardeep Colony
               </h2>
-              <p className="mt-4 text-[15px] leading-[1.7] text-umber">
-                {HOTEL.fullAddress}
-                <br />
-                <span className="text-[13px]">{HOTEL.landmarkNote}</span>
-              </p>
 
               <ul className="mt-8 divide-y divide-stone-border border-y border-stone-border">
                 {NEARBY_LANDMARKS.map((lm) => (
@@ -586,13 +537,13 @@ export function Home() {
                   <span>Get directions</span>
                 </a>
                 <Link to="/location" className="btn-outline-dark">
-                  Full location guide
+                  Location guide
                 </Link>
               </div>
             </Reveal>
 
             <Reveal className="lg:col-span-7" delayMs={80}>
-              <div className="overflow-hidden border border-stone-border bg-alabaster">
+              <div className="overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
                 <iframe
                   title="Google Maps location for Maharaja Hotel, Suratgarh Road, Hardeep Colony, Sri Ganganagar"
                   src={HOTEL.mapsEmbedUrl}
@@ -606,27 +557,16 @@ export function Home() {
         </div>
       </section>
 
-      {/* 9. Direct reservation callout */}
+      {/* 9. Reservation CTA */}
       <section className="on-dark bg-burgundy py-20 text-[#F5F0E8]">
         <div className="container-editorial text-center">
-          <p className="eyebrow-dark">Direct front desk inquiries</p>
+          <p className="eyebrow-dark">Direct inquiries</p>
           <h2 className="mx-auto mt-3 max-w-2xl font-serif text-[clamp(2.2rem,4.2vw,3.4rem)] leading-[1.1] text-[#F5F0E8]">
-            Planning a stay in Sri Ganganagar?
+            Plan your stay
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[16px] leading-[1.7] text-[#F5F0E8]/90">
-            Speak directly with our team at{' '}
-            <a
-              href={HOTEL.phoneHref}
-              className="font-medium tabular-nums underline decoration-brass-light underline-offset-4 hover:text-brass-light"
-            >
-              {HOTEL.phoneDisplay}
-            </a>{' '}
-            or send a reservation inquiry online. All room rates and bookings are confirmed directly
-            by Maharaja Hotel.
-          </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/contact" className="btn-ivory">
-              <span>Send reservation inquiry</span>
+              <span>Reservation inquiry</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
             <a href={HOTEL.phoneHref} className="btn-outline-light">

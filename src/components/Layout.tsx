@@ -5,29 +5,60 @@ import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { HOTEL, NAV_LINKS } from '../data/hotelData';
 import { BrandMark } from './BrandMark';
 import { GoogleMapsIcon } from './GoogleMapsIcon';
-import { ScrollProgress } from './ScrollProgress';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
+    setHeaderHidden(false);
+    lastScrollYRef.current = 0;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const currentY = Math.max(0, window.scrollY);
+      const prevY = lastScrollYRef.current;
+      const delta = currentY - prevY;
+
+      setScrolled(currentY > 40);
+
+      if (currentY <= 72) {
+        setHeaderHidden(false);
+      } else if (delta > 6 && !menuOpen) {
+        setHeaderHidden(true);
+      } else if (delta < -4) {
+        setHeaderHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (menuOpen) {
+      setHeaderHidden(false);
       document.body.style.overflow = 'hidden';
       closeBtnRef.current?.focus({ preventScroll: true });
     } else {
@@ -50,26 +81,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-espresso">
-      <ScrollProgress />
-
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[2px] focus:bg-burgundy focus:px-5 focus:py-3 focus:text-[14px] focus:font-medium focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-burgundy focus:px-5 focus:py-3 focus:text-[14px] focus:font-medium focus:text-paper"
       >
         Skip to main content
       </a>
 
       <header
+        onFocusCapture={() => setHeaderHidden(false)}
         className={`${
           isHome ? 'fixed' : 'sticky'
-        } left-0 right-0 top-0 z-40 transition-colors duration-300 ${
+        } left-0 right-0 top-0 z-40 transition-[transform,background-color,border-color,color] duration-300 ease-editorial ${
+          headerHidden ? '-translate-y-full' : 'translate-y-0'
+        } ${
           overHero
             ? 'on-dark border-b border-[#F5F0E8]/15 bg-charcoal/55 text-[#F5F0E8] backdrop-blur-[6px]'
             : 'border-b border-stone-border bg-ivory/95 text-espresso backdrop-blur-[6px]'
         }`}
       >
         <div className="container-editorial">
-          <div className="flex h-20 items-center justify-between gap-4">
+          <div className="flex h-16 items-center justify-between gap-4">
             <Link
               to="/"
               className="inline-flex min-h-[44px] items-center shrink-0 focus-visible:outline-offset-4"
@@ -102,7 +134,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className={`absolute bottom-2 left-0 right-0 h-[1.5px] ${
+                          className={`absolute bottom-2 left-0 right-0 h-[1.5px] rounded-full ${
                             overHero ? 'bg-brass-light' : 'bg-burgundy'
                           }`}
                         />
@@ -131,7 +163,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
               <Link
                 to="/contact"
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-[2px] px-5 py-2 text-[14px] font-medium whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-[40px] items-center justify-center rounded-xl px-5 py-2 text-[14px] font-medium whitespace-nowrap transition-colors ${
                   overHero
                     ? 'bg-ivory text-espresso hover:bg-brass-pale'
                     : 'bg-burgundy text-paper hover:bg-burgundy-dark'
@@ -147,7 +179,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={menuOpen}
               aria-controls="mobile-drawer"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className={`xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors ${
+              className={`xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                 overHero
                   ? 'border-[#F5F0E8]/30 text-[#F5F0E8] hover:border-brass-light hover:text-brass-light'
                   : 'border-stone-border text-espresso hover:border-burgundy hover:text-burgundy'
@@ -159,7 +191,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* Full-screen Mobile / Tablet Navigation Drawer (portaled to body) */}
+      {/* Full-screen Mobile / Tablet Navigation Drawer */}
       {menuOpen &&
         createPortal(
           <div
@@ -169,7 +201,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label="Site navigation"
             className="fixed inset-0 z-[70] flex flex-col bg-charcoal text-[#F5F0E8] on-dark xl:hidden"
           >
-            <div className="container-editorial flex h-20 shrink-0 items-center justify-between border-b border-[#F5F0E8]/15">
+            <div className="container-editorial flex h-16 shrink-0 items-center justify-between border-b border-[#F5F0E8]/15">
               <Link to="/" onClick={() => setMenuOpen(false)} className="inline-flex min-h-[44px] items-center">
                 <BrandMark inverted compact />
               </Link>
@@ -178,9 +210,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#F5F0E8]/30 text-[#F5F0E8] hover:border-brass-light hover:text-brass-light transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5F0E8]/30 text-[#F5F0E8] hover:border-brass-light hover:text-brass-light transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -199,7 +231,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       }
                     >
                       <span className="font-serif text-3xl font-normal">{link.label}</span>
-                      <span className="text-[11px] font-medium tracking-editorial text-[#C7BCB0] tabular-nums">
+                      <span className="text-[12px] font-medium text-[#B8ABA0] tabular-nums">
                         0{idx + 1}
                       </span>
                     </NavLink>
@@ -212,11 +244,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   href={HOTEL.phoneHref}
                   className="flex min-h-[48px] items-center gap-3 text-[15px] text-[#F5F0E8] tabular-nums"
                 >
-                  <Phone className="h-4 w-4 text-brass-light" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#D8CFC3]" strokeWidth={1.5} aria-hidden="true" />
                   <span>{HOTEL.phoneIntl}</span>
                 </a>
-                <p className="flex items-start gap-3 text-[13px] leading-relaxed text-[#C7BCB0]">
-                  <MapPin className="h-4 w-4 shrink-0 text-brass-light mt-0.5" aria-hidden="true" />
+                <p className="flex items-start gap-3 text-[13px] leading-relaxed text-[#B8ABA0]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#D8CFC3] mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>{HOTEL.fullAddress}</span>
                 </p>
                 <Link
@@ -224,7 +256,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setMenuOpen(false)}
                   className="btn-primary w-full mt-4"
                 >
-                  Reservation Inquiry
+                  Reservation inquiry
                 </Link>
               </div>
             </nav>
@@ -232,22 +264,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
           document.body
         )}
 
-      <main id="main-content" className="flex-1 pb-[68px] sm:pb-0">
+      <main id="main-content" className="flex-1">
         <div key={pathname} className="route-enter">
           {children}
         </div>
       </main>
 
-      <footer className="on-dark border-t border-brass/30 bg-charcoal text-[#F5F0E8] pb-[68px] sm:pb-0">
+      <footer className="on-dark border-t border-brass/30 bg-charcoal text-[#F5F0E8]">
         <div className="jali-rule opacity-60" aria-hidden="true" />
         <div className="container-editorial py-16 lg:py-20">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
               <BrandMark inverted />
-              <p className="max-w-sm text-[14px] leading-relaxed text-[#D8CFC3]">
-                Suratgarh Road (NH 62), Hardeep Colony near Shiv Circle, Sri Ganganagar. Distinct
-                property from sister branches in Suratgarh.
-              </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link to="/contact" className="btn-ivory px-5">
                   Send inquiry
@@ -306,51 +334,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                 </li>
               </ul>
-              <p className="pt-2 text-[12px] leading-relaxed text-[#B8ABA0]">
-                Plus Code: <span className="tabular-nums">{HOTEL.plusCode}</span>
-                <br />
-                Check-in and check-out timings confirmed directly by reception.
-              </p>
             </div>
           </div>
 
           <div className="mt-14 flex flex-col gap-3 border-t border-[#F5F0E8]/15 pt-6 text-[12px] text-[#B8ABA0] sm:flex-row sm:items-center sm:justify-between">
             <span>© {new Date().getFullYear()} Maharaja Hotel, Sri Ganganagar.</span>
-            <span>Concept wordmark and preview build; disputed details marked for owner review.</span>
+            <span className="tabular-nums">{HOTEL.plusCode}</span>
           </div>
         </div>
       </footer>
-
-      {/* Mobile Sticky Action Bar (Call / Map / Reserve) */}
-      <div
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#F5F0E8]/15 bg-charcoal text-[#F5F0E8] sm:hidden on-dark"
-        aria-label="Quick hotel actions"
-      >
-        <div className="grid grid-cols-3 divide-x divide-[#F5F0E8]/15">
-          <a
-            href={HOTEL.phoneHref}
-            className="flex min-h-[60px] flex-col items-center justify-center gap-1 text-[12px] font-medium hover:bg-charcoal-soft"
-          >
-            <Phone className="h-4 w-4 text-[#D8CFC3]" strokeWidth={1.5} aria-hidden="true" />
-            <span>Call</span>
-          </a>
-          <a
-            href={HOTEL.mapsDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[60px] flex-col items-center justify-center gap-1 text-[12px] font-medium hover:bg-charcoal-soft"
-          >
-            <GoogleMapsIcon className="h-4 w-4 text-[#D8CFC3]" />
-            <span>Map</span>
-          </a>
-          <Link
-            to="/contact"
-            className="flex min-h-[60px] flex-col items-center justify-center gap-1 bg-burgundy text-[12px] font-medium text-paper hover:bg-burgundy-light"
-          >
-            <span>Reserve</span>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }

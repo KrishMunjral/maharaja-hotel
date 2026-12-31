@@ -111,7 +111,7 @@ export function Gallery() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`inline-flex min-h-[44px] items-center gap-2 border px-5 py-2 text-[11px] font-medium uppercase tracking-wideLabel transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-5 py-2 text-[11px] font-medium uppercase tracking-wideLabel transition-colors ${
                     isSelected
                       ? 'border-burgundy bg-burgundy text-paper'
                       : 'border-stone-border bg-paper text-espresso hover:border-burgundy hover:text-burgundy'
@@ -145,7 +145,7 @@ export function Gallery() {
                     setSelectedIndex(idx);
                   }}
                   aria-label={`View fullscreen: ${item.title}`}
-                  className="group relative block w-full overflow-hidden border border-stone-border bg-charcoal text-left focus-visible:outline-offset-4"
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-stone-border bg-charcoal text-left focus-visible:outline-offset-4"
                 >
                   <img
                     src={item.src}
@@ -210,7 +210,7 @@ export function Gallery() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close fullscreen gallery viewer"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#F5F0E8]/30 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5F0E8]/30 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -226,7 +226,7 @@ export function Gallery() {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous photograph"
-                  className="absolute left-0 sm:left-2 z-10 inline-flex h-12 w-12 items-center justify-center border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
+                  className="absolute left-0 sm:left-2 z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -235,7 +235,7 @@ export function Gallery() {
               <img
                 src={selectedItem.src}
                 alt={selectedItem.alt}
-                className="max-h-[72vh] max-w-full object-contain border border-[#F5F0E8]/15"
+                className="max-h-[72vh] max-w-full rounded-xl object-contain border border-[#F5F0E8]/15"
               />
 
               {visibleItems.length > 1 && (
@@ -243,7 +243,7 @@ export function Gallery() {
                   type="button"
                   onClick={showNext}
                   aria-label="Next photograph"
-                  className="absolute right-0 sm:right-2 z-10 inline-flex h-12 w-12 items-center justify-center border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
+                  className="absolute right-0 sm:right-2 z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

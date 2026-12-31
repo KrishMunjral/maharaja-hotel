@@ -44,7 +44,7 @@ export function Rooms() {
                   className="grid grid-cols-1 items-center gap-10 border-b border-stone-border pb-20 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-14"
                 >
                   <div
-                    className={`overflow-hidden border border-stone-border bg-charcoal lg:col-span-6 ${
+                    className={`overflow-hidden rounded-2xl border border-stone-border bg-charcoal lg:col-span-6 ${
                       reversed ? 'lg:order-2' : ''
                     }`}
                   >
@@ -117,7 +117,7 @@ export function Rooms() {
       {/* Pricing & Policy Verification Transparency Note */}
       <section className="border-t border-stone-border bg-alabaster py-16">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 gap-6 border border-brass/35 bg-paper p-7 sm:p-9 md:grid-cols-12 md:items-start">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-brass/35 bg-paper p-7 sm:p-9 md:grid-cols-12 md:items-start">
             <div className="md:col-span-1">
               <AlertCircle className="h-6 w-6 text-burgundy" aria-hidden="true" />
             </div>

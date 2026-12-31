@@ -52,7 +52,7 @@ export function Facilities() {
                   <p className="mt-2 text-[14px] leading-relaxed text-umber">{category.subtitle}</p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-px border border-stone-border bg-stone-border sm:grid-cols-2 lg:col-span-8">
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-stone-border bg-stone-border sm:grid-cols-2 lg:col-span-8">
                   {category.items.map((item, itemIdx) => {
                     const isOddLast =
                       category.items.length % 2 === 1 && itemIdx === category.items.length - 1;
@@ -93,7 +93,7 @@ export function Facilities() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="border border-stone-border bg-paper p-7 sm:p-8 h-full">
+              <div className="rounded-2xl border border-stone-border bg-paper p-7 sm:p-8 h-full">
                 <p className="eyebrow flex items-center gap-2 text-umber">
                   <MinusCircle className="h-4 w-4 text-umber" aria-hidden="true" />
                   <span>Marked Unavailable on Maps</span>
@@ -120,7 +120,7 @@ export function Facilities() {
             </Reveal>
 
             <Reveal className="lg:col-span-7" delayMs={80}>
-              <div className="border border-brass/35 bg-paper p-7 sm:p-8 h-full">
+              <div className="rounded-2xl border border-brass/35 bg-paper p-7 sm:p-8 h-full">
                 <p className="eyebrow flex items-center gap-2 text-burgundy">
                   <AlertCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Owner Verification Queue</span>

@@ -207,7 +207,7 @@ export function Contact() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Contact Column */}
             <div className="space-y-6 lg:col-span-4">
-              <div className="border border-stone-border bg-alabaster p-7 space-y-6">
+              <div className="rounded-2xl border border-stone-border bg-alabaster p-7 space-y-6">
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
                   <div>
@@ -299,7 +299,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="overflow-hidden border border-stone-border bg-alabaster">
+              <div className="overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
                 <iframe
                   title="Map showing Maharaja Hotel Sri Ganganagar"
                   src={HOTEL.mapsEmbedUrl}
@@ -316,7 +316,7 @@ export function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="border border-brass bg-paper p-8 sm:p-10 space-y-5"
+                  className="rounded-2xl border border-brass bg-paper p-8 sm:p-10 space-y-5"
                 >
                   <CheckCircle2 className="h-9 w-9 text-burgundy" aria-hidden="true" />
                   <div>
@@ -373,7 +373,7 @@ export function Contact() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="border border-stone-border bg-paper p-6 sm:p-10 space-y-6"
+                  className="rounded-2xl border border-stone-border bg-paper p-6 sm:p-10 space-y-6"
                 >
                   {/* Honeypot anti-spam trap */}
                   <div className="hidden" aria-hidden="true">
@@ -392,7 +392,7 @@ export function Contact() {
                   {errorCount > 0 && (
                     <div
                       role="alert"
-                      className="flex items-start gap-3 border border-burgundy/40 bg-burgundy/5 p-4 text-[13px] text-burgundy"
+                      className="flex items-start gap-3 rounded-xl border border-burgundy/40 bg-burgundy/5 p-4 text-[13px] text-burgundy"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <div>
@@ -418,7 +418,7 @@ export function Contact() {
                         return (
                           <label
                             key={type}
-                            className={`flex min-h-[48px] cursor-pointer items-center gap-3 border px-4 py-3 text-[14px] transition-colors ${
+                            className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-[14px] transition-colors ${
                               selected
                                 ? 'border-burgundy bg-burgundy/5 text-burgundy font-medium'
                                 : 'border-stone-border bg-ivory/40 text-espresso hover:border-burgundy/50'
