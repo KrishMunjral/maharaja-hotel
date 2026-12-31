@@ -15,6 +15,7 @@ All photography in `public/images/` depicts the actual **Maharaja Hotel, Sri Gan
 | `restaurant-booth.webp` | Private family dining booth | Google Maps listing photo (`p6`) | Preview reference — request high-res owner original / permission before public launch |
 | `madira-bar-lounge.webp` | Madira Bar round tables & lounge seating | Google Maps listing photo (`m_extra3`) | Preview reference — request high-res owner original / permission before public launch |
 | `../og-share.jpg` | Open Graph social preview (1200×630) | Derived from `room-suite-modern.webp` | Replace with approved owner hero photo before launch |
+| `hero-courtyard.webp` | Hero editorial Rajasthani courtyard illustration (1344×756) | Original bespoke gouache-style artwork generated for this site | Original illustration — not a photograph of the hotel exterior |
 
 ## Excluded Media
 - Official subsite images with embedded `"Maharaja Hotel"` text watermark (`img1.jpg`, `img2.jpg`, `img3.jpg`, `img6.jpg`, `slide3.jpg`, `slide4.jpg`) were omitted in favor of cleaner, higher-resolution watermark-free frames of the same property.

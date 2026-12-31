@@ -2,41 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Three-Layer Design Token Architecture: Primitive -> Semantic -> Component */
+/* Three-Layer Design Token Architecture: Sunlit Parchment & Royal Garnet */
 :root {
   /* Primitive tokens */
-  --primitive-sand-50: #fffdf9;
-  --primitive-sand-100: #f8f4ee;
-  --primitive-sand-200: #efe9df;
-  --primitive-stone-300: #ddd4c7;
-  --primitive-stone-400: #b8aca0;
-  --primitive-ink-950: #1a1614;
-  --primitive-ink-900: #251f1c;
-  --primitive-ink-850: #211b17;
-  --primitive-ink-600: #564b43;
-  --primitive-ink-200: #f5f0e8;
-  --primitive-ink-300: #c7bcb0;
+  --primitive-parchment-50: #fffcf6;
+  --primitive-parchment-100: #fbf4e8;
+  --primitive-sandstone-200: #f4e8d4;
+  --primitive-stone-300: #dfd0b9;
+  --primitive-stone-400: #bfa98b;
+  --primitive-garnet-950: #3e111b;
+  --primitive-garnet-900: #4c1622;
+  --primitive-espresso-900: #241612;
+  --primitive-umber-600: #5c483d;
   --primitive-maroon-700: #6d1d2c;
-  --primitive-maroon-800: #4f131e;
-  --primitive-maroon-600: #8e293c;
-  --primitive-brass-500: #9f783c;
-  --primitive-brass-700: #7a5a28;
-  --primitive-brass-300: #d4b27a;
-  --primitive-brass-200: #ead9bc;
+  --primitive-maroon-800: #511420;
+  --primitive-maroon-600: #8a283a;
+  --primitive-brass-500: #b6893b;
+  --primitive-brass-700: #7a551c;
+  --primitive-brass-300: #dfc083;
+  --primitive-brass-200: #f0dfbe;
 
   /* Semantic tokens */
-  --color-ivory: var(--primitive-sand-100);
-  --color-alabaster: var(--primitive-sand-200);
-  --color-paper: var(--primitive-sand-50);
-  --color-charcoal: var(--primitive-ink-950);
-  --color-charcoal-soft: var(--primitive-ink-900);
+  --color-ivory: var(--primitive-parchment-100);
+  --color-alabaster: var(--primitive-sandstone-200);
+  --color-paper: var(--primitive-parchment-50);
+  --color-charcoal: var(--primitive-garnet-950);
+  --color-charcoal-soft: var(--primitive-garnet-900);
   --color-stone-border: var(--primitive-stone-300);
   --color-stone-muted: var(--primitive-stone-400);
-  --color-espresso: var(--primitive-ink-850);
-  --color-umber: var(--primitive-ink-600);
-  --color-on-dark: #f5f0e8;
-  --color-on-dark-secondary: #d8cfc3;
-  --color-on-dark-muted: #b8aba0;
+  --color-espresso: var(--primitive-espresso-900);
+  --color-umber: var(--primitive-umber-600);
+  --color-on-dark: #fbf4e8;
+  --color-on-dark-secondary: #eadcc8;
+  --color-on-dark-muted: #cbb6a0;
   --color-burgundy: var(--primitive-maroon-700);
   --color-burgundy-dark: var(--primitive-maroon-800);
   --color-burgundy-light: var(--primitive-maroon-600);
@@ -45,23 +43,23 @@
   --color-brass-light: var(--primitive-brass-300);
   --color-brass-pale: var(--primitive-brass-200);
 
-  /* RGB channels for Tailwind opacity modifiers (e.g. bg-ivory/95, border-espresso/30) */
-  --rgb-ivory: 248 244 238;
-  --rgb-alabaster: 239 233 223;
-  --rgb-paper: 255 253 249;
-  --rgb-charcoal: 26 22 20;
-  --rgb-charcoal-soft: 37 31 28;
-  --rgb-stone-border: 221 212 199;
-  --rgb-stone-muted: 184 172 160;
-  --rgb-espresso: 33 27 23;
-  --rgb-umber: 86 75 67;
+  /* RGB channels for Tailwind opacity modifiers */
+  --rgb-ivory: 251 244 232;
+  --rgb-alabaster: 244 232 212;
+  --rgb-paper: 255 252 246;
+  --rgb-charcoal: 62 17 27;
+  --rgb-charcoal-soft: 76 22 34;
+  --rgb-stone-border: 223 208 185;
+  --rgb-stone-muted: 191 169 139;
+  --rgb-espresso: 36 22 18;
+  --rgb-umber: 92 72 61;
   --rgb-burgundy: 109 29 44;
-  --rgb-burgundy-dark: 79 19 30;
-  --rgb-burgundy-light: 142 41 60;
-  --rgb-brass: 159 120 60;
-  --rgb-brass-text: 122 90 40;
-  --rgb-brass-light: 212 178 122;
-  --rgb-brass-pale: 234 217 188;
+  --rgb-burgundy-dark: 81 20 32;
+  --rgb-burgundy-light: 138 40 58;
+  --rgb-brass: 182 137 59;
+  --rgb-brass-text: 122 85 28;
+  --rgb-brass-light: 223 192 131;
+  --rgb-brass-pale: 240 223 190;
 
   /* Component tokens */
   --header-height: 4rem;
@@ -100,12 +98,12 @@
     text-wrap: pretty;
   }
 
-  /* WCAG 2.4.11 Focus Not Obscured (scoped to page content, not fixed headers/dialogs) */
+  /* WCAG 2.4.11 Focus Not Obscured */
   :target,
   main :focus,
   footer :focus {
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    scroll-margin-bottom: 4.5rem;
+    scroll-margin-bottom: 4rem;
   }
 
   :focus-visible {
@@ -125,27 +123,27 @@
   }
 
   .eyebrow {
-    @apply text-[13px] font-medium tracking-[0.01em] text-brass-text;
+    @apply text-[13px] font-medium tracking-[0.02em] text-brass-text;
   }
 
   .eyebrow-dark {
-    @apply text-[13px] font-medium tracking-[0.01em] text-brass-light;
+    @apply text-[13px] font-medium tracking-[0.02em] text-brass-light;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-burgundy px-6 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline-dark {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
   }
 
   .btn-outline-light {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#F5F0E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#F5F0E8] transition-colors duration-200 hover:border-[#F5F0E8]/70 hover:bg-[#F5F0E8]/10 active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#FBF4E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#FBF4E8] transition-colors duration-200 hover:border-[#FBF4E8]/75 hover:bg-[#FBF4E8]/10 active:scale-[0.99];
   }
 
   .btn-ivory {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-ivory px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ivory px-7 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
   }
 
   .link-underline {
@@ -171,81 +169,64 @@
   }
 
   .field-input {
-    @apply min-h-[44px] w-full rounded-xl border border-stone-border bg-ivory/60 px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:bg-paper focus:outline-none;
+    @apply min-h-[44px] w-full rounded-xl border border-stone-border bg-paper px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:outline-none;
   }
 }
 
-/* Subtle architectural jali divider inspired by the restaurant lattice screens */
-.jali-rule {
-  height: 10px;
-  width: 100%;
-  background-image: radial-gradient(circle at 5px 5px, rgba(159, 120, 60, 0.36) 1.2px, transparent 1.5px);
-  background-size: 16px 10px;
-}
-
-/* Rock-solid explicit CSS scrims (immune to Tailwind v3 opacity scale gaps) */
-.hero-scrim-main {
-  background: linear-gradient(
-    90deg,
-    rgba(20, 16, 14, 0.94) 0%,
-    rgba(20, 16, 14, 0.80) 44%,
-    rgba(20, 16, 14, 0.42) 78%,
-    rgba(20, 16, 14, 0.30) 100%
-  );
-}
-
-.hero-scrim-vertical {
+/* Soft bottom fade blending the custom hero illustration seamlessly into sunlit parchment */
+.hero-illustration-fade {
   background: linear-gradient(
     180deg,
-    rgba(20, 16, 14, 0.62) 0%,
-    rgba(20, 16, 14, 0.14) 38%,
-    rgba(20, 16, 14, 0.78) 100%
+    rgba(251, 244, 232, 0.16) 0%,
+    rgba(251, 244, 232, 0) 35%,
+    rgba(251, 244, 232, 0) 78%,
+    rgba(251, 244, 232, 0.92) 96%,
+    rgba(251, 244, 232, 1) 100%
   );
 }
 
 .dining-hero-scrim {
   background: linear-gradient(
     180deg,
-    rgba(20, 16, 14, 0.38) 0%,
-    rgba(20, 16, 14, 0.56) 45%,
-    rgba(20, 16, 14, 0.92) 100%
+    rgba(62, 17, 27, 0.38) 0%,
+    rgba(62, 17, 27, 0.56) 45%,
+    rgba(62, 17, 27, 0.92) 100%
   );
 }
 
 .gallery-hover-scrim {
   background: linear-gradient(
     180deg,
-    rgba(20, 16, 14, 0) 0%,
-    rgba(20, 16, 14, 0.38) 45%,
-    rgba(20, 16, 14, 0.90) 100%
+    rgba(62, 17, 27, 0) 0%,
+    rgba(62, 17, 27, 0.36) 45%,
+    rgba(62, 17, 27, 0.88) 100%
   );
 }
 
-/* Purposeful GPU-composited motion */
+/* Subtle architectural jali divider inspired by the restaurant lattice screens */
+.jali-rule {
+  height: 10px;
+  width: 100%;
+  background-image: radial-gradient(circle at 5px 5px, rgba(182, 137, 59, 0.38) 1.25px, transparent 1.6px);
+  background-size: 16px 10px;
+}
+
+/* Calm, purposeful GPU-composited motion */
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes heroScale {
-  from {
-    transform: scale(1.055);
-  }
-  to {
-    transform: scale(1);
   }
 }
 
 @keyframes routeFade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -253,50 +234,32 @@
   }
 }
 
-@keyframes ruleDraw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .hero-rise {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-rise-delay-1 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .hero-rise-delay-2 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .hero-rise-delay-3 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-}
-
-.hero-image-settle {
-  animation: heroScale 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-rule-draw {
-  transform-origin: left center;
-  animation: ruleDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 .route-enter {
-  animation: routeFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: routeFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-block {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-block.is-visible {
@@ -313,8 +276,6 @@
   .hero-rise-delay-1,
   .hero-rise-delay-2,
   .hero-rise-delay-3,
-  .hero-image-settle,
-  .hero-rule-draw,
   .route-enter {
     animation: none !important;
     opacity: 1 !important;
