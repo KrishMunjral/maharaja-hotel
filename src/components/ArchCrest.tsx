@@ -5,61 +5,51 @@ interface ArchCrestProps {
 }
 
 /**
- * Original geometric Rajasthani jharokha arch crest (audited 98/100 via
- * logo-design/scripts/svg_audit.py). Explicit intrinsic dimensions avoid
- * flex-column raster-scaling bugs in mobile WebViews.
+ * Original geometric Rajasthani jharokha arch crest flanked by CSS brass rules
+ * that unfold outward from center. Explicit intrinsic dimensions avoid
+ * WebView flex-column raster-scaling issues.
  */
 export function ArchCrest({
-  className = 'h-7 w-[75px]',
+  className = '',
   inverted = false,
   animate = true,
 }: ArchCrestProps) {
   const stroke = inverted ? '#DFC083' : '#7A551C';
+  const ruleColor = inverted ? 'bg-[#DFC083]/70' : 'bg-[#7A551C]/65';
+
   return (
-    <svg
-      width={256}
-      height={96}
-      viewBox="0 0 256 96"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <span
       aria-hidden="true"
-      className={`shrink-0 ${className} ${animate ? 'crest-fade' : ''}`}
+      className={`inline-flex items-center justify-center gap-3 ${animate ? 'crest-unfold' : ''} ${className}`}
     >
-      <line
-        x1="20"
-        y1="54"
-        x2="90"
-        y2="54"
-        stroke={stroke}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <line
-        x1="166"
-        y1="54"
-        x2="236"
-        y2="54"
-        stroke={stroke}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M104 64C104 42 116 32 128 20C140 32 152 42 152 64Z"
-        stroke={stroke}
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <circle cx="128" cy="48" r="5" fill={stroke} />
-      <circle cx="128" cy="11" r="4" fill={stroke} />
-      <line
-        x1="94"
-        y1="68"
-        x2="162"
-        y2="68"
-        stroke={stroke}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-    </svg>
+      <span className={`crest-rule-left h-[1.5px] w-8 sm:w-12 rounded-full ${ruleColor}`} />
+      <svg
+        width={40}
+        height={28}
+        viewBox="0 0 80 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="crest-emblem h-6 w-[34px] shrink-0"
+      >
+        <path
+          d="M18 46C18 28 29 18 40 8C51 18 62 28 62 46Z"
+          stroke={stroke}
+          strokeWidth="3.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="40" cy="31" r="4.2" fill={stroke} />
+        <circle cx="40" cy="3.5" r="2.8" fill={stroke} />
+        <line
+          x1="10"
+          y1="49"
+          x2="70"
+          y2="49"
+          stroke={stroke}
+          strokeWidth="3.8"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className={`crest-rule-right h-[1.5px] w-8 sm:w-12 rounded-full ${ruleColor}`} />
+    </span>
   );
 }

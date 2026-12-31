@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-
-type RevealVariant = 'up' | 'left' | 'right' | 'scale';
+import React, { useEffect, useRef } from 'react';
+import { prefersReducedMotion, revealElement, RevealVariant } from '../lib/motion';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -9,6 +8,11 @@ interface RevealProps {
   variant?: RevealVariant;
 }
 
+/**
+ * Scroll-triggered reveal backed by Web Animations API (fill: 'backwards').
+ * Content stays visible by default even if IntersectionObserver is delayed,
+ * and temporary compositor layers drop automatically once finished.
+ */
 export function Reveal({
   children,
   className = '',
@@ -16,19 +20,10 @@ export function Reveal({
   variant = 'up',
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
+    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
@@ -36,25 +31,21 @@ export function Reveal({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setVisible(true);
+            revealElement(el, variant, delayMs);
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -3% 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [variant, delayMs]);
 
   return (
-    <div
-      ref={ref}
-      className={`reveal-block reveal-${variant} ${visible ? 'is-visible' : ''} ${className}`}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

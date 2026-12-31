@@ -23,6 +23,7 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { ArchCrest } from '../components/ArchCrest';
 import { GoogleMapsIcon } from '../components/GoogleMapsIcon';
+import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 
 const HOME_FACILITIES = [
   { icon: Wifi, label: 'Free Wi-Fi' },
@@ -36,6 +37,8 @@ const HOME_FACILITIES = [
 ] as const;
 
 export function Home() {
+  const { openDrawer } = useInquiryDrawer();
+
   usePageMeta({
     title: 'Maharaja Hotel, Sri Ganganagar | Hotel on Suratgarh Road, Rajasthan',
     description:
@@ -46,8 +49,14 @@ export function Home() {
   return (
     <div>
       {/* 1. Original Illustrated Heritage Courtyard Hero */}
-      <section className="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] items-center justify-center overflow-hidden bg-ivory pt-16">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <section
+        id="hero-top"
+        className="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] items-center justify-center overflow-hidden bg-ivory pt-16"
+      >
+        <div
+          className="hero-parallax-wrap pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
           <img
             src={assetUrl('images/hero-courtyard.webp')}
             alt=""
@@ -57,7 +66,6 @@ export function Home() {
             decoding="sync"
             className="hero-drift h-full w-full object-cover object-bottom"
           />
-          {/* Subtle central cream cushion for legibility on narrow mobile screens */}
           <div
             className="absolute inset-0 sm:opacity-40"
             style={{
@@ -69,9 +77,7 @@ export function Home() {
         </div>
 
         <div className="container-editorial relative z-10 flex flex-col items-center py-12 text-center sm:py-16 lg:-mt-16">
-          <div className="hero-rise">
-            <ArchCrest className="mx-auto h-7 w-[75px] sm:h-8 sm:w-[85px]" />
-          </div>
+          <ArchCrest />
 
           <h1 className="hero-rise-delay-1 mt-4 font-serif text-[clamp(3.2rem,8vw,6.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-espresso">
             Maharaja Hotel
@@ -85,17 +91,21 @@ export function Home() {
             href={HOTEL.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hero-rise-delay-2 mt-3 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper/75 px-4 py-1.5 text-[14px] font-medium text-umber transition-colors hover:text-burgundy"
+            className="hero-rise-delay-2 mt-3 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper/80 px-4 py-1.5 text-[14px] font-medium text-umber transition-colors hover:text-burgundy"
           >
             <GoogleMapsIcon className="h-3.5 w-3.5 shrink-0 text-burgundy" />
             <span>Suratgarh Road, Sri Ganganagar</span>
           </a>
 
           <div className="hero-rise-delay-3 mt-7 flex flex-col items-center gap-3 sm:flex-row">
-            <Link to="/contact" className="btn-primary w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => openDrawer({ mode: 'stay' })}
+              className="btn-primary w-full sm:w-auto"
+            >
               <span>Reserve a stay</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
+              <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </button>
             <a href={HOTEL.phoneHref} className="btn-outline-dark w-full bg-paper/80 sm:w-auto">
               <Phone className="h-4 w-4 text-umber" strokeWidth={1.5} aria-hidden="true" />
               <span className="tabular-nums">{HOTEL.phoneDisplay}</span>
@@ -104,11 +114,14 @@ export function Home() {
         </div>
       </section>
 
-      {/* 2. Rooms & Suites */}
+      {/* Architectural Jali Lattice Frieze (scroll-linked horizontal weave) */}
+      <div className="jali-band" aria-hidden="true" />
+
+      {/* 2. Rooms & Suites — all 3 rooms inline */}
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-editorial">
-          <Reveal className="flex w-full flex-col items-center text-center">
-            <ArchCrest className="h-6 w-[64px]" />
+          <Reveal variant="up" className="flex w-full flex-col items-center text-center">
+            <ArchCrest />
             <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.2vw,3.4rem)] leading-[1.08] text-espresso">
               Rooms &amp; Suites
             </h2>
@@ -119,8 +132,8 @@ export function Home() {
 
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {ROOM_CATEGORIES.map((room, i) => (
-              <Reveal key={room.id} delayMs={i * 95} variant="scale" className="flex">
-                <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:-translate-y-1 hover:border-espresso/30 hover:shadow-[0_14px_34px_-18px_rgba(62,17,27,0.22)]">
+              <Reveal key={room.id} delayMs={i * 85} variant="card" className="flex">
+                <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:-translate-y-1.5 hover:border-espresso/30 hover:shadow-[0_18px_38px_-20px_rgba(62,17,27,0.28)]">
                   <div className="overflow-hidden rounded-2xl bg-charcoal">
                     <img
                       src={room.image}
@@ -128,7 +141,7 @@ export function Home() {
                       width={1200}
                       height={800}
                       loading="lazy"
-                      className={`aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04] ${
+                      className={`aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.05] group-hover:-rotate-[0.6deg] ${
                         room.objectPosition ?? 'object-center'
                       }`}
                     />
@@ -142,12 +155,13 @@ export function Home() {
                         {room.name}
                       </h3>
                     </div>
-                    <Link
-                      to={`/contact?room=${encodeURIComponent(room.name)}`}
+                    <button
+                      type="button"
+                      onClick={() => openDrawer({ mode: 'stay', room: room.name })}
                       className="btn-outline-dark"
                     >
                       Inquire
-                    </Link>
+                    </button>
                   </div>
                 </article>
               </Reveal>
@@ -161,55 +175,63 @@ export function Home() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="left" className="flex flex-col items-start lg:col-span-5">
-              <ArchCrest inverted className="h-6 w-[64px]" />
+              <ArchCrest inverted />
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
                 Restaurant &amp; Madira Bar
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/dining" className="btn-ivory group">
                   <span>Explore dining</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
-                <Link to="/contact?inquiry=dining" className="btn-outline-light">
+                <button
+                  type="button"
+                  onClick={() => openDrawer({ mode: 'dining' })}
+                  className="btn-outline-light"
+                >
                   Table inquiry
-                </Link>
+                </button>
               </div>
             </Reveal>
 
-            <Reveal variant="right" className="lg:col-span-7" delayMs={100}>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-12">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-12 lg:col-span-7">
+              <Reveal variant="curtain" className="sm:col-span-12">
+                <div className="arch-frame group overflow-hidden bg-charcoal-soft">
                   <img
                     src={assetUrl('images/restaurant-hall.webp')}
                     alt="Maharaja Hotel restaurant with burgundy booths and carved white jali screens"
                     width={1024}
                     height={683}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
+              </Reveal>
+              <Reveal variant="card" delayMs={80} className="sm:col-span-6">
+                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15">
                   <img
                     src={assetUrl('images/restaurant-booth.webp')}
                     alt="Private family dining booth with leatherette seating"
                     width={1100}
                     height={733}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
+              </Reveal>
+              <Reveal variant="card" delayMs={160} className="sm:col-span-6">
+                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15">
                   <img
                     src={assetUrl('images/madira-bar-counter.webp')}
                     alt="Madira Bar illuminated counter and lounge"
                     width={960}
                     height={500}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -221,16 +243,16 @@ export function Home() {
             <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-espresso">
               Verified amenities
             </h2>
-            <Link to="/facilities" className="link-underline shrink-0">
+            <Link to="/facilities" className="link-underline group shrink-0">
               <span>All facilities</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {HOME_FACILITIES.map(({ icon: Icon, label }, idx) => (
-              <Reveal key={label} delayMs={idx * 25}>
-                <div className="flex items-center gap-3.5 rounded-2xl border border-stone-border bg-paper px-5 py-4 transition-colors duration-200 hover:border-espresso/30">
+              <Reveal key={label} variant="row" delayMs={idx * 45}>
+                <div className="flex items-center gap-3.5 rounded-2xl border border-stone-border bg-paper px-5 py-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-espresso/30">
                   <Icon className="h-[18px] w-[18px] shrink-0 text-burgundy" strokeWidth={1.5} aria-hidden="true" />
                   <span className="font-serif text-[21px] leading-snug text-espresso">{label}</span>
                 </div>
@@ -247,14 +269,14 @@ export function Home() {
             <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-espresso">
               Inside Maharaja Hotel
             </h2>
-            <Link to="/gallery" className="link-underline shrink-0">
+            <Link to="/gallery" className="link-underline group shrink-0">
               <span>Open gallery</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-            <Reveal variant="scale" className="flex lg:col-span-4">
+            <Reveal variant="curtain" className="flex lg:col-span-4">
               <Link
                 to="/gallery"
                 className="group w-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -265,13 +287,13 @@ export function Home() {
                   width={960}
                   height={1137}
                   loading="lazy"
-                  className="aspect-[4/5] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                  className="aspect-[4/5] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                 />
               </Link>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              <Reveal variant="up" delayMs={70} className="sm:col-span-2">
+              <Reveal variant="card" delayMs={70} className="sm:col-span-2">
                 <Link
                   to="/gallery"
                   className="group block overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -282,11 +304,11 @@ export function Home() {
                     width={960}
                     height={500}
                     loading="lazy"
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </Link>
               </Reveal>
-              <Reveal variant="up" delayMs={130}>
+              <Reveal variant="card" delayMs={140}>
                 <Link
                   to="/gallery"
                   className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -297,11 +319,11 @@ export function Home() {
                     width={1100}
                     height={733}
                     loading="lazy"
-                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </Link>
               </Reveal>
-              <Reveal variant="up" delayMs={190}>
+              <Reveal variant="card" delayMs={210}>
                 <Link
                   to="/gallery"
                   className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -312,7 +334,7 @@ export function Home() {
                     width={1100}
                     height={792}
                     loading="lazy"
-                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
                   />
                 </Link>
               </Reveal>
@@ -325,65 +347,79 @@ export function Home() {
       <section className="on-dark bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal variant="left" className="lg:col-span-5">
-              <ArchCrest inverted className="h-6 w-[64px]" />
-              <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
-                Visit Us
-              </h2>
+            <div className="lg:col-span-5">
+              <Reveal variant="left">
+                <ArchCrest inverted />
+                <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
+                  Visit Us
+                </h2>
+              </Reveal>
 
               <ul className="mt-7 space-y-3 text-[15px] text-[#EADCC8]">
-                <li className="flex items-start gap-3">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{HOTEL.fullAddress}</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
-                  <a href={HOTEL.phoneHref} className="tabular-nums hover:text-[#FBF4E8] transition-colors">
-                    {HOTEL.phoneDisplay} ({HOTEL.phoneIntl})
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Star className="h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
-                  <a
-                    href={HOTEL.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tabular-nums hover:text-[#FBF4E8] transition-colors"
-                  >
-                    {HOTEL.googleRating.score} / 5 · {HOTEL.googleRating.reviewCount} Google reviews
-                  </a>
-                </li>
+                <Reveal variant="row" delayMs={40}>
+                  <li className="flex items-start gap-3">
+                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{HOTEL.fullAddress}</span>
+                  </li>
+                </Reveal>
+                <Reveal variant="row" delayMs={95}>
+                  <li className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
+                    <a href={HOTEL.phoneHref} className="tabular-nums hover:text-[#FBF4E8] transition-colors">
+                      {HOTEL.phoneDisplay} ({HOTEL.phoneIntl})
+                    </a>
+                  </li>
+                </Reveal>
+                <Reveal variant="row" delayMs={150}>
+                  <li className="flex items-center gap-3">
+                    <Star className="h-4 w-4 shrink-0 text-brass-light" strokeWidth={1.5} aria-hidden="true" />
+                    <a
+                      href={HOTEL.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tabular-nums hover:text-[#FBF4E8] transition-colors"
+                    >
+                      {HOTEL.googleRating.score} / 5 · {HOTEL.googleRating.reviewCount} Google reviews
+                    </a>
+                  </li>
+                </Reveal>
               </ul>
 
-              <div className="mt-7 flex flex-wrap gap-2.5">
-                {NEARBY_LANDMARKS.slice(1).map((lm) => (
-                  <span
-                    key={lm.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FBF4E8]/20 bg-[#FBF4E8]/5 px-4 py-1.5 text-[13px] text-[#EADCC8] tabular-nums"
+              <Reveal variant="up" delayMs={190}>
+                <div className="mt-7 flex flex-wrap gap-2.5">
+                  {NEARBY_LANDMARKS.slice(1).map((lm) => (
+                    <span
+                      key={lm.name}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#FBF4E8]/20 bg-[#FBF4E8]/5 px-4 py-1.5 text-[13px] text-[#EADCC8] tabular-nums"
+                    >
+                      <span>{lm.name.replace(' Railway Station', '')}</span>
+                      <span className="text-brass-light">{lm.distance}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={HOTEL.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ivory"
                   >
-                    <span>{lm.name.replace(' Railway Station', '')}</span>
-                    <span className="text-brass-light">{lm.distance}</span>
-                  </span>
-                ))}
-              </div>
+                    <GoogleMapsIcon className="h-4 w-4 text-burgundy" />
+                    <span>Get directions</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => openDrawer({ mode: 'stay' })}
+                    className="btn-outline-light"
+                  >
+                    Reservation inquiry
+                  </button>
+                </div>
+              </Reveal>
+            </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={HOTEL.mapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ivory"
-                >
-                  <GoogleMapsIcon className="h-4 w-4 text-burgundy" />
-                  <span>Get directions</span>
-                </a>
-                <Link to="/contact" className="btn-outline-light">
-                  Reservation inquiry
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal variant="right" className="lg:col-span-7" delayMs={100}>
+            <Reveal variant="curtain" className="lg:col-span-7" delayMs={100}>
               <div className="overflow-hidden rounded-3xl border border-[#FBF4E8]/15 bg-alabaster">
                 <iframe
                   title="Google Maps location for Maharaja Hotel, Suratgarh Road, Hardeep Colony, Sri Ganganagar"

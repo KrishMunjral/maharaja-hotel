@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/hotelData';
+import { captureFlipPositions, playFlipReflow } from '../lib/motion';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 
@@ -27,11 +28,26 @@ export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const flipBeforeRef = useRef<Map<string, DOMRect> | null>(null);
 
   const visibleItems: GalleryItem[] =
     activeCategory === 'All'
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+
+  const handleCategoryChange = (category: 'All' | GalleryCategory) => {
+    if (category === activeCategory) return;
+    flipBeforeRef.current = captureFlipPositions(gridRef.current);
+    setActiveCategory(category);
+  };
+
+  useLayoutEffect(() => {
+    if (flipBeforeRef.current) {
+      playFlipReflow(gridRef.current, flipBeforeRef.current);
+      flipBeforeRef.current = null;
+    }
+  }, [activeCategory]);
 
   const closeLightbox = useCallback(() => {
     setSelectedIndex(null);
@@ -110,8 +126,8 @@ export function Gallery() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveCategory(category)}
-                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-5 py-2 text-[11px] font-medium uppercase tracking-wideLabel transition-colors ${
+                  onClick={() => handleCategoryChange(category)}
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-[12px] font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.95] ${
                     isSelected
                       ? 'border-burgundy bg-burgundy text-paper'
                       : 'border-stone-border bg-paper text-espresso hover:border-burgundy hover:text-burgundy'
@@ -135,9 +151,10 @@ export function Gallery() {
       {/* Responsive Editorial Masonry Grid (zero blank row gaps) */}
       <section className="py-16 sm:py-24">
         <div className="container-editorial">
-          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
+          <div ref={gridRef} className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {visibleItems.map((item, idx) => (
-              <Reveal key={item.id} delayMs={Math.min(idx * 40, 200)} className="mb-6 break-inside-avoid">
+              <div key={item.id} data-flip-id={item.id} className="mb-6 break-inside-avoid">
+                <Reveal variant="card" delayMs={Math.min(idx * 40, 180)}>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -145,7 +162,7 @@ export function Gallery() {
                     setSelectedIndex(idx);
                   }}
                   aria-label={`View fullscreen: ${item.title}`}
-                  className="group relative block w-full overflow-hidden rounded-2xl border border-stone-border bg-charcoal text-left focus-visible:outline-offset-4"
+                  className="group relative block w-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal text-left focus-visible:outline-offset-4"
                 >
                   <img
                     src={item.src}
@@ -169,7 +186,8 @@ export function Gallery() {
                     </span>
                   </span>
                 </button>
-              </Reveal>
+                </Reveal>
+              </div>
             ))}
           </div>
 
@@ -190,7 +208,7 @@ export function Gallery() {
             aria-modal="true"
             aria-label={selectedItem.title}
             onClick={closeLightbox}
-            className="on-dark fixed inset-0 z-[70] flex flex-col justify-between bg-charcoal/95 p-4 sm:p-8 text-[#F5F0E8] backdrop-blur-sm"
+            className="drawer-backdrop on-dark fixed inset-0 z-[70] flex flex-col justify-between bg-charcoal/95 p-4 sm:p-8 text-[#F5F0E8] backdrop-blur-sm"
           >
             {/* Top Bar */}
             <div
@@ -210,7 +228,7 @@ export function Gallery() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close fullscreen gallery viewer"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5F0E8]/30 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
+                className="drawer-close inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F5F0E8]/30 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
               >
                 <X className="h-5 w-5" />
               </button>

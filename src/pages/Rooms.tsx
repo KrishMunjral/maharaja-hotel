@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Check, Phone } from 'lucide-react';
 import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
+import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 import { Reveal } from '../components/Reveal';
 
 export function Rooms() {
+  const { openDrawer } = useInquiryDrawer();
   usePageMeta({
     title: 'Rooms & Suites | Maharaja Hotel, Sri Ganganagar',
     description:
@@ -38,7 +39,7 @@ export function Rooms() {
           {ROOM_CATEGORIES.map((room, index) => {
             const reversed = index % 2 === 1;
             return (
-              <Reveal key={room.id}>
+              <Reveal key={room.id} variant="card">
                 <article
                   id={room.id}
                   className="grid grid-cols-1 items-center gap-10 border-b border-stone-border pb-20 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-14"
@@ -94,13 +95,14 @@ export function Rooms() {
                     </div>
 
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                      <Link
-                        to={`/contact?room=${encodeURIComponent(room.name)}`}
-                        className="btn-primary"
+                      <button
+                        type="button"
+                        onClick={() => openDrawer({ mode: 'stay', room: room.name })}
+                        className="btn-primary group"
                       >
                         <span>Inquire for {room.name}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
+                        <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+                      </button>
                       <a href={HOTEL.phoneHref} className="btn-outline-dark">
                         <Phone className="h-4 w-4 text-brass-text" aria-hidden="true" />
                         <span className="tabular-nums">{HOTEL.phoneDisplay}</span>

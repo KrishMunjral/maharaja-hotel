@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Info, Phone, UtensilsCrossed, Wine } from 'lucide-react';
 import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
+import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 import { Reveal } from '../components/Reveal';
 
 export function Dining() {
+  const { openDrawer } = useInquiryDrawer();
   usePageMeta({
     title: 'Restaurant & Madira Bar | Maharaja Hotel, Sri Ganganagar',
     description:
@@ -82,7 +83,7 @@ export function Dining() {
               </div>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delayMs={100}>
+            <Reveal variant="curtain" className="lg:col-span-7" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal sm:col-span-2">
                   <img
@@ -114,7 +115,7 @@ export function Dining() {
       <section className="on-dark bg-charcoal py-20 sm:py-28 text-[#F5F0E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <Reveal className="lg:col-span-7 lg:order-2">
+            <Reveal variant="curtain" className="lg:col-span-7 lg:order-2">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
                 <div className="overflow-hidden rounded-2xl border border-[#F5F0E8]/15 sm:col-span-12">
                   <img
@@ -159,10 +160,14 @@ export function Dining() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/contact?inquiry=dining" className="btn-ivory whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => openDrawer({ mode: 'dining' })}
+                  className="btn-ivory group whitespace-nowrap"
+                >
                   <span>Table Inquiry</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+                </button>
                 <a href={HOTEL.phoneHref} className="btn-outline-light whitespace-nowrap">
                   <Phone className="h-4 w-4 text-brass-light" aria-hidden="true" />
                   <span className="tabular-nums">{HOTEL.phoneDisplay}</span>

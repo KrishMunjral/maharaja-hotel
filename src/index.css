@@ -61,9 +61,11 @@
   --rgb-brass-light: 223 192 131;
   --rgb-brass-pale: 240 223 190;
 
-  /* Component tokens */
+  /* Motion & component tokens */
   --header-height: 4rem;
   --focus-ring: var(--color-burgundy);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 1.55, 0.35, 1);
 }
 
 @layer base {
@@ -131,19 +133,19 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply relative isolate overflow-hidden inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-2.5 text-[14px] font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-burgundy-dark active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline-dark {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-[border-color,color,transform] duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.96];
   }
 
   .btn-outline-light {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#FBF4E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#FBF4E8] transition-colors duration-200 hover:border-[#FBF4E8]/75 hover:bg-[#FBF4E8]/10 active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#FBF4E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#FBF4E8] transition-[border-color,background-color,transform] duration-200 hover:border-[#FBF4E8]/75 hover:bg-[#FBF4E8]/10 active:scale-[0.96];
   }
 
   .btn-ivory {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ivory px-7 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
+    @apply relative isolate overflow-hidden inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ivory px-7 py-2.5 text-[14px] font-medium text-espresso transition-[background-color,transform] duration-200 hover:bg-brass-pale active:scale-[0.96];
   }
 
   .link-underline {
@@ -156,11 +158,12 @@
     left: 0;
     right: 0;
     bottom: 8px;
-    height: 1px;
+    height: 1.5px;
+    border-radius: 99px;
     background-color: currentColor;
     transform-origin: left center;
-    transform: scaleX(0.35);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scaleX(0.32);
+    transition: transform 0.34s var(--ease-settle);
   }
 
   .link-underline:hover::after,
@@ -169,7 +172,7 @@
   }
 
   .field-input {
-    @apply min-h-[44px] w-full rounded-xl border border-stone-border bg-paper px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:outline-none;
+    @apply min-h-[44px] w-full rounded-xl border border-stone-border bg-paper px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-[border-color,box-shadow] duration-150 focus:border-burgundy focus:shadow-[0_0_0_4px_rgba(109,29,44,0.12)] focus:outline-none;
   }
 }
 
@@ -203,7 +206,21 @@
   );
 }
 
-/* Subtle architectural jali divider inspired by the restaurant lattice screens */
+/* Original architectural jali lattice band with brass diamonds on garnet */
+.jali-band {
+  height: 28px;
+  width: 100%;
+  background-color: var(--color-burgundy-dark);
+  background-image:
+    radial-gradient(circle at 18px 14px, rgba(223, 192, 131, 0.88) 2.2px, transparent 2.8px),
+    linear-gradient(135deg, transparent 43%, rgba(223, 192, 131, 0.42) 44%, rgba(223, 192, 131, 0.42) 49%, transparent 50%),
+    linear-gradient(45deg, transparent 43%, rgba(223, 192, 131, 0.42) 44%, rgba(223, 192, 131, 0.42) 49%, transparent 50%);
+  background-size: 36px 28px;
+  border-block: 1px solid rgba(223, 192, 131, 0.38);
+  overflow: hidden;
+}
+
+/* Subtle architectural jali divider for inner footer rule */
 .jali-rule {
   height: 10px;
   width: 100%;
@@ -211,11 +228,251 @@
   background-size: 16px 10px;
 }
 
-/* Purposeful GPU-composited animations */
+/* Original Rajasthani jharokha arch photo frame with fine offset antique-brass outline */
+.arch-frame {
+  border-radius: 50% 50% 24px 24px / 36% 36% 24px 24px;
+  outline: 1px solid rgba(223, 192, 131, 0.65);
+  outline-offset: 6px;
+}
+
+/* Elastic overscroll boundary bleed so rubber-banding never shows a blank seam */
+.courtyard-motes {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.elastic,
+  html.elastic body {
+    overscroll-behavior-y: none;
+  }
+
+  .elastic #hero-top {
+    box-shadow: 0 -14vh 0 0 var(--color-ivory);
+  }
+
+  .elastic footer {
+    box-shadow: 0 14vh 0 0 var(--color-charcoal);
+  }
+
+  footer {
+    overflow: clip;
+  }
+
+  /* Light-sweep sheen on primary CTAs */
+  .btn-primary::before,
+  .btn-ivory::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 72%
+    );
+    transform: translateX(-125%);
+  }
+
+  .btn-primary:is(:hover, :focus-visible)::before,
+  .btn-ivory:is(:hover, :focus-visible)::before {
+    animation: ctaSheen 0.68s ease-out;
+  }
+
+  /* Animated primary nav underline */
+  .nav-link-motion::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1.5px;
+    border-radius: 99px;
+    background-color: var(--color-burgundy);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease-settle);
+  }
+
+  .nav-link-motion:is([aria-current='page'], :hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+
+  /* Spring micro-gestures on brand mark, close icon & arrow nudges */
+  .brand-motion,
+  .drawer-close,
+  .arrow-nudge {
+    transition: transform 0.34s var(--ease-spring), color 0.2s, background-color 0.2s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand-link:hover .brand-motion {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .drawer-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .group:hover .arrow-nudge,
+    .btn-primary:hover .arrow-nudge,
+    .btn-ivory:hover .arrow-nudge {
+      transform: translateX(5px);
+    }
+  }
+
+  /* Subtle floating brass / sandstone courtyard motes */
+  .courtyard-motes {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .courtyard-motes svg {
+    position: absolute;
+    top: -28px;
+    color: var(--color-brass);
+    opacity: 0;
+    animation: moteDrift var(--fall) linear infinite, moteSway var(--sway) ease-in-out infinite alternate;
+    animation-delay: var(--start);
+  }
+
+  .courtyard-motes svg:nth-child(1) {
+    left: 6%;
+    --travel: 14vw;
+    --fall: 18s;
+    --sway: 4.1s;
+    --start: -3s;
+    --alpha: 0.32;
+  }
+
+  .courtyard-motes svg:nth-child(2) {
+    left: 28%;
+    --travel: -18vw;
+    --fall: 23s;
+    --sway: 5s;
+    --start: -11s;
+    --alpha: 0.24;
+    color: #9e6a2a;
+  }
+
+  .courtyard-motes svg:nth-child(3) {
+    left: 74%;
+    --travel: -26vw;
+    --fall: 20s;
+    --sway: 4.5s;
+    --start: -7s;
+    --alpha: 0.28;
+    color: var(--color-burgundy-light);
+  }
+
+  .courtyard-motes svg:nth-child(4) {
+    left: 91%;
+    --travel: -12vw;
+    --fall: 16s;
+    --sway: 3.6s;
+    --start: -14s;
+    --alpha: 0.3;
+  }
+
+  .courtyard-motes svg:nth-child(5) {
+    left: 56%;
+    --travel: 20vw;
+    --fall: 22s;
+    --sway: 4.8s;
+    --start: -9s;
+    --alpha: 0.22;
+  }
+
+  .courtyard-motes svg:nth-child(6) {
+    left: 16%;
+    --travel: 30vw;
+    --fall: 25s;
+    --sway: 5.4s;
+    --start: -16s;
+    --alpha: 0.26;
+    color: #9e6a2a;
+  }
+
+  @media (max-width: 700px) {
+    .courtyard-motes svg:nth-child(n + 5) {
+      display: none;
+    }
+  }
+
+  /* Progressive enhancement: CSS scroll-driven parallax & weaving jali frieze */
+  @supports (animation-timeline: scroll()) {
+    .hero-parallax-wrap {
+      animation: heroParallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .jali-band::before {
+      content: '';
+      display: block;
+      width: calc(100% + 144px);
+      height: 100%;
+      background: inherit;
+      animation: jaliWeave linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Signature Motion Keyframes */
+@keyframes ctaSheen {
+  from {
+    transform: translateX(-125%);
+  }
+  to {
+    transform: translateX(125%);
+  }
+}
+
+@keyframes moteDrift {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  16%,
+  80% {
+    opacity: var(--alpha, 0.28);
+  }
+  to {
+    translate: var(--travel) calc(100vh + 52px);
+    opacity: 0;
+  }
+}
+
+@keyframes moteSway {
+  from {
+    transform: translateX(-2.5vw) rotate(-25deg);
+  }
+  to {
+    transform: translateX(2.5vw) rotate(65deg);
+  }
+}
+
+@keyframes heroParallax {
+  to {
+    transform: translateY(8%) scale(1.09);
+  }
+}
+
+@keyframes jaliWeave {
+  to {
+    transform: translateX(-108px);
+  }
+}
+
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -225,19 +482,35 @@
 
 @keyframes heroDrift {
   0% {
-    transform: scale(1);
+    transform: scale(1.04);
   }
   100% {
-    transform: scale(1.035) translateY(-4px);
+    transform: scale(1);
   }
 }
 
-@keyframes crestFade {
+@keyframes ruleGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0.25;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes emblemUnfold {
   from {
     opacity: 0;
+    transform: scale(0.45) rotate(-12deg);
+  }
+  65% {
+    transform: scale(1.08) rotate(2deg);
   }
   to {
     opacity: 1;
+    transform: scale(1) rotate(0deg);
   }
 }
 
@@ -252,60 +525,125 @@
   }
 }
 
-.hero-drift {
-  animation: heroDrift 18s ease-in-out infinite alternate;
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.crest-fade {
-  animation: crestFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translateX(64px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerStepIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mobileNavArrive {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobileNavItem {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Always backwards fill so GPU layers drop cleanly once settled */
+.hero-drift {
+  animation: heroDrift 2.2s var(--ease-settle) backwards;
+}
+
+.crest-unfold .crest-rule-left {
+  transform-origin: right center;
+  animation: ruleGrow 0.72s 0.14s var(--ease-settle) backwards;
+}
+
+.crest-unfold .crest-rule-right {
+  transform-origin: left center;
+  animation: ruleGrow 0.72s 0.14s var(--ease-settle) backwards;
+}
+
+.crest-unfold .crest-emblem {
+  animation: emblemUnfold 0.78s var(--ease-settle) backwards;
 }
 
 .hero-rise {
-  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: heroRise 0.75s var(--ease-settle) backwards;
 }
 
 .hero-rise-delay-1 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+  animation: heroRise 0.8s var(--ease-settle) 0.1s backwards;
 }
 
 .hero-rise-delay-2 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+  animation: heroRise 0.78s var(--ease-settle) 0.2s backwards;
 }
 
 .hero-rise-delay-3 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s backwards;
+  animation: heroRise 0.76s var(--ease-settle) 0.3s backwards;
+}
+
+.hero-image-settle {
+  animation: heroDrift 1.8s var(--ease-settle) backwards;
+}
+
+.hero-rule-draw {
+  transform-origin: left center;
+  animation: ruleGrow 0.8s 0.2s var(--ease-settle) backwards;
 }
 
 .route-enter {
-  animation: routeFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: routeFade 0.4s var(--ease-settle) backwards;
 }
 
-.reveal-block {
-  opacity: 0;
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+.drawer-backdrop {
+  animation: drawerBackdropIn 0.24s ease-out backwards;
 }
 
-.reveal-up {
-  transform: translateY(22px);
+.drawer-panel {
+  animation: drawerSlideIn 0.38s var(--ease-settle) backwards;
 }
 
-.reveal-left {
-  transform: translateX(-24px);
+.drawer-step {
+  animation: drawerStepIn 0.32s var(--ease-settle) backwards;
 }
 
-.reveal-right {
-  transform: translateX(24px);
+.mobile-drawer-enter {
+  animation: mobileNavArrive 0.28s var(--ease-settle) backwards;
 }
 
-.reveal-scale {
-  transform: scale(0.96);
-}
-
-.reveal-block.is-visible {
-  opacity: 1;
-  transform: none;
+.mobile-drawer-item {
+  animation: mobileNavItem 0.38s var(--ease-settle) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -313,22 +651,8 @@
     scroll-behavior: auto;
   }
 
-  .hero-drift,
-  .hero-rise,
-  .hero-rise-delay-1,
-  .hero-rise-delay-2,
-  .hero-rise-delay-3,
-  .route-enter,
-  .crest-fade {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .reveal-block {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .courtyard-motes {
+    display: none !important;
   }
 
   *,

@@ -3,8 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { HOTEL, NAV_LINKS } from '../data/hotelData';
+import { mountElasticScroll } from '../lib/motion';
 import { BrandMark } from './BrandMark';
+import { FloatingMotes } from './FloatingMotes';
 import { GoogleMapsIcon } from './GoogleMapsIcon';
+import { useInquiryDrawer } from './QuickInquiryDrawer';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,6 +17,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+  const { openDrawer } = useInquiryDrawer();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -21,6 +27,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
     lastScrollYRef.current = 0;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
+
+  useEffect(() => {
+    return mountElasticScroll(mainRef.current, footerRef.current);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -88,6 +98,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
 
+      <FloatingMotes />
+
       <header
         onFocusCapture={() => setHeaderHidden(false)}
         className={`${
@@ -104,10 +116,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex h-16 items-center justify-between gap-4">
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center shrink-0 focus-visible:outline-offset-4"
+              className="brand-link inline-flex min-h-[44px] items-center shrink-0 focus-visible:outline-offset-4"
               aria-label="Maharaja Hotel, Sri Ganganagar — Home"
             >
-              <BrandMark compact />
+              <span className="brand-motion inline-flex">
+                <BrandMark compact />
+              </span>
             </Link>
 
             <nav aria-label="Primary" className="hidden xl:flex items-center gap-7">
@@ -117,22 +131,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `relative inline-flex min-h-[44px] items-center text-[14px] font-medium transition-colors whitespace-nowrap ${
+                    `nav-link-motion relative inline-flex min-h-[44px] items-center text-[14px] font-medium transition-colors whitespace-nowrap ${
                       isActive ? 'text-burgundy' : 'text-umber hover:text-espresso'
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      {link.label}
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-2 left-0 right-0 h-[1.5px] rounded-full bg-burgundy"
-                        />
-                      )}
-                    </>
-                  )}
+                  {link.label}
                 </NavLink>
               ))}
             </nav>
@@ -145,12 +149,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Phone className="h-4 w-4 text-umber" strokeWidth={1.5} aria-hidden="true" />
                 <span>{HOTEL.phoneDisplay}</span>
               </a>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-burgundy px-5 py-2 text-[14px] font-medium text-paper whitespace-nowrap transition-colors hover:bg-burgundy-dark"
+              <button
+                type="button"
+                onClick={() => openDrawer({ mode: 'stay' })}
+                className="btn-primary min-h-[40px] px-5 py-2 whitespace-nowrap"
               >
                 Reserve stay
-              </Link>
+              </button>
             </div>
 
             <button
@@ -159,9 +164,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={menuOpen}
               aria-controls="mobile-drawer"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper/70 text-espresso transition-colors hover:border-burgundy hover:text-burgundy"
+              className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper/70 text-espresso transition-colors hover:border-burgundy hover:text-burgundy active:scale-[0.94]"
             >
-              {menuOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
+              {menuOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              )}
             </button>
           </div>
         </div>
@@ -175,7 +184,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-[70] flex flex-col bg-charcoal text-[#FBF4E8] on-dark xl:hidden"
+            className="mobile-drawer-enter fixed inset-0 z-[70] flex flex-col bg-charcoal text-[#FBF4E8] on-dark xl:hidden"
           >
             <div className="container-editorial flex h-16 shrink-0 items-center justify-between border-b border-[#FBF4E8]/15">
               <Link to="/" onClick={() => setMenuOpen(false)} className="inline-flex min-h-[44px] items-center">
@@ -186,7 +195,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FBF4E8]/30 text-[#FBF4E8] transition-colors hover:border-brass-light hover:text-brass-light"
+                className="drawer-close inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FBF4E8]/30 text-[#FBF4E8] hover:border-brass-light hover:text-brass-light"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>
@@ -195,7 +204,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <nav aria-label="Mobile navigation" className="container-editorial flex-1 overflow-y-auto py-8">
               <ul className="divide-y divide-[#FBF4E8]/15 border-b border-[#FBF4E8]/15">
                 {NAV_LINKS.map((link, idx) => (
-                  <li key={link.to}>
+                  <li
+                    key={link.to}
+                    className="mobile-drawer-item"
+                    style={{ animationDelay: `${idx * 35}ms` }}
+                  >
                     <NavLink
                       to={link.to}
                       end={link.to === '/'}
@@ -227,35 +240,46 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <MapPin className="h-4 w-4 shrink-0 text-[#EADCC8] mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>{HOTEL.fullAddress}</span>
                 </p>
-                <Link
-                  to="/contact"
-                  onClick={() => setMenuOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openDrawer({ mode: 'stay' });
+                  }}
                   className="btn-ivory w-full mt-4"
                 >
                   Reservation inquiry
-                </Link>
+                </button>
               </div>
             </nav>
           </div>,
           document.body
         )}
 
-      <main id="main-content" className="flex-1">
+      <main ref={mainRef} id="main-content" className="flex-1">
         <div key={pathname} className="route-enter">
           {children}
         </div>
       </main>
 
-      <footer className="on-dark border-t border-brass/30 bg-charcoal text-[#FBF4E8]">
-        <div className="jali-rule opacity-60" aria-hidden="true" />
+      <footer ref={footerRef} className="on-dark bg-charcoal text-[#FBF4E8]">
+        <div className="jali-band" aria-hidden="true" />
         <div className="container-editorial py-16 lg:py-20">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
-              <BrandMark inverted />
+              <Link to="/" className="brand-link inline-flex">
+                <span className="brand-motion inline-flex">
+                  <BrandMark inverted />
+                </span>
+              </Link>
               <div className="flex flex-wrap gap-3 pt-1">
-                <Link to="/contact" className="btn-ivory px-6">
+                <button
+                  type="button"
+                  onClick={() => openDrawer({ mode: 'stay' })}
+                  className="btn-ivory px-6"
+                >
                   Send inquiry
-                </Link>
+                </button>
                 <a
                   href={HOTEL.mapsDirectionsUrl}
                   target="_blank"
