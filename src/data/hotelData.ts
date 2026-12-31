@@ -59,17 +59,17 @@ export const HOTEL = {
 
 export const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/rooms', label: 'Rooms' },
-  { to: '/dining', label: 'Dining' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/dining', label: 'Dining' },
+  { to: '/rooms', label: 'Rooms' },
   { to: '/facilities', label: 'Facilities' },
   { to: '/location', label: 'Location' },
   { to: '/contact', label: 'Contact' },
+  { to: '/faq', label: 'FAQ' },
+  { to: '/about', label: 'About' },
 ] as const;
 
 export const LEGAL_LINKS = [
-  { to: '/faq', label: 'FAQ' },
   { to: '/privacy', label: 'Privacy & Security' },
 ] as const;
 
@@ -241,7 +241,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
   },
 ];
 
-export type GalleryCategory = 'Exterior' | 'Rooms' | 'Restaurant' | 'Madira Bar' | 'Interiors';
+export type GalleryCategory = 'Exterior' | 'Rooms' | 'Restaurant' | 'Madira Bar';
 
 export interface GalleryItem {
   id: string;
@@ -381,16 +381,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Round dark wood bar tables with curved armchairs and amber backlit wall panels inside Madira Bar',
     width: 1100,
     height: 733,
-    sourceLabel: 'Google Maps listing photo · clearance pending',
-  },
-  {
-    id: 'minibar-cabinetry',
-    title: 'In-Room Refreshment & Tea Station',
-    category: 'Interiors',
-    src: assetUrl('images/room-minibar-detail.webp'),
-    alt: 'Built-in walnut cabinetry with compact minibar refrigerator and tea and coffee maker inside a guest room',
-    width: 900,
-    height: 1023,
     sourceLabel: 'Google Maps listing photo · clearance pending',
   },
 ];

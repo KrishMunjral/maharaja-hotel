@@ -34,7 +34,7 @@ const MENU_ICONS: Record<string, LucideIcon> = {
   '/privacy': ShieldCheck,
 };
 
-const COMPACT_GRID_LINKS = [...NAV_LINKS, LEGAL_LINKS[0]]; // Exact 3×3 symmetric grid
+const COMPACT_GRID_LINKS = NAV_LINKS; // Exact 3×3 symmetric grid in user's chosen order
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -120,6 +120,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!menuOpen) return;
     setHeaderHidden(false);
+
+    const savedY = window.scrollY;
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.style.overscrollBehaviorY = 'none';
+    document.body.style.overflow = 'hidden';
+    document.body.style.overscrollBehaviorY = 'none';
+    document.body.style.touchAction = 'none';
+    document.body.dataset.scrollLocked = '1';
+
+    const mainEl = mainRef.current;
+    const footerEl = footerRef.current;
+    mainEl?.setAttribute('inert', '');
+    mainEl?.setAttribute('aria-hidden', 'true');
+    footerEl?.setAttribute('inert', '');
+    footerEl?.setAttribute('aria-hidden', 'true');
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
@@ -127,7 +143,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.overscrollBehaviorY = '';
+      document.body.style.overflow = '';
+      document.body.style.overscrollBehaviorY = '';
+      document.body.style.touchAction = '';
+      delete document.body.dataset.scrollLocked;
+      mainEl?.removeAttribute('inert');
+      mainEl?.removeAttribute('aria-hidden');
+      footerEl?.removeAttribute('inert');
+      footerEl?.removeAttribute('aria-hidden');
+      if (window.scrollY !== savedY) {
+        window.scrollTo({ top: savedY, behavior: 'auto' });
+      }
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -279,12 +310,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
               <div className="mt-2 flex justify-center">
                 <NavLink
-                  to={LEGAL_LINKS[1].to}
+                  to={LEGAL_LINKS[0].to}
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-umber transition-colors hover:text-burgundy"
                 >
                   <ShieldCheck className="h-3.5 w-3.5 text-brass-text" strokeWidth={1.6} aria-hidden="true" />
-                  <span>{LEGAL_LINKS[1].label}</span>
+                  <span>{LEGAL_LINKS[0].label}</span>
                 </NavLink>
               </div>
             </nav>
@@ -292,12 +323,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* Soft click-outside backdrop behind the compact dropdown menu */}
+      {/* Soft click-outside backdrop locking background scroll & interaction */}
       {menuOpen && (
         <div
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
-          className="drawer-backdrop xl:hidden fixed inset-0 z-[70] bg-[#191613]/25"
+          onTouchMove={(e) => e.preventDefault()}
+          onWheel={(e) => e.preventDefault()}
+          className="drawer-backdrop xl:hidden fixed inset-0 z-[70] touch-none select-none overscroll-none bg-[#191613]/25"
         />
       )}
 

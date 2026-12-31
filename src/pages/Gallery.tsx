@@ -12,7 +12,6 @@ const CATEGORIES: Array<'All' | GalleryCategory> = [
   'Rooms',
   'Restaurant',
   'Madira Bar',
-  'Interiors',
 ];
 
 export function Gallery() {
