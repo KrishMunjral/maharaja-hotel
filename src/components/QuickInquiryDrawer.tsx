@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Mail, Phone, X } from 'lucide-react';
-import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
+import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { lockBackgroundScroll } from '../lib/motion';
 
 type InquiryMode = 'stay' | 'dining';
@@ -126,6 +126,13 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
         )
       : 0;
 
+  const extraGuests = Math.max(0, guests - 2);
+  const nightlyRate =
+    guests <= 1
+      ? selectedRoomObj.priceSingle
+      : selectedRoomObj.priceDouble + extraGuests * HOTEL.extraPersonRate;
+  const estimatedTotal = nights > 0 ? nights * nightlyRate : 0;
+
   const cleanText = (val: string, max: number) => val.replace(/\s+/g, ' ').trim().slice(0, max);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -162,15 +169,18 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
     mode === 'stay'
       ? [
           `Maharaja Hotel, Sri Ganganagar — Reservation Inquiry`,
-          `Room category: ${room}`,
+          `Room category: ${room} (${selectedRoomObj.tariffNote})`,
           `Check-in: ${formatReadableDate(checkIn)}`,
           `Check-out: ${formatReadableDate(checkOut)}${nights ? ` (${nights} ${nights === 1 ? 'night' : 'nights'})` : ''}`,
           `Guests: ${guests}`,
+          ...(estimatedTotal > 0
+            ? [`Estimated room tariff: ${formatINR(estimatedTotal)} (excl. applicable taxes)`]
+            : []),
           `Name: ${cleanText(name, 80)}`,
           `Phone: ${cleanText(phone, 24)}`,
           ...(cleanText(note, 220) ? [`Notes: ${cleanText(note, 220)}`] : []),
           ``,
-          `Please confirm availability and current room tariff.`,
+          `Please confirm availability and final total.`,
         ]
       : [
           `Maharaja Hotel, Sri Ganganagar — Table / Dining Inquiry`,
@@ -386,7 +396,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                           >
                             {ROOM_CATEGORIES.map((rc) => (
                               <option key={rc.id} value={rc.name}>
-                                {rc.name}
+                                {rc.name} — {formatINR(rc.priceSingle)}+
                               </option>
                             ))}
                           </select>
@@ -477,10 +487,12 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                             className="field-input"
                           />
                         </div>
-                        <div className="flex min-h-[44px] items-center justify-between rounded-xl bg-alabaster px-4 py-2 text-[13px] font-medium text-espresso">
-                          <span>Tariff</span>
+                        <div className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl bg-alabaster px-3.5 py-2 text-[13px] font-medium text-espresso">
+                          <span>{nights > 0 ? 'Est. total' : 'Rate'}</span>
                           <span className="text-brass-text tabular-nums">
-                            {nights > 0 ? `${nights}n · On inquiry` : 'Confirmed by desk'}
+                            {nights > 0
+                              ? `${formatINR(estimatedTotal)} (${nights}n)`
+                              : `${formatINR(nightlyRate)}/night`}
                           </span>
                         </div>
                       </div>
@@ -559,8 +571,8 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                     </button>
 
                     <p className="text-center text-[12px] leading-relaxed text-umber">
-                      Reception confirms live room availability, exact tariff, and check-in timing.
-                      Prefer a full page?{' '}
+                      Published room rates exclude applicable taxes. Reception confirms live
+                      availability, final tariff, and check-in timing. Prefer a full page?{' '}
                       <Link
                         to="/contact"
                         onClick={closeDrawer}

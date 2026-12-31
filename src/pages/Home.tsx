@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   assetUrl,
+  formatINR,
   HOTEL,
   NEARBY_LANDMARKS,
   ROOM_CATEGORIES,
@@ -154,13 +155,16 @@ export function Home() {
                       <h3 className="font-serif text-[26px] leading-tight text-espresso">
                         {room.name}
                       </h3>
+                      <p className="mt-1 text-[13px] font-medium text-umber tabular-nums">
+                        From {formatINR(room.priceSingle)} / night
+                      </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => openDrawer({ mode: 'stay', room: room.name })}
                       className="btn-outline-dark"
                     >
-                      Inquire
+                      Book
                     </button>
                   </div>
                 </article>

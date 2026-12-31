@@ -2,6 +2,10 @@ export function assetUrl(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 }
 
+export function formatINR(amount: number): string {
+  return `₹${amount.toLocaleString('en-IN')}`;
+}
+
 export const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ||
   'https://mymaharajahotel.com/sgnr';
@@ -49,6 +53,7 @@ export const HOTEL = {
   },
   checkInPolicyNote:
     'Please confirm check-in, check-out, and early arrival arrangements directly with reception when booking.',
+  extraPersonRate: 600,
   whatsappPendingNote: 'Call 0154 401 5955 or use the reservation inquiry form.',
 } as const;
 
@@ -80,6 +85,8 @@ export interface RoomCategory {
   description: string;
   highlights: string[];
   occupancyNote: string;
+  priceSingle: number;
+  priceDouble: number;
   tariffNote: string;
   objectPosition?: string;
 }
@@ -127,8 +134,10 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'En-suite bathroom',
       '24/7 room service',
     ],
-    occupancyNote: 'Occupancy & extra-bed capacity confirmed upon inquiry',
-    tariffNote: 'Tariff confirmed directly upon inquiry',
+    occupancyNote: 'Single / Double occupancy · Extra person ₹600/night',
+    priceSingle: 3575,
+    priceDouble: 3950,
+    tariffNote: '₹3,575 single · ₹3,950 double / night',
   },
   {
     id: 'super-deluxe',
@@ -172,8 +181,10 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Attached bathroom',
       'Laundry service access',
     ],
-    occupancyNote: 'Single / Double occupancy — extra guest confirmed by hotel',
-    tariffNote: 'Tariff confirmed directly upon inquiry',
+    occupancyNote: 'Single / Double occupancy · Extra person ₹600/night',
+    priceSingle: 3475,
+    priceDouble: 3850,
+    tariffNote: '₹3,475 single · ₹3,850 double / night',
   },
   {
     id: 'deluxe',
@@ -217,8 +228,10 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Daily housekeeping',
       '24/7 room service',
     ],
-    occupancyNote: 'Single / Double occupancy — confirm bed type on inquiry',
-    tariffNote: 'Tariff confirmed directly upon inquiry',
+    occupancyNote: 'Single / Double occupancy · Extra person ₹600/night',
+    priceSingle: 2875,
+    priceDouble: 3350,
+    tariffNote: '₹2,875 single · ₹3,350 double / night',
     objectPosition: 'object-center',
   },
 ];

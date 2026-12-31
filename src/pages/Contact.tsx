@@ -9,7 +9,7 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
+import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import {
   buildVerifiedWhatsAppUrl,
@@ -624,7 +624,7 @@ export function Contact() {
                           <option value="">No preference</option>
                           {ROOM_CATEGORIES.map((room) => (
                             <option key={room.id} value={room.name}>
-                              {room.name}
+                              {room.name} — {formatINR(room.priceSingle)}+
                             </option>
                           ))}
                         </select>

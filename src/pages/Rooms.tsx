@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Phone } from 'lucide-react';
-import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
+import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 import { Reveal } from '../components/Reveal';
@@ -28,8 +28,9 @@ export function Rooms() {
             <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Choose from the Maharaja Suite, Super Deluxe Room, or Deluxe Room — thoughtfully
-              prepared for business stays and family visits in Sri Ganganagar. Contact reception
-              directly for current availability and nightly rates.
+              prepared for business stays and family visits in Sri Ganganagar. Published room rates
+              start from {formatINR(2875)} per night; contact reception to confirm current
+              availability and taxes.
             </p>
           </div>
         </div>
@@ -111,12 +112,26 @@ export function Rooms() {
                       ))}
                     </ul>
 
-                    <div className="mt-7 space-y-1.5 border-t border-stone-border pt-5 text-[13px] text-umber">
-                      <p>
-                        <strong className="text-espresso">Occupancy:</strong> {room.occupancyNote}
-                      </p>
-                      <p>
-                        <strong className="text-espresso">Tariff:</strong> {room.tariffNote}
+                    <div className="mt-7 grid grid-cols-2 gap-3 rounded-2xl border border-stone-border bg-alabaster/70 p-4">
+                      <div>
+                        <p className="text-[11px] font-medium uppercase tracking-wideLabel text-umber">
+                          Single / night
+                        </p>
+                        <p className="mt-0.5 font-serif text-[28px] leading-none text-espresso tabular-nums">
+                          {formatINR(room.priceSingle)}
+                        </p>
+                      </div>
+                      <div className="border-l border-stone-border pl-4">
+                        <p className="text-[11px] font-medium uppercase tracking-wideLabel text-umber">
+                          Double / night
+                        </p>
+                        <p className="mt-0.5 font-serif text-[28px] leading-none text-espresso tabular-nums">
+                          {formatINR(room.priceDouble)}
+                        </p>
+                      </div>
+                      <p className="col-span-2 border-t border-stone-border/80 pt-2.5 text-[12px] text-umber">
+                        Extra person {formatINR(HOTEL.extraPersonRate)}/night. Applicable taxes and
+                        seasonal availability confirmed by reception.
                       </p>
                     </div>
 
@@ -126,7 +141,7 @@ export function Rooms() {
                         onClick={() => openDrawer({ mode: 'stay', room: room.name })}
                         className="btn-primary group"
                       >
-                        <span>Inquire for {room.name}</span>
+                        <span>Book {room.name}</span>
                         <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
                       </button>
                       <a href={HOTEL.phoneHref} className="btn-outline-dark">
