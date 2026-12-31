@@ -1,11 +1,37 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Accessibility, ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
+import {
+  Accessibility,
+  Check,
+  Compass,
+  Copy,
+  ExternalLink,
+  Landmark,
+  MapPin,
+  Navigation,
+  Phone,
+  Route,
+  TrainFront,
+} from 'lucide-react';
 import { HOTEL, NEARBY_LANDMARKS } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 
+const LANDMARK_ICONS = [Route, Compass, Landmark, TrainFront];
+
 export function Location() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(HOTEL.fullAddress);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
   usePageMeta({
     title: 'Location & Directions | Maharaja Hotel, Sri Ganganagar',
     description:
@@ -99,6 +125,23 @@ export function Location() {
                     <span>Open Google Maps Listing</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyAddress}
+                    className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full text-[13px] font-medium text-umber transition-colors hover:bg-alabaster hover:text-burgundy"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 text-burgundy" aria-hidden="true" />
+                        <span>Address copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy full address</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </Reveal>
@@ -127,13 +170,24 @@ export function Location() {
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-stone-border bg-stone-border sm:grid-cols-2 lg:grid-cols-4">
-            {NEARBY_LANDMARKS.map((lm) => (
-              <div key={lm.name} className="bg-paper p-7">
-                <p className="eyebrow tabular-nums">{lm.distance}</p>
-                <h3 className="mt-2 font-serif text-[24px] leading-snug text-espresso">{lm.name}</h3>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-umber">{lm.detail}</p>
-              </div>
-            ))}
+            {NEARBY_LANDMARKS.map((lm, idx) => {
+              const Icon = LANDMARK_ICONS[idx] ?? MapPin;
+              return (
+                <div key={lm.name} className="bg-paper p-7">
+                  <span
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-alabaster text-burgundy"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.65} />
+                  </span>
+                  <p className="eyebrow mt-4 tabular-nums">{lm.distance}</p>
+                  <h3 className="mt-1.5 font-serif text-[24px] leading-snug text-espresso">
+                    {lm.name}
+                  </h3>
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-umber">{lm.detail}</p>
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-border bg-paper p-6 sm:p-8">

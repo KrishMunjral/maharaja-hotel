@@ -10,6 +10,9 @@ type InquiryMode = 'stay' | 'dining';
 interface DrawerOptions {
   mode?: InquiryMode;
   room?: string;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: number;
 }
 
 interface InquiryDrawerContextValue {
@@ -80,6 +83,9 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
     } else if (!ROOM_CATEGORIES.some((r) => r.name === room)) {
       setRoom(ROOM_CATEGORIES[0].name);
     }
+    if (opts?.checkIn !== undefined) setCheckIn(opts.checkIn);
+    if (opts?.checkOut !== undefined) setCheckOut(opts.checkOut);
+    if (opts?.guests !== undefined && opts.guests >= 1) setGuests(Math.min(12, opts.guests));
     setPhotoIdx(0);
     setStep('form');
     setError('');

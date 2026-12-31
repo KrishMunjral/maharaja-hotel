@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Accessibility,
   ArrowRight,
+  Calendar,
+  CalendarCheck,
   Car,
   Clock,
   Coffee,
   MapPin,
   Phone,
   Star,
+  Users,
   UtensilsCrossed,
   Wifi,
   Wind,
@@ -40,6 +44,26 @@ const HOME_FACILITIES = [
 
 export function Home() {
   const { openDrawer } = useInquiryDrawer();
+  const [quickIn, setQuickIn] = useState('');
+  const [quickOut, setQuickOut] = useState('');
+  const [quickGuests, setQuickGuests] = useState(2);
+
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+  const handleQuickStay = (e: React.FormEvent) => {
+    e.preventDefault();
+    openDrawer({
+      mode: 'stay',
+      checkIn: quickIn || undefined,
+      checkOut: quickOut && (!quickIn || quickOut > quickIn) ? quickOut : undefined,
+      guests: quickGuests,
+    });
+  };
 
   usePageMeta({
     title: 'Maharaja Hotel, Sri Ganganagar | Hotel on Suratgarh Road, Rajasthan',
@@ -109,6 +133,7 @@ export function Home() {
               onClick={() => openDrawer({ mode: 'stay' })}
               className="btn-primary w-full sm:w-auto"
             >
+              <CalendarCheck className="h-4 w-4 shrink-0" strokeWidth={1.65} aria-hidden="true" />
               <span>Reserve a stay</span>
               <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -120,8 +145,88 @@ export function Home() {
         </div>
       </section>
 
-      {/* Architectural Jali Lattice Frieze (scroll-linked horizontal weave) */}
+      {/* Architectural Jali Lattice Frieze (exact inline SVG diamond weave) */}
       <div className="jali-band" aria-hidden="true" />
+
+      {/* Instant Inline Stay Quick-Bar (understood in 2 seconds) */}
+      <section aria-label="Check stay dates and rates" className="bg-ivory pt-8 sm:pt-10">
+        <div className="container-editorial">
+          <form
+            onSubmit={handleQuickStay}
+            className="grid grid-cols-2 items-center gap-4 rounded-3xl border border-stone-border bg-paper p-4 shadow-[0_14px_34px_-24px_rgba(35,30,26,0.28)] sm:p-5 md:grid-cols-[1fr_1fr_0.85fr_auto] md:gap-0"
+          >
+            <label className="flex min-w-0 cursor-pointer items-center gap-3 md:pr-5">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy">
+                <Calendar className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-umber">
+                  Check-in
+                </span>
+                <input
+                  type="date"
+                  min={today}
+                  value={quickIn}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setQuickIn(v);
+                    if (quickOut && v && quickOut <= v) setQuickOut('');
+                  }}
+                  className="mt-0.5 w-full min-w-0 bg-transparent text-[14px] font-semibold text-espresso focus:outline-none tabular-nums"
+                />
+              </span>
+            </label>
+
+            <label className="flex min-w-0 cursor-pointer items-center gap-3 md:border-l md:border-stone-border md:px-5">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy">
+                <Calendar className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-umber">
+                  Check-out
+                </span>
+                <input
+                  type="date"
+                  min={quickIn || today}
+                  value={quickOut}
+                  onChange={(e) => setQuickOut(e.target.value)}
+                  className="mt-0.5 w-full min-w-0 bg-transparent text-[14px] font-semibold text-espresso focus:outline-none tabular-nums"
+                />
+              </span>
+            </label>
+
+            <label className="flex min-w-0 cursor-pointer items-center gap-3 md:border-l md:border-stone-border md:px-5">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy">
+                <Users className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-umber">
+                  Guests
+                </span>
+                <select
+                  value={quickGuests}
+                  onChange={(e) => setQuickGuests(Number(e.target.value) || 2)}
+                  className="mt-0.5 w-full min-w-0 bg-transparent text-[14px] font-semibold text-espresso focus:outline-none"
+                >
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={n}>
+                      {n} {n === 1 ? 'guest' : 'guests'}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              className="btn-primary w-full whitespace-nowrap px-6 md:ml-4 md:w-auto"
+            >
+              <span>Check rates</span>
+              <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+      </section>
 
       {/* 2. Rooms & Suites — all 3 rooms inline */}
       <section className="bg-ivory py-20 sm:py-24">

@@ -1,9 +1,50 @@
-import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
+import {
+  Accessibility,
+  ArrowRight,
+  Bath,
+  BedDouble,
+  Car,
+  Coffee,
+  ConciergeBell,
+  Laptop,
+  Newspaper,
+  Phone,
+  Shirt,
+  Smile,
+  Tv,
+  UtensilsCrossed,
+  VolumeX,
+  Wifi,
+  Wind,
+  Wine,
+  Zap,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { HOTEL, VERIFIED_FACILITY_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
+
+const FACILITY_ICONS: Record<string, LucideIcon> = {
+  'Air Conditioning': Wind,
+  'Free Wi-Fi': Wifi,
+  'Flat-Screen TV': Tv,
+  'Minibar & Tea / Coffee Maker': Coffee,
+  'Executive Work Desk': Laptop,
+  'En-Suite Bathroom': Bath,
+  'Sound-Proof Windows': VolumeX,
+  'In-House Restaurant': UtensilsCrossed,
+  'Madira Bar': Wine,
+  'Free Breakfast': Coffee,
+  '24/7 Room Service': ConciergeBell,
+  'Laundry Service': Shirt,
+  '100% Power Backup': Zap,
+  'Daily Newspaper': Newspaper,
+  'Free Parking': Car,
+  'Wheelchair-Accessible Entrance': Accessibility,
+  'Child-Friendly Stay': Smile,
+};
 
 export function Facilities() {
   const { openDrawer } = useInquiryDrawer();
@@ -54,21 +95,26 @@ export function Facilities() {
                   {category.items.map((item, itemIdx) => {
                     const isOddLast =
                       category.items.length % 2 === 1 && itemIdx === category.items.length - 1;
+                    const Icon = FACILITY_ICONS[item.name] ?? BedDouble;
                     return (
                       <div
                         key={item.name}
-                        className={`bg-paper p-6 ${isOddLast ? 'sm:col-span-2' : ''}`}
+                        className={`bg-paper p-6 transition-colors hover:bg-ivory/60 ${
+                          isOddLast ? 'sm:col-span-2' : ''
+                        }`}
                       >
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-burgundy"
+                        <div className="flex items-start gap-3.5">
+                          <span
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy"
                             aria-hidden="true"
-                          />
-                          <div>
+                          >
+                            <Icon className="h-5 w-5" strokeWidth={1.65} />
+                          </span>
+                          <div className="min-w-0">
                             <h3 className="font-serif text-[22px] leading-snug text-espresso">
                               {item.name}
                             </h3>
-                            <p className="mt-1.5 text-[13px] leading-relaxed text-umber">
+                            <p className="mt-1 text-[13px] leading-relaxed text-umber">
                               {item.detail}
                             </p>
                           </div>

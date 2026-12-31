@@ -1,11 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import {
+  BedDouble,
+  CalendarCheck,
+  HelpCircle,
+  Home as HomeIcon,
+  Images,
+  Info,
+  LayoutGrid,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  UtensilsCrossed,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { HOTEL, LEGAL_LINKS, NAV_LINKS } from '../data/hotelData';
 import { mountElasticScroll, mountHeroParallax, mountMagneticButtons } from '../lib/motion';
 import { BrandMark } from './BrandMark';
 import { FloatingMotes } from './FloatingMotes';
 import { useInquiryDrawer } from './QuickInquiryDrawer';
+
+const MENU_ICONS: Record<string, LucideIcon> = {
+  '/': HomeIcon,
+  '/about': Info,
+  '/rooms': BedDouble,
+  '/dining': UtensilsCrossed,
+  '/gallery': Images,
+  '/facilities': LayoutGrid,
+  '/location': MapPin,
+  '/contact': Phone,
+  '/faq': HelpCircle,
+  '/privacy': ShieldCheck,
+};
+
+const COMPACT_GRID_LINKS = [...NAV_LINKS, LEGAL_LINKS[0]]; // Exact 3×3 symmetric grid
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -159,16 +188,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Phone className="h-4 w-4 text-umber" strokeWidth={1.5} aria-hidden="true" />
                 <span>{HOTEL.phoneDisplay}</span>
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openDrawer({ mode: 'stay' });
-                }}
-                className="btn-primary min-h-[40px] px-5 py-2 whitespace-nowrap"
-              >
-                Reserve stay
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openDrawer({ mode: 'stay' });
+                  }}
+                  className="btn-primary min-h-[40px] px-5 py-2 whitespace-nowrap"
+                >
+                  <CalendarCheck className="h-4 w-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+                  <span>Reserve stay</span>
+                </button>
             </div>
 
             <button
@@ -190,47 +220,48 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          {/* Compact floating dropdown menu (does NOT cover the whole screen) */}
+          {/* Compact 3×3 icon-tile floating dropdown menu (instant visual scanning) */}
           {menuOpen && (
             <nav
               id="compact-nav-menu"
               aria-label="Mobile navigation"
-              className="dropdown-menu-enter xl:hidden absolute right-4 sm:right-8 top-[calc(100%+10px)] z-[85] w-[min(calc(100vw-2rem),340px)] rounded-3xl border border-stone-border bg-paper p-5 text-espresso shadow-[0_24px_60px_-20px_rgba(35,30,26,0.28)]"
+              className="dropdown-menu-enter xl:hidden absolute right-4 sm:right-8 top-[calc(100%+10px)] z-[85] w-[min(calc(100vw-2rem),344px)] rounded-3xl border border-stone-border bg-paper p-3.5 text-espresso shadow-[0_24px_60px_-20px_rgba(35,30,26,0.28)]"
             >
-              <ul className="grid grid-cols-2 gap-1.5">
-                {[...NAV_LINKS, ...LEGAL_LINKS].map((link, idx) => (
-                  <li
-                    key={link.to}
-                    className="mobile-drawer-item"
-                    style={{ animationDelay: `${idx * 20}ms` }}
-                  >
-                    <NavLink
-                      to={link.to}
-                      end={link.to === '/'}
-                      onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex min-h-[42px] items-center justify-between rounded-2xl px-3.5 py-2 text-[14px] transition-colors ${
-                          isActive
-                            ? 'bg-alabaster font-medium text-brass-text'
-                            : 'text-espresso hover:bg-ivory hover:text-brass-text'
-                        }`
-                      }
+              <ul className="grid grid-cols-3 gap-1.5">
+                {COMPACT_GRID_LINKS.map((link, idx) => {
+                  const Icon = MENU_ICONS[link.to] ?? HomeIcon;
+                  return (
+                    <li
+                      key={link.to}
+                      className="mobile-drawer-item"
+                      style={{ animationDelay: `${idx * 18}ms` }}
                     >
-                      <span className="font-serif text-[19px] leading-none">{link.label}</span>
-                      <span className="text-[11px] font-medium text-brass-text tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </NavLink>
-                  </li>
-                ))}
+                      <NavLink
+                        to={link.to}
+                        end={link.to === '/'}
+                        onClick={() => setMenuOpen(false)}
+                        className={({ isActive }) =>
+                          `flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1.5 py-2.5 text-center transition-colors ${
+                            isActive
+                              ? 'bg-alabaster font-semibold text-burgundy'
+                              : 'text-espresso hover:bg-ivory hover:text-burgundy'
+                          }`
+                        }
+                      >
+                        <Icon className="h-[20px] w-[20px] shrink-0 text-burgundy" strokeWidth={1.65} aria-hidden="true" />
+                        <span className="text-[12px] font-medium leading-tight">{link.label}</span>
+                      </NavLink>
+                    </li>
+                  );
+                })}
               </ul>
 
-              <div className="mt-4 flex items-center gap-2.5 border-t border-stone-border pt-4">
+              <div className="mt-3 flex items-center gap-2 border-t border-stone-border pt-3">
                 <a
                   href={HOTEL.phoneHref}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full border border-stone-border bg-ivory px-3 text-[13px] font-medium text-espresso tabular-nums transition-colors hover:border-brass"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full border border-stone-border bg-ivory px-3 text-[13px] font-medium text-espresso transition-colors hover:border-brass"
                 >
-                  <Phone className="h-3.5 w-3.5 text-brass-text" strokeWidth={1.6} aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 text-burgundy" strokeWidth={1.7} aria-hidden="true" />
                   <span>Call</span>
                 </a>
                 <button
@@ -239,10 +270,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     setMenuOpen(false);
                     openDrawer({ mode: 'stay' });
                   }}
-                  className="inline-flex min-h-[42px] flex-[1.5] items-center justify-center rounded-full bg-espresso px-4 text-[13px] font-medium text-paper transition-colors hover:bg-espresso/90 active:scale-[0.97]"
+                  className="inline-flex min-h-[42px] flex-[1.6] items-center justify-center gap-1.5 rounded-full bg-burgundy px-4 text-[13px] font-medium text-paper transition-colors hover:bg-burgundy-dark active:scale-[0.97]"
                 >
-                  Reserve stay
+                  <CalendarCheck className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
+                  <span>Reserve stay</span>
                 </button>
+              </div>
+
+              <div className="mt-2 flex justify-center">
+                <NavLink
+                  to={LEGAL_LINKS[1].to}
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-umber transition-colors hover:text-burgundy"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-brass-text" strokeWidth={1.6} aria-hidden="true" />
+                  <span>{LEGAL_LINKS[1].label}</span>
+                </NavLink>
               </div>
             </nav>
           )}
