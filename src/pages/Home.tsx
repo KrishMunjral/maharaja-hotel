@@ -253,17 +253,17 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 items-stretch gap-4 md:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 items-stretch gap-3 sm:gap-4 md:grid-cols-4">
             {HOME_FACILITIES.map(({ icon: Icon, label }, idx) => (
-              <Reveal key={label} variant="row" delayMs={idx * 45} className="flex h-full">
-                <div className="flex h-full min-h-[78px] w-full items-center gap-3.5 rounded-2xl border border-stone-border bg-paper px-4 py-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-espresso/30 sm:px-5">
+              <Reveal key={label} variant="row" delayMs={idx * 45} className="flex h-full min-w-0">
+                <div className="flex h-full min-h-[104px] w-full min-w-0 flex-col items-center justify-center gap-2.5 rounded-2xl border border-stone-border bg-paper px-3 py-4 text-center transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-espresso/30 sm:min-h-[78px] sm:flex-row sm:justify-start sm:gap-3.5 sm:px-5 sm:text-left">
                   <span
                     className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy"
                     aria-hidden="true"
                   >
                     <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
                   </span>
-                  <span className="font-serif text-[19px] leading-snug text-espresso sm:text-[21px]">
+                  <span className="min-w-0 font-serif text-[17px] leading-snug text-espresso sm:text-[19px] lg:text-[21px]">
                     {label}
                   </span>
                 </div>
@@ -390,7 +390,7 @@ export function Home() {
                       rel="noopener noreferrer"
                       className="tabular-nums hover:text-[#FBF4E8] transition-colors"
                     >
-                      {HOTEL.googleRating.score} / 5 · {HOTEL.googleRating.reviewCount} Google reviews
+                      {HOTEL.googleRating.score} out of 5 ({HOTEL.googleRating.reviewCount} Google reviews)
                     </a>
                   </li>
                 </Reveal>
