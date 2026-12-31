@@ -225,32 +225,19 @@
 
 @keyframes heroDrift {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1);
   }
   100% {
-    transform: scale(1.045) translate3d(0, -6px, 0);
+    transform: scale(1.035) translateY(-4px);
   }
 }
 
-@keyframes crestDraw {
-  from {
-    stroke-dashoffset: 1;
-    opacity: 0.25;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes crestDotPop {
+@keyframes crestFade {
   from {
     opacity: 0;
-    transform: scale(0.4);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -267,40 +254,30 @@
 
 .hero-drift {
   animation: heroDrift 18s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
-.crest-draw .crest-stroke {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: crestDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-}
-
-.crest-draw .crest-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: crestDotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+.crest-fade {
+  animation: crestFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-rise {
-  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-rise-delay-1 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
 }
 
 .hero-rise-delay-2 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
 }
 
 .hero-rise-delay-3 {
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s backwards;
 }
 
 .route-enter {
-  animation: routeFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: routeFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .reveal-block {
@@ -328,7 +305,7 @@
 
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -342,12 +319,10 @@
   .hero-rise-delay-2,
   .hero-rise-delay-3,
   .route-enter,
-  .crest-draw .crest-stroke,
-  .crest-draw .crest-dot {
+  .crest-fade {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    stroke-dashoffset: 0 !important;
   }
 
   .reveal-block {

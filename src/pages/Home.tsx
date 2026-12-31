@@ -70,7 +70,7 @@ export function Home() {
 
         <div className="container-editorial relative z-10 flex flex-col items-center py-12 text-center sm:py-16 lg:-mt-16">
           <div className="hero-rise">
-            <ArchCrest className="mx-auto h-7 w-auto sm:h-8" />
+            <ArchCrest className="mx-auto h-7 w-[75px] sm:h-8 sm:w-[85px]" />
           </div>
 
           <h1 className="hero-rise-delay-1 mt-4 font-serif text-[clamp(3.2rem,8vw,6.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-espresso">
@@ -107,8 +107,8 @@ export function Home() {
       {/* 2. Rooms & Suites */}
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-editorial">
-          <Reveal className="flex flex-col items-center text-center">
-            <ArchCrest className="h-6 w-auto" />
+          <Reveal className="flex w-full flex-col items-center text-center">
+            <ArchCrest className="h-6 w-[64px]" />
             <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.2vw,3.4rem)] leading-[1.08] text-espresso">
               Rooms &amp; Suites
             </h2>
@@ -161,7 +161,7 @@ export function Home() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="left" className="flex flex-col items-start lg:col-span-5">
-              <ArchCrest inverted className="h-6 w-auto" />
+              <ArchCrest inverted className="h-6 w-[64px]" />
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
                 Restaurant &amp; Madira Bar
               </h2>
@@ -326,7 +326,7 @@ export function Home() {
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <Reveal variant="left" className="lg:col-span-5">
-              <ArchCrest inverted className="h-6 w-auto" />
+              <ArchCrest inverted className="h-6 w-[64px]" />
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
                 Visit Us
               </h2>
