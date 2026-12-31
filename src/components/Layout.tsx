@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Mail, MapPin, Phone, X } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { HOTEL, NAV_LINKS } from '../data/hotelData';
-import { lockBackgroundScroll, mountElasticScroll } from '../lib/motion';
+import { mountElasticScroll } from '../lib/motion';
 import { BrandMark } from './BrandMark';
 import { FloatingMotes } from './FloatingMotes';
 import { GoogleMapsIcon } from './GoogleMapsIcon';
@@ -13,12 +12,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const isHome = pathname === '/';
-  const [scrolled, setScrolled] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
   const { openDrawer } = useInquiryDrawer();
 
   useEffect(() => {
@@ -37,15 +35,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
     const updateScroll = () => {
       rafId = 0;
+      if (menuOpen) {
+        setHeaderHidden(false);
+        return;
+      }
       const currentY = Math.max(0, window.scrollY);
       const prevY = lastScrollYRef.current;
       const delta = currentY - prevY;
 
-      setScrolled(currentY > 36);
-
       if (currentY <= 72) {
         setHeaderHidden(false);
-      } else if (delta > 6 && !menuOpen) {
+      } else if (delta > 6) {
         setHeaderHidden(true);
       } else if (delta < -4) {
         setHeaderHidden(false);
@@ -69,48 +69,41 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!menuOpen) return;
     setHeaderHidden(false);
-    const unlock = lockBackgroundScroll();
-    closeBtnRef.current?.focus({ preventScroll: true });
-    return unlock;
-  }, [menuOpen]);
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const calmTop = isHome && !scrolled && !menuOpen;
-
   return (
     <div id="app-shell" className="min-h-screen flex flex-col bg-ivory text-espresso">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-burgundy focus:px-5 focus:py-3 focus:text-[14px] focus:font-medium focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[95] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-[14px] focus:font-medium focus:text-paper"
       >
         Skip to main content
       </a>
 
       <FloatingMotes />
 
+      {/* Stable top ribbon — never flips color when opening the menu */}
       <header
         onFocusCapture={() => setHeaderHidden(false)}
         className={`${
           isHome ? 'fixed' : 'sticky'
-        } left-0 right-0 top-0 z-40 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-editorial ${
-          headerHidden ? '-translate-y-full' : 'translate-y-0'
-        } ${
-          calmTop
-            ? 'border-b border-transparent bg-ivory/75 text-espresso backdrop-blur-[6px]'
-            : 'border-b border-stone-border bg-alabaster/95 text-espresso backdrop-blur-[8px]'
+        } left-0 right-0 top-0 z-[80] border-b border-stone-border bg-paper text-espresso transition-transform duration-300 ease-editorial ${
+          headerHidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="container-editorial">
+        <div className="container-editorial relative">
           <div className="flex h-16 items-center justify-between gap-4">
             <Link
               to="/"
+              onClick={() => setMenuOpen(false)}
               className="brand-link inline-flex min-h-[44px] items-center shrink-0 focus-visible:outline-offset-4"
               aria-label="Maharaja Hotel, Sri Ganganagar — Home"
             >
@@ -146,7 +139,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </a>
               <button
                 type="button"
-                onClick={() => openDrawer({ mode: 'stay' })}
+                onClick={() => {
+                  setMenuOpen(false);
+                  openDrawer({ mode: 'stay' });
+                }}
                 className="btn-primary min-h-[40px] px-5 py-2 whitespace-nowrap"
               >
                 Reserve stay
@@ -154,13 +150,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-              aria-controls="mobile-drawer"
+              aria-controls="compact-nav-menu"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className={`xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper/80 text-espresso transition-colors hover:border-brass hover:text-brass-text active:scale-[0.94] ${
-                menuOpen ? 'menu-toggle-open' : ''
+              className={`xl:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-espresso/20 bg-ivory text-espresso transition-colors hover:border-brass hover:text-brass-text ${
+                menuOpen ? 'menu-toggle-open border-brass bg-alabaster' : ''
               }`}
             >
               <span className="menu-bars" aria-hidden="true">
@@ -170,54 +167,35 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </span>
             </button>
           </div>
-        </div>
-      </header>
 
-      {/* Full-screen Mobile / Tablet Navigation Drawer */}
-      {menuOpen &&
-        createPortal(
-          <div
-            id="mobile-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site navigation"
-            className="mobile-drawer-enter fixed inset-0 z-[90] flex flex-col bg-ivory text-espresso xl:hidden"
-          >
-            <div className="container-editorial flex h-16 shrink-0 items-center justify-between border-b border-stone-border bg-paper/80">
-              <Link to="/" onClick={() => setMenuOpen(false)} className="inline-flex min-h-[44px] items-center">
-                <BrandMark compact />
-              </Link>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="drawer-close inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper text-espresso hover:border-brass hover:text-brass-text"
-              >
-                <X className="h-5 w-5" strokeWidth={1.5} />
-              </button>
-            </div>
-
-            <nav aria-label="Mobile navigation" className="container-editorial flex-1 overflow-y-auto py-8">
-              <ul className="divide-y divide-stone-border border-b border-stone-border">
+          {/* Compact floating dropdown menu (does NOT cover the whole screen) */}
+          {menuOpen && (
+            <nav
+              id="compact-nav-menu"
+              aria-label="Mobile navigation"
+              className="dropdown-menu-enter xl:hidden absolute right-4 sm:right-8 top-[calc(100%+10px)] z-[85] w-[min(calc(100vw-2rem),340px)] rounded-3xl border border-stone-border bg-paper p-5 text-espresso shadow-[0_24px_60px_-20px_rgba(35,30,26,0.28)]"
+            >
+              <ul className="grid grid-cols-2 gap-1.5">
                 {NAV_LINKS.map((link, idx) => (
                   <li
                     key={link.to}
                     className="mobile-drawer-item"
-                    style={{ animationDelay: `${idx * 38}ms` }}
+                    style={{ animationDelay: `${idx * 24}ms` }}
                   >
                     <NavLink
                       to={link.to}
                       end={link.to === '/'}
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex min-h-[54px] items-center justify-between py-3 transition-colors ${
-                          isActive ? 'text-brass-text font-medium' : 'text-espresso hover:text-brass-text'
+                        `flex min-h-[44px] items-center justify-between rounded-2xl px-3.5 py-2.5 text-[15px] transition-colors ${
+                          isActive
+                            ? 'bg-alabaster font-medium text-brass-text'
+                            : 'text-espresso hover:bg-ivory hover:text-brass-text'
                         }`
                       }
                     >
-                      <span className="font-serif text-3xl font-normal">{link.label}</span>
-                      <span className="text-[12px] font-medium text-brass-text tabular-nums">
+                      <span className="font-serif text-[21px] leading-none">{link.label}</span>
+                      <span className="text-[11px] font-medium text-brass-text tabular-nums">
                         0{idx + 1}
                       </span>
                     </NavLink>
@@ -225,33 +203,38 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 ))}
               </ul>
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-4 flex items-center gap-2.5 border-t border-stone-border pt-4">
                 <a
                   href={HOTEL.phoneHref}
-                  className="flex min-h-[48px] items-center gap-3 text-[15px] font-medium text-espresso tabular-nums"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full border border-stone-border bg-ivory px-3 text-[13px] font-medium text-espresso tabular-nums transition-colors hover:border-brass"
                 >
-                  <Phone className="h-4 w-4 text-brass-text" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{HOTEL.phoneIntl}</span>
+                  <Phone className="h-3.5 w-3.5 text-brass-text" strokeWidth={1.6} aria-hidden="true" />
+                  <span>Call</span>
                 </a>
-                <p className="flex items-start gap-3 text-[13px] leading-relaxed text-umber">
-                  <MapPin className="h-4 w-4 shrink-0 text-brass-text mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{HOTEL.fullAddress}</span>
-                </p>
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
                     openDrawer({ mode: 'stay' });
                   }}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-espresso px-6 py-2.5 text-[14px] font-medium text-paper transition-colors hover:bg-espresso/90 active:scale-[0.97] mt-4"
+                  className="inline-flex min-h-[42px] flex-[1.5] items-center justify-center rounded-full bg-espresso px-4 text-[13px] font-medium text-paper transition-colors hover:bg-espresso/90 active:scale-[0.97]"
                 >
-                  Reservation inquiry
+                  Reserve stay
                 </button>
               </div>
             </nav>
-          </div>,
-          document.body
-        )}
+          )}
+        </div>
+      </header>
+
+      {/* Soft click-outside backdrop behind the compact dropdown menu */}
+      {menuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMenuOpen(false)}
+          className="drawer-backdrop xl:hidden fixed inset-0 z-[70] bg-[#191613]/25"
+        />
+      )}
 
       <main ref={mainRef} id="main-content" className="flex-1">
         <div key={pathname} className="route-enter">

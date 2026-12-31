@@ -202,7 +202,7 @@ export function Gallery() {
             onClick={closeLightbox}
             onTouchMove={(e) => e.preventDefault()}
             onWheel={(e) => e.preventDefault()}
-            className="drawer-backdrop on-dark fixed inset-0 z-[90] flex touch-none select-none overscroll-none flex-col justify-between bg-[#1B070C]/95 p-4 sm:p-8 text-[#F5F0E8]"
+            className="drawer-backdrop on-dark fixed inset-0 z-[90] flex touch-none select-none overscroll-none flex-col justify-between bg-[#191613]/95 p-4 sm:p-8 text-[#F5F0E8]"
           >
             {/* Top Bar */}
             <div

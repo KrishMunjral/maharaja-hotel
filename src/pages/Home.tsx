@@ -133,7 +133,7 @@ export function Home() {
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {ROOM_CATEGORIES.map((room, i) => (
               <Reveal key={room.id} delayMs={i * 85} variant="card" className="flex">
-                <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:-translate-y-1.5 hover:border-espresso/30 hover:shadow-[0_18px_38px_-20px_rgba(62,17,27,0.28)]">
+                <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:-translate-y-1.5 hover:border-espresso/30 hover:shadow-[0_18px_38px_-20px_rgba(35,30,26,0.22)]">
                   <div className="overflow-hidden rounded-2xl bg-charcoal">
                     <img
                       src={room.image}

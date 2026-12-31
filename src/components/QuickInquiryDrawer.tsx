@@ -208,7 +208,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
         createPortal(
           <div className="fixed inset-0 z-[90] flex justify-end overscroll-none">
             <div
-              className="drawer-backdrop absolute inset-0 touch-none bg-[#1B070C]/72"
+              className="drawer-backdrop absolute inset-0 touch-none bg-[#191613]/68"
               onClick={closeDrawer}
               onTouchMove={(e) => e.preventDefault()}
               onWheel={(e) => e.preventDefault()}
