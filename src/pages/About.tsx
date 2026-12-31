@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ExternalLink, Info, MapPin, Star } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Star } from 'lucide-react';
 import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
@@ -55,15 +55,13 @@ export function About() {
 
               <div className="rounded-2xl border border-stone-border bg-paper p-6 sm:p-7">
                 <p className="eyebrow flex items-center gap-2 text-burgundy">
-                  <Info className="h-4 w-4" aria-hidden="true" />
-                  <span>Important Branch Distinction</span>
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span>Our Address</span>
                 </p>
                 <p className="mt-3 text-[14px] leading-relaxed text-espresso">
-                  Every room category, photograph, contact number, and map pin on this site belongs
-                  exclusively to <strong>Maharaja Hotel, Sri Ganganagar</strong> (Suratgarh Road,
-                  Hardeep Colony, 335001). Details from sister properties in Suratgarh — including{' '}
-                  <em>Grand Maharaja Hotel, Suratgarh</em> and <em>Maharaja Hotel, Suratgarh</em> —
-                  are deliberately excluded.
+                  <strong>Maharaja Hotel, Sri Ganganagar</strong> welcomes guests on Suratgarh Road
+                  in Hardeep Colony — convenient to NH 62, Shiv Circle, and Sri Ganganagar Junction
+                  Railway Station.
                 </p>
               </div>
 
@@ -121,7 +119,7 @@ export function About() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <div className="rounded-2xl border border-stone-border bg-paper p-8">
-                <p className="eyebrow">Public Google Maps Snapshot</p>
+                <p className="eyebrow">Guest Rating</p>
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="font-serif text-5xl text-burgundy tabular-nums">
                     {HOTEL.googleRating.score}
@@ -135,8 +133,8 @@ export function About() {
                   <Star className="h-4 w-4" />
                 </div>
                 <p className="mt-4 text-[14px] leading-relaxed text-umber tabular-nums">
-                  Based on {HOTEL.googleRating.reviewCount} reviews on Google Maps ({HOTEL.googleRating.classification}) as observed in {HOTEL.googleRating.snapshotDate}. We do not republish
-                  fabricated quotes or unverified awards.
+                  Based on {HOTEL.googleRating.reviewCount} guest reviews on Google. Read guest
+                  experiences and directions directly on our listing.
                 </p>
                 <a
                   href={HOTEL.googleMapsUrl}
@@ -144,31 +142,31 @@ export function About() {
                   rel="noopener noreferrer"
                   className="btn-outline-dark mt-6 w-full"
                 >
-                  <span>Read Reviews on Google Maps</span>
+                  <span>Read Guest Reviews</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </Reveal>
 
             <Reveal className="lg:col-span-7" delayMs={80}>
-              <p className="eyebrow">Editorial Accuracy Standard</p>
+              <p className="eyebrow">Hospitality Standards</p>
               <h2 className="mt-2 font-serif text-[clamp(1.9rem,3vw,2.6rem)] text-espresso">
-                Verified facts first — nothing invented
+                Comfort, warmth, and effortless access
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-umber">
-                Founding year, leadership biographies, awards, and historic milestones were not
-                verified in public primary records for this branch, so they are intentionally
-                omitted until supplied by management.
+                Whether traveling for business along Suratgarh Road, visiting family in Sri
+                Ganganagar, or gathering for an evening meal, our team focuses on clean interiors,
+                dependable comfort, and attentive front-desk care.
               </p>
 
               <ul className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {[
-                  'Official Sri Ganganagar address & coordinates confirmed',
-                  'Primary telephone 0154 401 5955 cross-checked',
-                  'Room categories matched to official SGNR subsite',
-                  'Amenities verified against Maps About attributes',
-                  'Authentic property photos used (zero unrelated stock)',
-                  'Disputed timings & tariffs flagged for owner confirmation',
+                  'Central NH 62 location near Shiv Circle',
+                  'Air-conditioned rooms & spacious suites',
+                  'In-house restaurant & Madira Bar',
+                  'Complimentary Wi-Fi & free parking',
+                  '24/7 room service & laundry support',
+                  'Accessible entrance & family-friendly stay',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2.5 text-[14px] text-espresso">
                     <CheckCircle2

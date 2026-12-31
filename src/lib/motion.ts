@@ -1,5 +1,5 @@
-export const EASE_SETTLE = 'cubic-bezier(0.16, 1, 0.3, 1)';
-export const EASE_SPRING = 'cubic-bezier(0.2, 1.55, 0.35, 1)';
+export const EASE_SETTLE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+export const EASE_SPRING = 'cubic-bezier(0.2, 1.5, 0.35, 1)';
 
 export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'curtain' | 'row' | 'card';
 
@@ -8,148 +8,58 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-const activeAnimations = new Set<Animation>();
-
 /**
- * Play a Web Animation with fill: 'backwards' so content stays visible by
- * default if JS lags and GPU compositor layers release cleanly when finished.
+ * Airtight background lock for lightboxes, modals, and drawers.
+ * Stops page scrolling, overscroll chaining, AND background pointer/keyboard
+ * interaction via `inert` on `#app-shell`. Reference-counted for safety.
  */
-export function playWAAPI(
-  el: Element | null,
-  keyframes: Keyframe[],
-  duration: number,
-  delay = 0,
-  easing = EASE_SETTLE
-): Animation | null {
-  if (!el || typeof (el as HTMLElement).animate !== 'function' || prefersReducedMotion()) {
-    return null;
-  }
-  const anim = (el as HTMLElement).animate(keyframes, {
-    duration,
-    delay,
-    easing,
-    fill: 'backwards',
-  });
-  activeAnimations.add(anim);
-  anim.onfinish = anim.oncancel = () => {
-    activeAnimations.delete(anim);
-  };
-  return anim;
-}
+let scrollLockCount = 0;
+let savedScrollY = 0;
 
-/**
- * Distinct per-element reveal choreography inspired by fine print & architecture.
- * Content is always visible without JS; animations play smoothly as elements enter.
- */
-export function revealElement(
-  el: HTMLElement,
-  variant: RevealVariant = 'up',
-  delayMs = 0
-): void {
-  if (prefersReducedMotion()) return;
+export function lockBackgroundScroll(): () => void {
+  if (typeof window === 'undefined') return () => {};
 
-  switch (variant) {
-    case 'curtain':
-      playWAAPI(
-        el,
-        [
-          { clipPath: 'inset(0 0 80% 0 round 24px)', opacity: 0.45, transform: 'scale(0.97)' },
-          { clipPath: 'inset(0 0 0% 0 round 24px)', opacity: 1, transform: 'scale(1)' },
-        ],
-        860,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
-    case 'card': {
-      playWAAPI(
-        el,
-        [
-          { transform: 'translateY(28px)', opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 },
-        ],
-        640,
-        delayMs,
-        EASE_SETTLE
-      );
-      const img = el.querySelector('img');
-      if (img) {
-        playWAAPI(
-          img,
-          [
-            { transform: 'scale(0.9) rotate(-2.5deg)', opacity: 0.2 },
-            { transform: 'scale(1.02) rotate(0.5deg)', opacity: 1, offset: 0.72 },
-            { transform: 'scale(1) rotate(0deg)', opacity: 1 },
-          ],
-          760,
-          delayMs + 40,
-          EASE_SETTLE
-        );
-      }
-      break;
+  scrollLockCount += 1;
+  if (scrollLockCount === 1) {
+    savedScrollY = window.scrollY;
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.style.overscrollBehaviorY = 'none';
+    document.body.style.overflow = 'hidden';
+    document.body.style.overscrollBehaviorY = 'none';
+    document.body.style.touchAction = 'none';
+    document.body.dataset.scrollLocked = '1';
+
+    const shell = document.getElementById('app-shell');
+    if (shell) {
+      shell.setAttribute('inert', '');
+      shell.setAttribute('aria-hidden', 'true');
     }
-    case 'row':
-      playWAAPI(
-        el,
-        [
-          { transform: 'translateX(-22px)', opacity: 0 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ],
-        560,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
-    case 'left':
-      playWAAPI(
-        el,
-        [
-          { transform: 'translateX(-26px)', opacity: 0 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ],
-        660,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
-    case 'right':
-      playWAAPI(
-        el,
-        [
-          { transform: 'translateX(26px)', opacity: 0 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ],
-        660,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
-    case 'scale':
-      playWAAPI(
-        el,
-        [
-          { transform: 'scale(0.94) translateY(14px)', opacity: 0 },
-          { transform: 'scale(1) translateY(0)', opacity: 1 },
-        ],
-        620,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
-    case 'up':
-    default:
-      playWAAPI(
-        el,
-        [
-          { transform: 'translateY(24px)', opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 },
-        ],
-        600,
-        delayMs,
-        EASE_SETTLE
-      );
-      break;
   }
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    scrollLockCount = Math.max(0, scrollLockCount - 1);
+    if (scrollLockCount === 0) {
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.overscrollBehaviorY = '';
+      document.body.style.overflow = '';
+      document.body.style.overscrollBehaviorY = '';
+      document.body.style.touchAction = '';
+      delete document.body.dataset.scrollLocked;
+
+      const shell = document.getElementById('app-shell');
+      if (shell) {
+        shell.removeAttribute('inert');
+        shell.removeAttribute('aria-hidden');
+      }
+
+      if (window.scrollY !== savedScrollY) {
+        window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+      }
+    }
+  };
 }
 
 /**
@@ -171,6 +81,7 @@ export function playFlipReflow(
 ): void {
   if (!container || prefersReducedMotion()) return;
   container.querySelectorAll<HTMLElement>('[data-flip-id]').forEach((el, idx) => {
+    if (typeof el.animate !== 'function') return;
     const id = el.dataset.flipId;
     if (!id) return;
     const after = el.getBoundingClientRect();
@@ -180,36 +91,34 @@ export function playFlipReflow(
       const dx = prev.left - after.left;
       const dy = prev.top - after.top;
       if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-        playWAAPI(
-          el,
+        el.animate(
           [
             { transform: `translate(${dx}px, ${dy}px)` },
             { transform: 'translate(0, 0)' },
           ],
-          420,
-          0,
-          EASE_SETTLE
+          { duration: 380, easing: EASE_SETTLE, fill: 'backwards' }
         );
       }
     } else {
-      playWAAPI(
-        el,
+      el.animate(
         [
-          { opacity: 0, transform: 'scale(0.94) translateY(16px)' },
-          { opacity: 1, transform: 'scale(1) translateY(0)' },
+          { opacity: 0, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'translateY(0)' },
         ],
-        420,
-        Math.min(idx * 35, 180),
-        EASE_SETTLE
+        {
+          duration: 360,
+          delay: Math.min(idx * 30, 140),
+          easing: EASE_SETTLE,
+          fill: 'backwards',
+        }
       );
     }
   });
 }
 
 /**
- * Boundary elastic overscroll with damped harmonic spring release.
- * Native scrolling owns the entire middle of the page; resistance engages
- * strictly at scrollY <= 0 or bottom edge, pausing for dialogs and pinch zoom.
+ * Calm, refined boundary elastic overscroll with damped spring release.
+ * Never activates when a modal/lightbox/drawer is open or while pinch-zoomed.
  */
 export function mountElasticScroll(
   mainEl: HTMLElement | null,
@@ -246,25 +155,26 @@ export function mountElasticScroll(
   };
 
   const overlayOpen = () =>
+    document.body.dataset.scrollLocked === '1' ||
     Boolean(document.querySelector('dialog[open], [role="dialog"]'));
 
   const release = () => {
     if (!displacement) return;
     const startDisp = displacement;
     const targets = startDisp < 0 ? [mainEl, footerEl] : [mainEl];
-    const frames: Keyframe[] = Array.from({ length: 32 }, (_, i) => {
-      const t = i / 31;
+    const frames: Keyframe[] = Array.from({ length: 28 }, (_, i) => {
+      const t = i / 27;
       const y =
-        i === 31
+        i === 27
           ? 0
-          : startDisp * Math.exp(-6.8 * t) * (Math.cos(10 * t) + 0.68 * Math.sin(10 * t));
+          : startDisp * Math.exp(-7.2 * t) * (Math.cos(9 * t) + 0.72 * Math.sin(9 * t));
       return { transform: `translateY(${y.toFixed(2)}px)` };
     });
 
     for (const target of targets) {
       target.style.transform = '';
       if (typeof target.animate === 'function') {
-        outgoing.push(target.animate(frames, { duration: 580, easing: 'linear' }));
+        outgoing.push(target.animate(frames, { duration: 520, easing: 'linear' }));
       }
     }
     displacement = 0;
@@ -274,22 +184,19 @@ export function mountElasticScroll(
   const resist = (delta: number) => {
     if (!delta || overlayOpen() || (window.visualViewport?.scale ?? 1) > 1) return;
     const atTop = window.scrollY <= 0.5;
-    const atBottom =
-      window.scrollY + root.clientHeight >= root.scrollHeight - 1.5;
+    const atBottom = window.scrollY + root.clientHeight >= root.scrollHeight - 1.5;
 
     if (!(delta > 0 ? atTop : atBottom)) {
       if (displacement) release();
       return;
     }
 
-    if (outgoing.length) {
-      clearOutgoing();
-    }
+    if (outgoing.length) clearOutgoing();
 
     pull += delta;
-    const maxPull = Math.min(92, window.innerHeight * 0.12);
+    const maxPull = Math.min(58, window.innerHeight * 0.08);
     displacement =
-      Math.sign(pull) * maxPull * (1 - Math.exp((-Math.abs(pull) * 0.55) / maxPull));
+      Math.sign(pull) * maxPull * (1 - Math.exp((-Math.abs(pull) * 0.48) / maxPull));
     const tx = `translateY(${displacement.toFixed(2)}px)`;
     mainEl.style.transform = tx;
     footerEl.style.transform = displacement < 0 ? tx : '';
@@ -308,6 +215,7 @@ export function mountElasticScroll(
       'touchstart',
       (e) => {
         reset();
+        if (overlayOpen()) return;
         if (e.touches.length === 1) previousTouch = e.touches[0];
       },
       opts
@@ -316,7 +224,7 @@ export function mountElasticScroll(
     window.addEventListener(
       'touchmove',
       (e) => {
-        if (e.touches.length !== 1 || !previousTouch) {
+        if (overlayOpen() || e.touches.length !== 1 || !previousTouch) {
           if (displacement) release();
           previousTouch = null;
           return;
@@ -338,9 +246,9 @@ export function mountElasticScroll(
     window.addEventListener(
       'wheel',
       (e) => {
-        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (overlayOpen() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         const scale = e.deltaMode === 1 ? 14 : 1;
-        resist(-e.deltaY * scale * 0.58);
+        resist(-e.deltaY * scale * 0.52);
         if (!displacement) return;
         if (wheelTimer !== undefined) window.clearTimeout(wheelTimer);
         wheelTimer = window.setTimeout(release, 80);

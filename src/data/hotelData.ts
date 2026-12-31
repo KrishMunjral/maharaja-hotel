@@ -48,9 +48,8 @@ export const HOTEL = {
     snapshotDate: 'December 2026',
   },
   checkInPolicyNote:
-    'Official subsite states 1:00 PM check-in / 11:00 AM check-out; Google Maps lists 12:00 AM and OTAs display 12:00 PM–2:00 PM. Confirm exact timing directly with reception.',
-  whatsappPendingNote:
-    'Official WhatsApp Business number is not publicly verified. Call 0154 401 5955 or use the reservation inquiry form.',
+    'Please confirm check-in, check-out, and early arrival arrangements directly with reception when booking.',
+  whatsappPendingNote: 'Call 0154 401 5955 or use the reservation inquiry form.',
 } as const;
 
 export const NAV_LINKS = [
@@ -302,7 +301,7 @@ export const VERIFIED_FACILITY_CATEGORIES: FacilityCategory[] = [
       },
       {
         name: 'Flat-Screen TV',
-        detail: 'In-room television entertainment (listed as LCD on legacy site).',
+        detail: 'In-room television entertainment for a relaxing stay.',
         source: 'Google Maps & Official Site',
       },
       {
@@ -317,12 +316,12 @@ export const VERIFIED_FACILITY_CATEGORIES: FacilityCategory[] = [
       },
       {
         name: 'En-Suite Bathroom',
-        detail: 'Attached private washroom; hair dryer noted on official site.',
+        detail: 'Attached private washroom with hot water and essentials.',
         source: 'Google Maps & Official Site',
       },
       {
         name: 'Sound-Proof Windows',
-        detail: 'Listed on the official Sri Ganganagar property page.',
+        detail: 'Quiet, insulated windows for restful nights off NH 62.',
         source: 'Official SGNR Site',
       },
     ],
@@ -344,12 +343,12 @@ export const VERIFIED_FACILITY_CATEGORIES: FacilityCategory[] = [
       },
       {
         name: 'Free Breakfast',
-        detail: 'Marked available on Google Maps; confirm inclusions by room plan.',
+        detail: 'Complimentary breakfast options; confirm inclusions with your room plan.',
         source: 'Google Maps',
       },
       {
         name: '24/7 Room Service',
-        detail: 'Round-the-clock dining delivery noted on Maps and official site.',
+        detail: 'Round-the-clock in-room dining delivery for hotel guests.',
         source: 'Google Maps & Official Site',
       },
     ],
@@ -361,17 +360,17 @@ export const VERIFIED_FACILITY_CATEGORIES: FacilityCategory[] = [
     items: [
       {
         name: 'Laundry Service',
-        detail: 'Same-day laundry listed on official site; laundry marked available on Maps.',
+        detail: 'Same-day laundry support arranged through the front desk.',
         source: 'Google Maps & Official Site',
       },
       {
         name: '100% Power Backup',
-        detail: 'Uninterrupted power backup listed on the official Sri Ganganagar page.',
+        detail: 'Uninterrupted power backup across rooms and common spaces.',
         source: 'Official SGNR Site',
       },
       {
         name: 'Daily Newspaper',
-        detail: 'Listed among room amenities on the official Sri Ganganagar page.',
+        detail: 'Morning newspapers available for resident guests.',
         source: 'Official SGNR Site',
       },
     ],
@@ -383,12 +382,12 @@ export const VERIFIED_FACILITY_CATEGORIES: FacilityCategory[] = [
     items: [
       {
         name: 'Free Parking',
-        detail: 'Complimentary parking marked available on Google Maps.',
+        detail: 'Complimentary guest parking right at the property.',
         source: 'Google Maps',
       },
       {
         name: 'Wheelchair-Accessible Entrance',
-        detail: 'Marked accessible on Google Maps with visible ramp access at front steps.',
+        detail: 'Convenient ramp access at the front entrance steps.',
         source: 'Google Maps',
       },
       {
@@ -448,11 +447,11 @@ export const NEARBY_LANDMARKS = [
   {
     name: 'Gauri Shankar Mandir',
     distance: '9-min walk',
-    detail: 'Historic Hindu temple dedicated to Lord Shiva, cited in the Google Maps location summary.',
+    detail: 'Historic Hindu temple dedicated to Lord Shiva in the nearby neighborhood.',
   },
   {
     name: 'Sri Ganganagar Junction Railway Station',
     distance: '3 km',
-    detail: 'Primary rail hub serving Sri Ganganagar, referenced directly on the Google Maps listing.',
+    detail: 'Primary rail hub serving Sri Ganganagar, a short drive from the hotel.',
   },
 ] as const;

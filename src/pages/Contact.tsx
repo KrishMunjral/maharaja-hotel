@@ -222,7 +222,7 @@ export function Contact() {
                     <div className="mt-3 space-y-1 border-t border-stone-border/70 pt-2.5 text-[12px] text-umber">
                       {HOTEL.legacyPhones.map((lp) => (
                         <p key={lp.href}>
-                          {lp.label}:{' '}
+                          {lp.label.replace(' (Legacy)', '')}:{' '}
                           <a href={lp.href} className="tabular-nums text-espresso hover:text-burgundy">
                             {lp.display}
                           </a>
@@ -242,20 +242,17 @@ export function Contact() {
                     >
                       {HOTEL.email}
                     </a>
-                    <p className="mt-1 text-[11px] leading-relaxed text-umber">
-                      {HOTEL.emailStatus}.
-                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-t border-stone-border pt-5">
-                  <MessageCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-burgundy"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="eyebrow">WhatsApp</p>
-                    {whatsappUrl ? (
+                {whatsappUrl && (
+                  <div className="flex items-start gap-3 border-t border-stone-border pt-5">
+                    <MessageCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-burgundy"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="eyebrow">WhatsApp</p>
                       <a
                         href={whatsappUrl}
                         target="_blank"
@@ -264,13 +261,9 @@ export function Contact() {
                       >
                         Message on WhatsApp
                       </a>
-                    ) : (
-                      <p className="mt-1 text-[12px] leading-relaxed text-umber">
-                        {HOTEL.whatsappPendingNote}
-                      </p>
-                    )}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="flex items-start gap-3 border-t border-stone-border pt-5">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />

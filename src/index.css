@@ -64,8 +64,8 @@
   /* Motion & component tokens */
   --header-height: 4rem;
   --focus-ring: var(--color-burgundy);
-  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.2, 1.55, 0.35, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.5, 0.35, 1);
 }
 
 @layer base {
@@ -206,26 +206,86 @@
   );
 }
 
-/* Original architectural jali lattice band with brass diamonds on garnet */
+/* Refined animated champagne-brass & warm sandstone architectural frieze (replaces red criss-cross) */
 .jali-band {
-  height: 28px;
+  position: relative;
+  height: 22px;
   width: 100%;
-  background-color: var(--color-burgundy-dark);
-  background-image:
-    radial-gradient(circle at 18px 14px, rgba(223, 192, 131, 0.88) 2.2px, transparent 2.8px),
-    linear-gradient(135deg, transparent 43%, rgba(223, 192, 131, 0.42) 44%, rgba(223, 192, 131, 0.42) 49%, transparent 50%),
-    linear-gradient(45deg, transparent 43%, rgba(223, 192, 131, 0.42) 44%, rgba(223, 192, 131, 0.42) 49%, transparent 50%);
-  background-size: 36px 28px;
-  border-block: 1px solid rgba(223, 192, 131, 0.38);
+  background-color: #f0e4ce;
+  border-block: 1px solid rgba(158, 116, 50, 0.32);
   overflow: hidden;
 }
 
-/* Subtle architectural jali divider for inner footer rule */
-.jali-rule {
-  height: 10px;
-  width: 100%;
-  background-image: radial-gradient(circle at 5px 5px, rgba(182, 137, 59, 0.38) 1.25px, transparent 1.6px);
-  background-size: 16px 10px;
+.jali-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -48px;
+  width: calc(100% + 96px);
+  background-image:
+    radial-gradient(circle at 24px 11px, rgba(158, 116, 50, 0.82) 2px, transparent 2.5px),
+    linear-gradient(135deg, transparent 45%, rgba(182, 137, 59, 0.42) 46%, rgba(182, 137, 59, 0.42) 48.5%, transparent 49.5%),
+    linear-gradient(45deg, transparent 45%, rgba(182, 137, 59, 0.42) 46%, rgba(182, 137, 59, 0.42) 48.5%, transparent 49.5%);
+  background-size: 48px 22px;
+  animation: jaliGlide 18s linear infinite;
+}
+
+.jali-band-dark {
+  background-color: #360f18;
+  border-block: 1px solid rgba(223, 192, 131, 0.34);
+}
+
+.jali-band-dark::before {
+  background-image:
+    radial-gradient(circle at 24px 11px, rgba(223, 192, 131, 0.82) 2px, transparent 2.5px),
+    linear-gradient(135deg, transparent 45%, rgba(223, 192, 131, 0.32) 46%, rgba(223, 192, 131, 0.32) 48.5%, transparent 49.5%),
+    linear-gradient(45deg, transparent 45%, rgba(223, 192, 131, 0.32) 46%, rgba(223, 192, 131, 0.32) 48.5%, transparent 49.5%);
+}
+
+/* Three-line animated hamburger button */
+.menu-bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+}
+
+.menu-bars span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.75px;
+  border-radius: 99px;
+  background-color: currentColor;
+  transition:
+    transform 0.32s var(--ease-settle),
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.menu-bars span:nth-child(1) {
+  top: 0;
+}
+
+.menu-bars span:nth-child(2) {
+  top: 6px;
+}
+
+.menu-bars span:nth-child(3) {
+  top: 12px;
+}
+
+.menu-toggle-open .menu-bars span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle-open .menu-bars span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+
+.menu-toggle-open .menu-bars span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* Original Rajasthani jharokha arch photo frame with fine offset antique-brass outline */
@@ -235,7 +295,31 @@
   outline-offset: 6px;
 }
 
-/* Elastic overscroll boundary bleed so rubber-banding never shows a blank seam */
+/* Zero-glitch scroll reveals: start cleanly hidden before viewport, glide smoothly once */
+.reveal-smooth {
+  opacity: 0;
+  transition:
+    opacity 0.56s var(--ease-settle),
+    transform 0.58s var(--ease-settle);
+}
+
+.reveal-up {
+  transform: translateY(18px);
+}
+
+.reveal-left {
+  transform: translateX(-16px);
+}
+
+.reveal-row {
+  transform: translateX(16px);
+}
+
+.reveal-smooth.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
 .courtyard-motes {
   display: none;
 }
@@ -247,11 +331,11 @@
   }
 
   .elastic #hero-top {
-    box-shadow: 0 -14vh 0 0 var(--color-ivory);
+    box-shadow: 0 -10vh 0 0 var(--color-ivory);
   }
 
   .elastic footer {
-    box-shadow: 0 14vh 0 0 var(--color-charcoal);
+    box-shadow: 0 10vh 0 0 var(--color-charcoal);
   }
 
   footer {
@@ -298,7 +382,7 @@
     transform: scaleX(1);
   }
 
-  /* Spring micro-gestures on brand mark, close icon & arrow nudges */
+  /* Subtle spring micro-gestures */
   .brand-motion,
   .drawer-close,
   .arrow-nudge {
@@ -321,14 +405,14 @@
     }
   }
 
-  /* Subtle floating brass / sandstone courtyard motes */
+  /* Delicate floating brass courtyard motes */
   .courtyard-motes {
     display: block;
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 5;
+    z-index: 4;
   }
 
   .courtyard-motes svg {
@@ -343,87 +427,85 @@
   .courtyard-motes svg:nth-child(1) {
     left: 6%;
     --travel: 14vw;
-    --fall: 18s;
-    --sway: 4.1s;
+    --fall: 20s;
+    --sway: 4.4s;
     --start: -3s;
-    --alpha: 0.32;
+    --alpha: 0.24;
   }
 
   .courtyard-motes svg:nth-child(2) {
     left: 28%;
-    --travel: -18vw;
-    --fall: 23s;
-    --sway: 5s;
+    --travel: -16vw;
+    --fall: 25s;
+    --sway: 5.2s;
     --start: -11s;
-    --alpha: 0.24;
-    color: #9e6a2a;
+    --alpha: 0.18;
+    color: #9e7432;
   }
 
   .courtyard-motes svg:nth-child(3) {
     left: 74%;
-    --travel: -26vw;
-    --fall: 20s;
-    --sway: 4.5s;
+    --travel: -22vw;
+    --fall: 22s;
+    --sway: 4.6s;
     --start: -7s;
-    --alpha: 0.28;
-    color: var(--color-burgundy-light);
+    --alpha: 0.2;
+    color: #b6893b;
   }
 
   .courtyard-motes svg:nth-child(4) {
     left: 91%;
-    --travel: -12vw;
-    --fall: 16s;
-    --sway: 3.6s;
+    --travel: -10vw;
+    --fall: 18s;
+    --sway: 3.8s;
     --start: -14s;
-    --alpha: 0.3;
+    --alpha: 0.22;
   }
 
   .courtyard-motes svg:nth-child(5) {
     left: 56%;
-    --travel: 20vw;
-    --fall: 22s;
-    --sway: 4.8s;
+    --travel: 18vw;
+    --fall: 24s;
+    --sway: 5s;
     --start: -9s;
-    --alpha: 0.22;
+    --alpha: 0.16;
   }
 
   .courtyard-motes svg:nth-child(6) {
     left: 16%;
-    --travel: 30vw;
-    --fall: 25s;
+    --travel: 24vw;
+    --fall: 27s;
     --sway: 5.4s;
     --start: -16s;
-    --alpha: 0.26;
-    color: #9e6a2a;
+    --alpha: 0.18;
+    color: #9e7432;
   }
 
   @media (max-width: 700px) {
-    .courtyard-motes svg:nth-child(n + 5) {
+    .courtyard-motes svg:nth-child(n + 4) {
       display: none;
     }
   }
 
-  /* Progressive enhancement: CSS scroll-driven parallax & weaving jali frieze */
   @supports (animation-timeline: scroll()) {
     .hero-parallax-wrap {
       animation: heroParallax linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
     }
-
-    .jali-band::before {
-      content: '';
-      display: block;
-      width: calc(100% + 144px);
-      height: 100%;
-      background: inherit;
-      animation: jaliWeave linear both;
-      animation-timeline: scroll(root);
-    }
   }
 }
 
-/* Signature Motion Keyframes */
+/* Keyframes */
+@keyframes jaliGlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(48px);
+  }
+}
+
 @keyframes ctaSheen {
   from {
     transform: translateX(-125%);
@@ -438,41 +520,35 @@
     translate: 0 0;
     opacity: 0;
   }
-  16%,
-  80% {
-    opacity: var(--alpha, 0.28);
+  18%,
+  78% {
+    opacity: var(--alpha, 0.22);
   }
   to {
-    translate: var(--travel) calc(100vh + 52px);
+    translate: var(--travel) calc(100vh + 48px);
     opacity: 0;
   }
 }
 
 @keyframes moteSway {
   from {
-    transform: translateX(-2.5vw) rotate(-25deg);
+    transform: translateX(-2vw) rotate(-20deg);
   }
   to {
-    transform: translateX(2.5vw) rotate(65deg);
+    transform: translateX(2vw) rotate(55deg);
   }
 }
 
 @keyframes heroParallax {
   to {
-    transform: translateY(8%) scale(1.09);
-  }
-}
-
-@keyframes jaliWeave {
-  to {
-    transform: translateX(-108px);
+    transform: translateY(6%) scale(1.06);
   }
 }
 
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -482,7 +558,7 @@
 
 @keyframes heroDrift {
   0% {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);
@@ -525,7 +601,7 @@
 @keyframes routeFade {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -545,7 +621,7 @@
 @keyframes drawerSlideIn {
   from {
     opacity: 0.4;
-    transform: translateX(64px);
+    transform: translateX(52px);
   }
   to {
     opacity: 1;
@@ -556,7 +632,7 @@
 @keyframes drawerStepIn {
   from {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translateX(14px);
   }
   to {
     opacity: 1;
@@ -578,7 +654,7 @@
 @keyframes mobileNavItem {
   from {
     opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(-14px);
   }
   to {
     opacity: 1;
@@ -586,74 +662,84 @@
   }
 }
 
-/* Always backwards fill so GPU layers drop cleanly once settled */
 .hero-drift {
-  animation: heroDrift 2.2s var(--ease-settle) backwards;
-}
-
-.crest-unfold .crest-rule-left {
-  animation: ruleSlideLeft 0.65s 0.14s var(--ease-settle) backwards;
-}
-
-.crest-unfold .crest-rule-right {
-  animation: ruleSlideRight 0.65s 0.14s var(--ease-settle) backwards;
-}
-
-.crest-unfold .crest-emblem {
-  animation: emblemUnfold 0.72s var(--ease-settle) backwards;
-}
-
-.hero-rise {
-  animation: heroRise 0.75s var(--ease-settle) backwards;
-}
-
-.hero-rise-delay-1 {
-  animation: heroRise 0.8s var(--ease-settle) 0.1s backwards;
-}
-
-.hero-rise-delay-2 {
-  animation: heroRise 0.78s var(--ease-settle) 0.2s backwards;
-}
-
-.hero-rise-delay-3 {
-  animation: heroRise 0.76s var(--ease-settle) 0.3s backwards;
-}
-
-.hero-image-settle {
   animation: heroDrift 1.8s var(--ease-settle) backwards;
 }
 
+.crest-unfold .crest-rule-left {
+  animation: ruleSlideLeft 0.65s 0.1s var(--ease-settle) backwards;
+}
+
+.crest-unfold .crest-rule-right {
+  animation: ruleSlideRight 0.65s 0.1s var(--ease-settle) backwards;
+}
+
+.crest-unfold .crest-emblem {
+  animation: emblemUnfold 0.7s var(--ease-settle) backwards;
+}
+
+.hero-rise {
+  animation: heroRise 0.68s var(--ease-settle) backwards;
+}
+
+.hero-rise-delay-1 {
+  animation: heroRise 0.72s var(--ease-settle) 0.08s backwards;
+}
+
+.hero-rise-delay-2 {
+  animation: heroRise 0.72s var(--ease-settle) 0.16s backwards;
+}
+
+.hero-rise-delay-3 {
+  animation: heroRise 0.7s var(--ease-settle) 0.24s backwards;
+}
+
+.hero-image-settle {
+  animation: heroDrift 1.6s var(--ease-settle) backwards;
+}
+
 .hero-rule-draw {
-  animation: ruleSlideRight 0.72s 0.2s var(--ease-settle) backwards;
+  animation: ruleSlideRight 0.7s 0.16s var(--ease-settle) backwards;
 }
 
 .route-enter {
-  animation: routeFade 0.4s var(--ease-settle) backwards;
+  animation: routeFade 0.36s var(--ease-settle) backwards;
 }
 
 .drawer-backdrop {
-  animation: drawerBackdropIn 0.24s ease-out backwards;
+  animation: drawerBackdropIn 0.22s ease-out backwards;
 }
 
 .drawer-panel {
-  animation: drawerSlideIn 0.38s var(--ease-settle) backwards;
+  animation: drawerSlideIn 0.34s var(--ease-settle) backwards;
 }
 
 .drawer-step {
-  animation: drawerStepIn 0.32s var(--ease-settle) backwards;
+  animation: drawerStepIn 0.28s var(--ease-settle) backwards;
 }
 
 .mobile-drawer-enter {
-  animation: mobileNavArrive 0.28s var(--ease-settle) backwards;
+  animation: mobileNavArrive 0.26s var(--ease-settle) backwards;
 }
 
 .mobile-drawer-item {
-  animation: mobileNavItem 0.38s var(--ease-settle) backwards;
+  animation: mobileNavItem 0.34s var(--ease-settle) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-smooth {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .courtyard-motes,
+  .jali-band::before {
+    animation: none !important;
   }
 
   .courtyard-motes {

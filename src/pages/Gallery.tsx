@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/hotelData';
-import { captureFlipPositions, playFlipReflow } from '../lib/motion';
+import { captureFlipPositions, lockBackgroundScroll, playFlipReflow } from '../lib/motion';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 
@@ -74,7 +74,7 @@ export function Gallery() {
 
   useEffect(() => {
     if (selectedIndex === null) return;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockBackgroundScroll();
     closeBtnRef.current?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -84,7 +84,7 @@ export function Gallery() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlock();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [selectedIndex, closeLightbox, showPrev, showNext]);
@@ -102,9 +102,8 @@ export function Gallery() {
             </h1>
             <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
-              Authentic photographs of Maharaja Hotel, Sri Ganganagar — exterior, rooms,
-              restaurant, private dining booth, and Madira Bar. Select any frame to inspect it
-              fullscreen.
+              Explore Maharaja Hotel, Sri Ganganagar — exterior, rooms, restaurant, private dining
+              booth, and Madira Bar. Select any frame to view it fullscreen.
             </p>
           </div>
 
@@ -190,17 +189,10 @@ export function Gallery() {
               </div>
             ))}
           </div>
-
-          <p className="mt-12 border-t border-stone-border pt-6 text-[12px] leading-relaxed text-umber max-w-3xl">
-            Media attribution: Frames are sourced from the official Maharaja Hotel Sri Ganganagar
-            website archive and the property&rsquo;s public Google Maps listing. Before public
-            deployment, confirm owner permission or replace Google Maps listing references with
-            high-resolution originals (see <code>docs/MEDIA_SOURCES.md</code>).
-          </p>
         </div>
       </section>
 
-      {/* Fullscreen Accessible Lightbox (portaled to body above sticky header) */}
+      {/* Fullscreen Accessible Lightbox (portaled to body with full background lock) */}
       {selectedItem && selectedIndex !== null &&
         createPortal(
           <div
@@ -208,7 +200,9 @@ export function Gallery() {
             aria-modal="true"
             aria-label={selectedItem.title}
             onClick={closeLightbox}
-            className="drawer-backdrop on-dark fixed inset-0 z-[70] flex flex-col justify-between bg-charcoal/95 p-4 sm:p-8 text-[#F5F0E8]"
+            onTouchMove={(e) => e.preventDefault()}
+            onWheel={(e) => e.preventDefault()}
+            className="drawer-backdrop on-dark fixed inset-0 z-[90] flex touch-none select-none overscroll-none flex-col justify-between bg-[#1B070C]/95 p-4 sm:p-8 text-[#F5F0E8]"
           >
             {/* Top Bar */}
             <div
@@ -268,13 +262,12 @@ export function Gallery() {
               )}
             </div>
 
-            {/* Footer Source Line */}
+            {/* Footer Caption */}
             <div
-              className="flex flex-col items-start justify-between gap-2 border-t border-[#F5F0E8]/15 pt-4 text-[12px] text-[#C7BCB0] sm:flex-row sm:items-center"
+              className="flex items-center justify-between gap-4 border-t border-[#F5F0E8]/15 pt-4 text-[12px] text-[#C7BCB0]"
               onClick={(e) => e.stopPropagation()}
             >
               <p>{selectedItem.alt}</p>
-              <span className="shrink-0 text-brass-light">{selectedItem.sourceLabel}</span>
             </div>
           </div>,
           document.body

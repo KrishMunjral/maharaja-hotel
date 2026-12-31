@@ -39,7 +39,7 @@ export function Location() {
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
                   <div>
-                    <p className="eyebrow">Verified Address</p>
+                    <p className="eyebrow">Address</p>
                     <p className="mt-1.5 text-[16px] font-medium leading-relaxed text-espresso">
                       {HOTEL.fullAddress}
                     </p>
@@ -71,8 +71,8 @@ export function Location() {
                   <div>
                     <p className="eyebrow">Access &amp; Parking</p>
                     <p className="mt-1 text-[13px] leading-relaxed text-umber">
-                      Free on-site parking and accessible entrance ramp noted on the verified Google
-                      Maps listing and visible at the front steps.
+                      Free on-site parking and a convenient wheelchair-accessible entrance ramp at
+                      the front steps.
                     </p>
                   </div>
                 </div>
@@ -115,12 +115,12 @@ export function Location() {
         </div>
       </section>
 
-      {/* Nearby Verified Landmarks */}
+      {/* Nearby Landmarks */}
       <section className="border-t border-stone-border bg-alabaster py-16 sm:py-24">
         <div className="container-editorial">
           <p className="eyebrow">Connectivity</p>
           <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,3rem)] text-espresso">
-            Verified Nearby Landmarks
+            Nearby Landmarks
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-stone-border bg-stone-border sm:grid-cols-2 lg:grid-cols-4">

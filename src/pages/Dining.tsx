@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Info, Phone, UtensilsCrossed, Wine } from 'lucide-react';
+import { ArrowRight, Clock, Phone, UtensilsCrossed, Wine } from 'lucide-react';
 import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
@@ -37,8 +37,8 @@ export function Dining() {
           </h1>
           <div className="hero-rule-draw mt-6 h-[1px] w-20 bg-brass-light" aria-hidden="true" />
           <p className="hero-rise-delay-2 mt-5 max-w-[58ch] text-[16px] leading-[1.7] text-[#E6DDD1]">
-            Both an in-house restaurant and the dedicated Madira Bar operate on site at Maharaja
-            Hotel Sri Ganganagar — confirmed on Google Maps and the official Sri Ganganagar page.
+            Enjoy warm family dining at our in-house restaurant and relaxed evenings at Madira Bar,
+            right inside Maharaja Hotel Sri Ganganagar.
           </p>
         </div>
       </section>
@@ -63,22 +63,21 @@ export function Dining() {
                 private family meals.
               </p>
               <p className="mt-4 text-[15px] leading-[1.72] text-umber">
-                24/7 in-room dining delivery is listed on both Google Maps and the hotel&rsquo;s
-                official Sri Ganganagar webpage.
+                In-room dining service is available around the clock for registered hotel guests.
               </p>
 
               <div className="mt-7 rounded-2xl border border-stone-border bg-alabaster p-5 text-[13px] leading-relaxed text-espresso">
                 <p className="flex items-center gap-2 font-medium text-burgundy">
                   <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Dining Hours &amp; Menu</span>
+                  <span>Reservations &amp; Timings</span>
                 </p>
                 <p className="mt-2 text-umber">
-                  Official opening hours and menu items are not published on Google Maps or the
-                  hotel&rsquo;s Sri Ganganagar webpage. Call{' '}
+                  For today&rsquo;s dining hours, menu selections, and family booth reservations,
+                  please call{' '}
                   <a href={HOTEL.phoneHref} className="font-medium text-espresso underline tabular-nums">
                     {HOTEL.phoneDisplay}
                   </a>{' '}
-                  to confirm current service timings and menu availability.
+                  or send a quick table inquiry.
                 </p>
               </div>
             </Reveal>
@@ -155,8 +154,8 @@ export function Dining() {
                 seating, and an illuminated bar counter for evening gatherings.
               </p>
               <p className="mt-4 text-[13px] leading-relaxed text-[#C7BCB0]">
-                Service hours, beverage menu, and statutory age-verification requirements are
-                managed directly on site.
+                Welcoming evening guests and hotel residents with comfortable booth and table
+                seating.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -178,19 +177,33 @@ export function Dining() {
         </div>
       </section>
 
-      {/* Editorial Honesty Note on Menu & Photography */}
-      <section className="border-t border-stone-border bg-alabaster py-14">
+      {/* Dining Inquiry Banner */}
+      <section className="border-t border-stone-border bg-alabaster py-16">
         <div className="container-editorial">
-          <div className="flex items-start gap-3.5 rounded-2xl border border-stone-border bg-paper p-6 sm:p-8 max-w-4xl">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
-            <div className="text-[14px] leading-relaxed text-umber">
-              <p className="font-medium text-espresso">No Fabricated Menus or Dish Photos</p>
-              <p className="mt-1.5">
-                All photographs on this page depict the real Maharaja Hotel Sri Ganganagar dining
-                hall, private booth, and Madira Bar. No stock food photography or unverified menu
-                dishes are shown — official menu pricing and operating hours will be published once
-                provided directly by hotel management.
+          <div className="flex flex-col gap-6 rounded-3xl border border-stone-border bg-paper p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl space-y-2">
+              <p className="eyebrow">Table Reservations</p>
+              <h2 className="font-serif text-2xl sm:text-3xl text-espresso">
+                Plan a Family Meal or Evening Visit
+              </h2>
+              <p className="text-[14px] leading-relaxed text-umber">
+                Reserve a private booth, check group seating availability, or speak with our dining
+                team directly.
               </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => openDrawer({ mode: 'dining' })}
+                className="btn-primary"
+              >
+                <span>Table inquiry</span>
+                <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+              </button>
+              <a href={HOTEL.phoneHref} className="btn-outline-dark">
+                <Phone className="h-4 w-4 text-brass-text" aria-hidden="true" />
+                <span className="tabular-nums">{HOTEL.phoneDisplay}</span>
+              </a>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, Check, Phone } from 'lucide-react';
+import { ArrowRight, Check, Phone } from 'lucide-react';
 import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
@@ -25,9 +25,9 @@ export function Rooms() {
             </h1>
             <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
-              Accommodation categories listed on the official Maharaja Hotel Sri Ganganagar page:
-              Maharaja Suite, Super Deluxe Room, and Deluxe Room. Contact reception directly for
-              current availability and nightly tariffs.
+              Choose from the Maharaja Suite, Super Deluxe Room, or Deluxe Room — thoughtfully
+              prepared for business stays and family visits in Sri Ganganagar. Contact reception
+              directly for current availability and nightly rates.
             </p>
           </div>
         </div>
@@ -116,28 +116,34 @@ export function Rooms() {
         </div>
       </section>
 
-      {/* Pricing & Policy Verification Transparency Note */}
+      {/* Direct Reservations & Group Stays */}
       <section className="border-t border-stone-border bg-alabaster py-16">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-brass/35 bg-paper p-7 sm:p-9 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-1">
-              <AlertCircle className="h-6 w-6 text-burgundy" aria-hidden="true" />
-            </div>
-            <div className="space-y-3 md:col-span-11">
+          <div className="flex flex-col gap-6 rounded-3xl border border-stone-border bg-paper p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <p className="eyebrow">Direct Desk</p>
               <h2 className="font-serif text-2xl sm:text-3xl text-espresso">
-                Rate &amp; Check-In Timing Notice
+                Direct Reservations &amp; Group Stays
               </h2>
-              <p className="text-[14px] leading-relaxed text-umber max-w-[78ch]">
-                Because published figures differ between the hotel&rsquo;s legacy Sri Ganganagar
-                webpage (which lists older rack tariffs and 1:00 PM check-in / 11:00 AM check-out),
-                Google Maps (showing 12:00 AM / 12:00 AM and dynamic partner prices), and online
-                travel portals, we omit unconfirmed rates here. Please contact reception directly at{' '}
-                <a href={HOTEL.phoneHref} className="font-medium text-burgundy underline underline-offset-4 tabular-nums">
-                  {HOTEL.phoneDisplay}
-                </a>{' '}
-                for verified live tariffs, breakfast inclusions, and exact check-in/check-out
-                timings.
+              <p className="text-[14px] leading-relaxed text-umber">
+                Speak directly with our reception team for today&rsquo;s room tariffs, breakfast
+                inclusions, corporate bookings, extra-bed arrangements, and flexible check-in
+                requests.
               </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => openDrawer({ mode: 'stay' })}
+                className="btn-primary"
+              >
+                <span>Reserve a stay</span>
+                <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+              </button>
+              <a href={HOTEL.phoneHref} className="btn-outline-dark">
+                <Phone className="h-4 w-4 text-brass-text" aria-hidden="true" />
+                <span className="tabular-nums">{HOTEL.phoneDisplay}</span>
+              </a>
             </div>
           </div>
         </div>

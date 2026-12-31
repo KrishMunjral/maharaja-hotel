@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { prefersReducedMotion, revealElement, RevealVariant } from '../lib/motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion, RevealVariant } from '../lib/motion';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -9,9 +9,10 @@ interface RevealProps {
 }
 
 /**
- * Scroll-triggered reveal backed by Web Animations API (fill: 'backwards').
- * Content stays visible by default even if IntersectionObserver is delayed,
- * and temporary compositor layers drop automatically once finished.
+ * Smooth, zero-flash scroll reveal.
+ * Elements below the fold start cleanly hidden via CSS before entering the
+ * viewport, then transition once into view — never flashing visible -> hidden -> visible.
+ * Once revealed, transform resets to `none` so text and photos stay razor-sharp.
  */
 export function Reveal({
   children,
@@ -20,10 +21,20 @@ export function Reveal({
   variant = 'up',
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
+    if (revealed) return;
     const el = ref.current;
-    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRevealed(true);
+      return;
+    }
+
+    // Immediately show elements already inside the initial viewport without a flash.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.05 && rect.bottom > 0) {
+      setRevealed(true);
       return;
     }
 
@@ -31,21 +42,38 @@ export function Reveal({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            revealElement(el, variant, delayMs);
+            setRevealed(true);
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -3% 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [variant, delayMs]);
+  }, [revealed]);
+
+  const variantClass =
+    variant === 'left'
+      ? 'reveal-left'
+      : variant === 'right' || variant === 'row'
+      ? 'reveal-row'
+      : 'reveal-up';
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={`reveal-smooth ${variantClass} ${revealed ? 'is-revealed' : ''} ${className}`}
+      style={
+        !revealed && delayMs > 0
+          ? { transitionDelay: `${Math.min(delayMs, 180)}ms` }
+          : delayMs > 0
+          ? { transitionDelay: `${Math.min(delayMs, 180)}ms` }
+          : undefined
+      }
+    >
       {children}
     </div>
   );

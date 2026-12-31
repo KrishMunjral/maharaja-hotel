@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Copy, Mail, Phone, X } from 'lucide-react';
 import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
+import { lockBackgroundScroll } from '../lib/motion';
 
 type InquiryMode = 'stay' | 'dining';
 
@@ -90,7 +91,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockBackgroundScroll();
     titleRef.current?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -98,7 +99,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlock();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, closeDrawer]);
@@ -192,10 +193,12 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
       {children}
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-[80] flex justify-end">
+          <div className="fixed inset-0 z-[90] flex justify-end overscroll-none">
             <div
-              className="drawer-backdrop absolute inset-0 bg-[#1B070C]/70"
+              className="drawer-backdrop absolute inset-0 touch-none bg-[#1B070C]/72"
               onClick={closeDrawer}
+              onTouchMove={(e) => e.preventDefault()}
+              onWheel={(e) => e.preventDefault()}
               aria-hidden="true"
             />
             <div

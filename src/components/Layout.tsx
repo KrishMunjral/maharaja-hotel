@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
+import { Mail, MapPin, Phone, X } from 'lucide-react';
 import { HOTEL, NAV_LINKS } from '../data/hotelData';
-import { mountElasticScroll } from '../lib/motion';
+import { lockBackgroundScroll, mountElasticScroll } from '../lib/motion';
 import { BrandMark } from './BrandMark';
 import { FloatingMotes } from './FloatingMotes';
 import { GoogleMapsIcon } from './GoogleMapsIcon';
@@ -67,16 +67,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (menuOpen) {
-      setHeaderHidden(false);
-      document.body.style.overflow = 'hidden';
-      closeBtnRef.current?.focus({ preventScroll: true });
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!menuOpen) return;
+    setHeaderHidden(false);
+    const unlock = lockBackgroundScroll();
+    closeBtnRef.current?.focus({ preventScroll: true });
+    return unlock;
   }, [menuOpen]);
 
   useEffect(() => {
@@ -90,7 +85,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const calmTop = isHome && !scrolled && !menuOpen;
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory text-espresso">
+    <div id="app-shell" className="min-h-screen flex flex-col bg-ivory text-espresso">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-burgundy focus:px-5 focus:py-3 focus:text-[14px] focus:font-medium focus:text-paper"
@@ -164,13 +159,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={menuOpen}
               aria-controls="mobile-drawer"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper/70 text-espresso transition-colors hover:border-burgundy hover:text-burgundy active:scale-[0.94]"
+              className={`xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-espresso/20 bg-paper/80 text-espresso transition-colors hover:border-brass hover:text-brass-text active:scale-[0.94] ${
+                menuOpen ? 'menu-toggle-open' : ''
+              }`}
             >
-              {menuOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.5} />
-              ) : (
-                <Menu className="h-5 w-5" strokeWidth={1.5} />
-              )}
+              <span className="menu-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
@@ -263,7 +260,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer ref={footerRef} className="on-dark bg-charcoal text-[#FBF4E8]">
-        <div className="jali-band" aria-hidden="true" />
+        <div className="jali-band jali-band-dark" aria-hidden="true" />
         <div className="container-editorial py-16 lg:py-20">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
             <div className="md:col-span-5 space-y-5">
