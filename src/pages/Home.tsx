@@ -43,8 +43,6 @@ export function Home() {
     path: '/',
   });
 
-  const featuredRooms = ROOM_CATEGORIES.slice(0, 2);
-
   return (
     <div>
       {/* 1. Original Illustrated Heritage Courtyard Hero */}
@@ -57,7 +55,7 @@ export function Home() {
             height={756}
             fetchPriority="high"
             decoding="sync"
-            className="h-full w-full object-cover object-bottom"
+            className="hero-drift h-full w-full object-cover object-bottom"
           />
           {/* Subtle central cream cushion for legibility on narrow mobile screens */}
           <div
@@ -119,10 +117,10 @@ export function Home() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {featuredRooms.map((room, i) => (
-              <Reveal key={room.id} delayMs={i * 70} className="flex">
-                <article className="flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-colors duration-200 hover:border-espresso/30">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {ROOM_CATEGORIES.map((room, i) => (
+              <Reveal key={room.id} delayMs={i * 95} variant="scale" className="flex">
+                <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-stone-border bg-paper p-3 transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:-translate-y-1 hover:border-espresso/30 hover:shadow-[0_14px_34px_-18px_rgba(62,17,27,0.22)]">
                   <div className="overflow-hidden rounded-2xl bg-charcoal">
                     <img
                       src={room.image}
@@ -130,17 +128,17 @@ export function Home() {
                       width={1200}
                       height={800}
                       loading="lazy"
-                      className={`aspect-[16/10] w-full object-cover ${
+                      className={`aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04] ${
                         room.objectPosition ?? 'object-center'
                       }`}
                     />
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-4 px-4 pb-3 pt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-2 pt-5">
                     <div>
                       <p className="text-[12px] font-medium text-brass-text tabular-nums">
                         {room.code}
                       </p>
-                      <h3 className="font-serif text-[30px] leading-tight text-espresso">
+                      <h3 className="font-serif text-[26px] leading-tight text-espresso">
                         {room.name}
                       </h3>
                     </div>
@@ -155,13 +153,6 @@ export function Home() {
               </Reveal>
             ))}
           </div>
-
-          <div className="mt-10 flex justify-center">
-            <Link to="/rooms" className="btn-outline-dark">
-              <span>View all 3 room categories</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -169,15 +160,15 @@ export function Home() {
       <section className="on-dark bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="flex flex-col items-start lg:col-span-5">
+            <Reveal variant="left" className="flex flex-col items-start lg:col-span-5">
               <ArchCrest inverted className="h-6 w-auto" />
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
                 Restaurant &amp; Madira Bar
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/dining" className="btn-ivory">
+                <Link to="/dining" className="btn-ivory group">
                   <span>Explore dining</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
                 <Link to="/contact?inquiry=dining" className="btn-outline-light">
                   Table inquiry
@@ -185,36 +176,36 @@ export function Home() {
               </div>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delayMs={80}>
+            <Reveal variant="right" className="lg:col-span-7" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-12">
+                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-12">
                   <img
                     src={assetUrl('images/restaurant-hall.webp')}
                     alt="Maharaja Hotel restaurant with burgundy booths and carved white jali screens"
                     width={1024}
                     height={683}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
+                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
                   <img
                     src={assetUrl('images/restaurant-booth.webp')}
                     alt="Private family dining booth with leatherette seating"
                     width={1100}
                     height={733}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover"
+                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
+                <div className="group overflow-hidden rounded-3xl border border-[#FBF4E8]/15 sm:col-span-6">
                   <img
                     src={assetUrl('images/madira-bar-counter.webp')}
                     alt="Madira Bar illuminated counter and lounge"
                     width={960}
                     height={500}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover"
+                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
@@ -263,60 +254,68 @@ export function Home() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-            <Link
-              to="/gallery"
-              className="overflow-hidden rounded-3xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 lg:col-span-4"
-            >
-              <img
-                src={assetUrl('images/exterior-elevation.webp')}
-                alt="Maharaja Hotel Sri Ganganagar building facade on Suratgarh Road"
-                width={960}
-                height={1137}
-                loading="lazy"
-                className="aspect-[4/5] h-full w-full object-cover object-[50%_18%]"
-              />
-            </Link>
+            <Reveal variant="scale" className="flex lg:col-span-4">
+              <Link
+                to="/gallery"
+                className="group w-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
+              >
+                <img
+                  src={assetUrl('images/exterior-elevation.webp')}
+                  alt="Maharaja Hotel Sri Ganganagar building facade on Suratgarh Road"
+                  width={960}
+                  height={1137}
+                  loading="lazy"
+                  className="aspect-[4/5] h-full w-full object-cover object-[50%_18%] transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                />
+              </Link>
+            </Reveal>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              <Link
-                to="/gallery"
-                className="overflow-hidden rounded-3xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95 sm:col-span-2"
-              >
-                <img
-                  src={assetUrl('images/restaurant-classic.webp')}
-                  alt="Warm illuminated restaurant dining floor"
-                  width={960}
-                  height={500}
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-              </Link>
-              <Link
-                to="/gallery"
-                className="overflow-hidden rounded-3xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95"
-              >
-                <img
-                  src={assetUrl('images/madira-bar-lounge.webp')}
-                  alt="Madira Bar lounge seating area"
-                  width={1100}
-                  height={733}
-                  loading="lazy"
-                  className="aspect-[4/3] h-full w-full object-cover"
-                />
-              </Link>
-              <Link
-                to="/gallery"
-                className="overflow-hidden rounded-3xl border border-stone-border bg-charcoal transition-opacity duration-200 hover:opacity-95"
-              >
-                <img
-                  src={assetUrl('images/exterior-facade.webp')}
-                  alt="Daylight angle of Maharaja Hotel facade"
-                  width={1100}
-                  height={792}
-                  loading="lazy"
-                  className="aspect-[4/3] h-full w-full object-cover"
-                />
-              </Link>
+              <Reveal variant="up" delayMs={70} className="sm:col-span-2">
+                <Link
+                  to="/gallery"
+                  className="group block overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
+                >
+                  <img
+                    src={assetUrl('images/restaurant-classic.webp')}
+                    alt="Warm illuminated restaurant dining floor"
+                    width={960}
+                    height={500}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                  />
+                </Link>
+              </Reveal>
+              <Reveal variant="up" delayMs={130}>
+                <Link
+                  to="/gallery"
+                  className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
+                >
+                  <img
+                    src={assetUrl('images/madira-bar-lounge.webp')}
+                    alt="Madira Bar lounge seating area"
+                    width={1100}
+                    height={733}
+                    loading="lazy"
+                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                  />
+                </Link>
+              </Reveal>
+              <Reveal variant="up" delayMs={190}>
+                <Link
+                  to="/gallery"
+                  className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
+                >
+                  <img
+                    src={assetUrl('images/exterior-facade.webp')}
+                    alt="Daylight angle of Maharaja Hotel facade"
+                    width={1100}
+                    height={792}
+                    loading="lazy"
+                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                  />
+                </Link>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -326,7 +325,7 @@ export function Home() {
       <section className="on-dark bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-5">
+            <Reveal variant="left" className="lg:col-span-5">
               <ArchCrest inverted className="h-6 w-auto" />
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] text-[#FBF4E8]">
                 Visit Us
@@ -384,7 +383,7 @@ export function Home() {
               </div>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delayMs={80}>
+            <Reveal variant="right" className="lg:col-span-7" delayMs={100}>
               <div className="overflow-hidden rounded-3xl border border-[#FBF4E8]/15 bg-alabaster">
                 <iframe
                   title="Google Maps location for Maharaja Hotel, Suratgarh Road, Hardeep Colony, Sri Ganganagar"

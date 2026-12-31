@@ -211,22 +211,53 @@
   background-size: 16px 10px;
 }
 
-/* Calm, purposeful GPU-composited motion */
+/* Purposeful GPU-composited animations */
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes crestDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes crestDotPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @keyframes routeFade {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -234,37 +265,70 @@
   }
 }
 
+.hero-drift {
+  animation: heroDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.crest-draw .crest-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: crestDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.crest-draw .crest-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: crestDotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
 .hero-rise {
-  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-rise-delay-1 {
-  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .hero-rise-delay-2 {
-  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 .hero-rise-delay-3 {
-  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
 }
 
 .route-enter {
-  animation: routeFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: routeFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-block {
   opacity: 0;
-  transform: translateY(16px);
   transition:
-    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translateY(22px);
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.96);
 }
 
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -272,14 +336,18 @@
     scroll-behavior: auto;
   }
 
+  .hero-drift,
   .hero-rise,
   .hero-rise-delay-1,
   .hero-rise-delay-2,
   .hero-rise-delay-3,
-  .route-enter {
+  .route-enter,
+  .crest-draw .crest-stroke,
+  .crest-draw .crest-dot {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .reveal-block {
