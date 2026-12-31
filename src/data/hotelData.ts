@@ -63,6 +63,12 @@ export const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ] as const;
 
+export interface RoomPhoto {
+  src: string;
+  alt: string;
+  label: string;
+}
+
 export interface RoomCategory {
   id: string;
   code: string;
@@ -70,6 +76,7 @@ export interface RoomCategory {
   subtitle: string;
   image: string;
   imageAlt: string;
+  photos: RoomPhoto[];
   description: string;
   highlights: string[];
   occupancyNote: string;
@@ -83,9 +90,31 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     code: '01',
     name: 'Maharaja Suite',
     subtitle: 'Connecting Suite with Sitting Area',
-    image: assetUrl('images/room-suite-modern.webp'),
+    image: assetUrl('images/room-suite-lounge.webp'),
     imageAlt:
-      'Maharaja Suite bedroom with tufted charcoal headboard, walnut louver partition, and attached study alcove at Maharaja Hotel Sri Ganganagar',
+      'Maharaja Suite featuring a frosted glass partition between the king bedroom and private sitting lounge',
+    photos: [
+      {
+        src: assetUrl('images/room-suite-lounge.webp'),
+        alt: 'Maharaja Suite frosted glass partition linking the king bedroom and private sitting lounge',
+        label: 'Suite & Lounge',
+      },
+      {
+        src: assetUrl('images/room-suite-king.webp'),
+        alt: 'Maharaja Suite king bed with crisp white linens, crimson runner, and paneled headboard',
+        label: 'King Bed',
+      },
+      {
+        src: assetUrl('images/room-suite-modern.webp'),
+        alt: 'Maharaja Suite alternate view with charcoal tufted headboard and timber louver partition',
+        label: 'Partition View',
+      },
+      {
+        src: assetUrl('images/room-bathroom.webp'),
+        alt: 'Modern tiled en-suite bathroom with glass walk-in shower and vanity mirror',
+        label: 'En-Suite Bath',
+      },
+    ],
     description:
       'Our flagship suite pairs a warm wood-paneled sleeping area with a partitioned sitting and work vestibule. Designed for extended business stays and families who appreciate generous separation and quiet comfort.',
     highlights: [
@@ -109,6 +138,28 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     image: assetUrl('images/room-super-deluxe.webp'),
     imageAlt:
       'Super Deluxe room featuring crisp white linen with deep burgundy runner, tufted leather headboard, two high-back armchairs, and beamed ceiling lighting',
+    photos: [
+      {
+        src: assetUrl('images/room-super-deluxe.webp'),
+        alt: 'Super Deluxe room with twin lounge armchairs, burgundy runner, and wood flooring',
+        label: 'Lounge View',
+      },
+      {
+        src: assetUrl('images/room-super-deluxe-bed.webp'),
+        alt: 'Super Deluxe king bed angle with flat-screen TV, bedside table, and wardrobe',
+        label: 'King Bed & TV',
+      },
+      {
+        src: assetUrl('images/room-super-deluxe-alt.webp'),
+        alt: 'Super Deluxe room showing window blind, recessed ceiling beams, and warm lighting',
+        label: 'Interior View',
+      },
+      {
+        src: assetUrl('images/room-bathroom.webp'),
+        alt: 'Modern tiled en-suite bathroom with glass walk-in shower and vanity mirror',
+        label: 'En-Suite Bath',
+      },
+    ],
     description:
       'A bright, generously proportioned room finished in dark walnut flooring, crisp linens accented in deep burgundy, twin lounge armchairs with ottoman, and warm recessed ceiling beams for relaxed evenings.',
     highlights: [
@@ -129,9 +180,31 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     code: '03',
     name: 'Deluxe Room',
     subtitle: 'Comfortable Business & Family Stay',
-    image: assetUrl('images/room-minibar-detail.webp'),
+    image: assetUrl('images/room-deluxe-king.webp'),
     imageAlt:
-      'Dark walnut in-room credenza holding a compact minibar refrigerator and tea and coffee kettle station inside Maharaja Hotel Sri Ganganagar',
+      'Deluxe King Room with tufted charcoal headboard, crisp white linens, walnut floor, roller blind, and armchair seating',
+    photos: [
+      {
+        src: assetUrl('images/room-deluxe-king.webp'),
+        alt: 'Deluxe King Room with tufted charcoal headboard, crisp white linens, and seating corner',
+        label: 'King Bed',
+      },
+      {
+        src: assetUrl('images/room-deluxe-twin.webp'),
+        alt: 'Deluxe Twin Room with two crisp twin beds, tufted headboards, and lounge chairs',
+        label: 'Twin Beds',
+      },
+      {
+        src: assetUrl('images/room-deluxe-warm.webp'),
+        alt: 'Warm golden twin room with patterned wall and comfortable side table',
+        label: 'Warm Twin',
+      },
+      {
+        src: assetUrl('images/room-bathroom.webp'),
+        alt: 'Modern tiled en-suite bathroom with glass walk-in shower and vanity mirror',
+        label: 'En-Suite Bath',
+      },
+    ],
     description:
       'Well-appointed rooms tailored for overnight travelers and visiting professionals arriving along Suratgarh Road (NH 62). Every stay includes air conditioning, Wi-Fi, flat-screen entertainment, in-room refreshments, and round-the-clock service.',
     highlights: [
@@ -165,6 +238,38 @@ export interface GalleryItem {
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'suite-lounge',
+    title: 'Maharaja Suite — Sitting Lounge & Bedroom',
+    category: 'Rooms',
+    src: assetUrl('images/room-suite-lounge.webp'),
+    alt: 'Maharaja Suite frosted glass partition linking the king bedroom and private sitting lounge',
+    width: 1000,
+    height: 667,
+    sourceLabel: '',
+    featured: true,
+  },
+  {
+    id: 'deluxe-king',
+    title: 'Deluxe Room — King Bed',
+    category: 'Rooms',
+    src: assetUrl('images/room-deluxe-king.webp'),
+    alt: 'Deluxe King Room with tufted charcoal headboard, crisp white linens, and seating corner',
+    width: 1000,
+    height: 562,
+    sourceLabel: '',
+    featured: true,
+  },
+  {
+    id: 'deluxe-twin',
+    title: 'Deluxe Room — Twin Beds',
+    category: 'Rooms',
+    src: assetUrl('images/room-deluxe-twin.webp'),
+    alt: 'Deluxe Twin Room with two crisp twin beds, tufted headboards, and lounge chairs',
+    width: 1000,
+    height: 562,
+    sourceLabel: '',
+  },
   {
     id: 'suite-modern',
     title: 'Maharaja Suite — Louvered Partition View',

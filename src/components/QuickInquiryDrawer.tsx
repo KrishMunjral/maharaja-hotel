@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Copy, Mail, Phone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Mail, Phone, X } from 'lucide-react';
 import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { lockBackgroundScroll } from '../lib/motion';
 
@@ -52,6 +52,8 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
   const [step, setStep] = useState<'form' | 'review'>('form');
   const [mode, setMode] = useState<InquiryMode>('stay');
   const [room, setRoom] = useState<string>(ROOM_CATEGORIES[0].name);
+  const [photoIdx, setPhotoIdx] = useState<number>(0);
+  const touchStartXRef = useRef<number | null>(null);
   const [checkIn, setCheckIn] = useState<string>('');
   const [checkOut, setCheckOut] = useState<string>('');
   const [guests, setGuests] = useState<number>(2);
@@ -76,6 +78,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
     } else if (!ROOM_CATEGORIES.some((r) => r.name === room)) {
       setRoom(ROOM_CATEGORIES[0].name);
     }
+    setPhotoIdx(0);
     setStep('form');
     setError('');
     setCopied(false);
@@ -103,6 +106,16 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, closeDrawer]);
+
+  const selectedRoomObj =
+    ROOM_CATEGORIES.find((r) => r.name === room) ?? ROOM_CATEGORIES[0];
+  const roomPhotos = selectedRoomObj.photos;
+  const activePhoto = roomPhotos[photoIdx] ?? roomPhotos[0];
+
+  const prevPhoto = () =>
+    setPhotoIdx((i) => (i - 1 + roomPhotos.length) % roomPhotos.length);
+  const nextPhoto = () =>
+    setPhotoIdx((i) => (i + 1) % roomPhotos.length);
 
   const nights =
     mode === 'stay' && checkIn && checkOut && checkOut > checkIn
@@ -274,26 +287,111 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                     </div>
 
                     {mode === 'stay' && (
-                      <div>
-                        <label
-                          htmlFor="qi-room"
-                          className="mb-1.5 block text-[13px] font-medium text-espresso"
-                        >
-                          Room category
-                        </label>
-                        <select
-                          id="qi-room"
-                          value={room}
-                          onChange={(e) => setRoom(e.target.value)}
-                          className="field-input"
-                        >
-                          {ROOM_CATEGORIES.map((rc) => (
-                            <option key={rc.id} value={rc.name}>
-                              {rc.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <>
+                        {/* Interactive Multi-Photo Room Gallery Carousel */}
+                        <div className="space-y-2.5">
+                          <div
+                            className="relative overflow-hidden rounded-2xl border border-stone-border bg-alabaster"
+                            onTouchStart={(e) => {
+                              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+                            }}
+                            onTouchEnd={(e) => {
+                              if (touchStartXRef.current === null) return;
+                              const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+                              const diff = touchStartXRef.current - endX;
+                              if (diff > 40) nextPhoto();
+                              if (diff < -40) prevPhoto();
+                              touchStartXRef.current = null;
+                            }}
+                          >
+                            <img
+                              key={activePhoto.src}
+                              src={activePhoto.src}
+                              alt={activePhoto.alt}
+                              className="carousel-fade aspect-[16/10] w-full object-cover"
+                            />
+
+                            {roomPhotos.length > 1 && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={prevPhoto}
+                                  aria-label="Previous room photo"
+                                  className="absolute left-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-paper/90 text-espresso shadow-sm transition-transform hover:scale-105 active:scale-95"
+                                >
+                                  <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={nextPhoto}
+                                  aria-label="Next room photo"
+                                  className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-paper/90 text-espresso shadow-sm transition-transform hover:scale-105 active:scale-95"
+                                >
+                                  <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
+                                </button>
+                              </>
+                            )}
+
+                            <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
+                              <span className="rounded-full bg-[#241612]/80 px-3 py-1 text-[11px] font-medium text-paper">
+                                {activePhoto.label}
+                              </span>
+                              <span className="rounded-full bg-[#241612]/80 px-2.5 py-1 text-[11px] font-medium text-brass-light tabular-nums">
+                                {photoIdx + 1} / {roomPhotos.length}
+                              </span>
+                            </div>
+                          </div>
+
+                          {roomPhotos.length > 1 && (
+                            <div className="grid grid-cols-4 gap-2">
+                              {roomPhotos.map((p, idx) => (
+                                <button
+                                  key={p.src}
+                                  type="button"
+                                  onClick={() => setPhotoIdx(idx)}
+                                  aria-label={`View ${p.label}`}
+                                  aria-current={idx === photoIdx ? 'true' : undefined}
+                                  className={`overflow-hidden rounded-xl border-2 transition-[border-color,opacity,transform] duration-200 active:scale-95 ${
+                                    idx === photoIdx
+                                      ? 'border-brass opacity-100'
+                                      : 'border-transparent opacity-65 hover:opacity-100'
+                                  }`}
+                                >
+                                  <img
+                                    src={p.src}
+                                    alt=""
+                                    className="aspect-[4/3] w-full object-cover"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="qi-room"
+                            className="mb-1.5 block text-[13px] font-medium text-espresso"
+                          >
+                            Room category
+                          </label>
+                          <select
+                            id="qi-room"
+                            value={room}
+                            onChange={(e) => {
+                              setRoom(e.target.value);
+                              setPhotoIdx(0);
+                            }}
+                            className="field-input"
+                          >
+                            {ROOM_CATEGORIES.map((rc) => (
+                              <option key={rc.id} value={rc.name}>
+                                {rc.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </>
                     )}
 
                     <div className="grid grid-cols-2 gap-3">

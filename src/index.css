@@ -598,10 +598,21 @@
   }
 }
 
+@keyframes carouselFade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes routeFade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -702,8 +713,12 @@
   animation: ruleSlideRight 0.7s 0.16s var(--ease-settle) backwards;
 }
 
+.carousel-fade {
+  animation: carouselFade 0.42s var(--ease-settle) backwards;
+}
+
 .route-enter {
-  animation: routeFade 0.36s var(--ease-settle) backwards;
+  animation: routeFade 0.45s var(--ease-settle) backwards;
 }
 
 .drawer-backdrop {

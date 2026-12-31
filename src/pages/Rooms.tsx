@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, Check, Phone } from 'lucide-react';
 import { HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
@@ -6,6 +7,7 @@ import { Reveal } from '../components/Reveal';
 
 export function Rooms() {
   const { openDrawer } = useInquiryDrawer();
+  const [activePhotos, setActivePhotos] = useState<Record<string, number>>({});
   usePageMeta({
     title: 'Rooms & Suites | Maharaja Hotel, Sri Ganganagar',
     description:
@@ -38,27 +40,51 @@ export function Rooms() {
         <div className="container-editorial space-y-20 sm:space-y-28">
           {ROOM_CATEGORIES.map((room, index) => {
             const reversed = index % 2 === 1;
+            const pIdx = activePhotos[room.id] ?? 0;
+            const shownPhoto = room.photos[pIdx] ?? room.photos[0];
             return (
               <Reveal key={room.id} variant="card">
                 <article
                   id={room.id}
                   className="grid grid-cols-1 items-center gap-10 border-b border-stone-border pb-20 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-14"
                 >
-                  <div
-                    className={`overflow-hidden rounded-2xl border border-stone-border bg-charcoal lg:col-span-6 ${
-                      reversed ? 'lg:order-2' : ''
-                    }`}
-                  >
-                    <img
-                      src={room.image}
-                      alt={room.imageAlt}
-                      width={1200}
-                      height={800}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      className={`aspect-[4/3] w-full object-cover ${
-                        room.objectPosition ?? 'object-center'
-                      } transition-transform duration-700 ease-editorial hover:scale-[1.03]`}
-                    />
+                  <div className={`space-y-3 lg:col-span-6 ${reversed ? 'lg:order-2' : ''}`}>
+                    <div className="overflow-hidden rounded-3xl border border-stone-border bg-alabaster">
+                      <img
+                        key={shownPhoto.src}
+                        src={shownPhoto.src}
+                        alt={shownPhoto.alt}
+                        width={1000}
+                        height={667}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        className="carousel-fade aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 gap-2.5">
+                      {room.photos.map((photo, idx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() =>
+                            setActivePhotos((prev) => ({ ...prev, [room.id]: idx }))
+                          }
+                          aria-label={`View ${room.name} — ${photo.label}`}
+                          aria-current={idx === pIdx ? 'true' : undefined}
+                          className={`overflow-hidden rounded-xl border-2 transition-[border-color,opacity,transform] duration-200 active:scale-95 ${
+                            idx === pIdx
+                              ? 'border-brass opacity-100'
+                              : 'border-transparent opacity-65 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt=""
+                            loading="lazy"
+                            className="aspect-[4/3] w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className={`lg:col-span-6 ${reversed ? 'lg:order-1' : ''}`}>
