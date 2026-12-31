@@ -208,7 +208,7 @@ export function Gallery() {
             aria-modal="true"
             aria-label={selectedItem.title}
             onClick={closeLightbox}
-            className="drawer-backdrop on-dark fixed inset-0 z-[70] flex flex-col justify-between bg-charcoal/95 p-4 sm:p-8 text-[#F5F0E8] backdrop-blur-sm"
+            className="drawer-backdrop on-dark fixed inset-0 z-[70] flex flex-col justify-between bg-charcoal/95 p-4 sm:p-8 text-[#F5F0E8]"
           >
             {/* Top Bar */}
             <div

@@ -194,7 +194,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
         createPortal(
           <div className="fixed inset-0 z-[80] flex justify-end">
             <div
-              className="drawer-backdrop absolute inset-0 bg-[#1B070C]/65 backdrop-blur-[2px]"
+              className="drawer-backdrop absolute inset-0 bg-[#1B070C]/70"
               onClick={closeDrawer}
               aria-hidden="true"
             />
@@ -286,7 +286,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                         >
                           {ROOM_CATEGORIES.map((rc) => (
                             <option key={rc.id} value={rc.name}>
-                              {rc.name} — {rc.subtitle}
+                              {rc.name}
                             </option>
                           ))}
                         </select>
