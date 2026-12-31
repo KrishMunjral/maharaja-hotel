@@ -489,28 +489,36 @@
   }
 }
 
-@keyframes ruleGrow {
+@keyframes ruleSlideLeft {
   from {
-    transform: scaleX(0);
-    opacity: 0.25;
+    opacity: 0;
+    transform: translateX(12px);
   }
   to {
-    transform: scaleX(1);
     opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ruleSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
 @keyframes emblemUnfold {
   from {
     opacity: 0;
-    transform: scale(0.45) rotate(-12deg);
-  }
-  65% {
-    transform: scale(1.08) rotate(2deg);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: translateY(0);
   }
 }
 
@@ -584,17 +592,15 @@
 }
 
 .crest-unfold .crest-rule-left {
-  transform-origin: right center;
-  animation: ruleGrow 0.72s 0.14s var(--ease-settle) backwards;
+  animation: ruleSlideLeft 0.65s 0.14s var(--ease-settle) backwards;
 }
 
 .crest-unfold .crest-rule-right {
-  transform-origin: left center;
-  animation: ruleGrow 0.72s 0.14s var(--ease-settle) backwards;
+  animation: ruleSlideRight 0.65s 0.14s var(--ease-settle) backwards;
 }
 
 .crest-unfold .crest-emblem {
-  animation: emblemUnfold 0.78s var(--ease-settle) backwards;
+  animation: emblemUnfold 0.72s var(--ease-settle) backwards;
 }
 
 .hero-rise {
@@ -618,8 +624,7 @@
 }
 
 .hero-rule-draw {
-  transform-origin: left center;
-  animation: ruleGrow 0.8s 0.2s var(--ease-settle) backwards;
+  animation: ruleSlideRight 0.72s 0.2s var(--ease-settle) backwards;
 }
 
 .route-enter {
