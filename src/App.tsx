@@ -1,0 +1,29 @@
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { About } from './pages/About';
+import { Rooms } from './pages/Rooms';
+import { Dining } from './pages/Dining';
+import { Gallery } from './pages/Gallery';
+import { Facilities } from './pages/Facilities';
+import { Location } from './pages/Location';
+import { Contact } from './pages/Contact';
+import { NotFound } from './pages/NotFound';
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/rooms" element={<Rooms />} />
+        <Route path="/dining" element={<Dining />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/facilities" element={<Facilities />} />
+        <Route path="/location" element={<Location />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Layout>
+  );
+}
