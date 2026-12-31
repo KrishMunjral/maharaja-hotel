@@ -3,6 +3,7 @@ import { Accessibility, ExternalLink, MapPin, Navigation, Phone } from 'lucide-r
 import { HOTEL, NEARBY_LANDMARKS } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 
 export function Location() {
   usePageMeta({
@@ -19,10 +20,12 @@ export function Location() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Location &amp; Arrival</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Suratgarh Road, Hardeep Colony
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Suratgarh Road, Hardeep Colony"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={60}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Positioned directly along NH 62 near Shiv Circle in Sri Ganganagar, Rajasthan — a
               straightforward arrival from the highway, railway station, and nearby city temples.
@@ -100,7 +103,7 @@ export function Location() {
               </div>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delayMs={80}>
+            <Reveal variant="curtain" className="lg:col-span-7" delayMs={80}>
               <div className="h-full min-h-[380px] overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
                 <iframe
                   title="Interactive Google Map of Maharaja Hotel, Suratgarh Road, Hardeep Colony, Sri Ganganagar"

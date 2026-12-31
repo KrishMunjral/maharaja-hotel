@@ -3,6 +3,7 @@ import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/hotelData';
 import { captureFlipPositions, playFlipReflow } from '../lib/motion';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { ImageLightbox } from '../components/ImageLightbox';
 
 const CATEGORIES: Array<'All' | GalleryCategory> = [
@@ -62,10 +63,12 @@ export function Gallery() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Visual Archive</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Property Gallery
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Property Gallery"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={70}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Explore Maharaja Hotel, Sri Ganganagar — exterior, rooms, restaurant, private dining
               booth, and Madira Bar. Select any frame to view it fullscreen.
@@ -118,7 +121,7 @@ export function Gallery() {
           <div ref={gridRef} className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {visibleItems.map((item, idx) => (
               <div key={item.id} data-flip-id={item.id} className="mb-6 break-inside-avoid">
-                <Reveal variant="card" delayMs={Math.min(idx * 40, 180)}>
+                <Reveal variant="focus" delayMs={Math.min(idx * 45, 220)}>
                 <button
                   type="button"
                   onClick={(e) => {

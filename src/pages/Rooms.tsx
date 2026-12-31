@@ -4,6 +4,7 @@ import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 
 export function Rooms() {
   const { openDrawer } = useInquiryDrawer();
@@ -22,10 +23,12 @@ export function Rooms() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Accommodation</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Rooms &amp; Suites
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Rooms & Suites"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={70}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Choose from the Maharaja Suite, Super Deluxe Room, or Deluxe Room — thoughtfully
               prepared for business stays and family visits in Sri Ganganagar. Published room rates
@@ -44,7 +47,7 @@ export function Rooms() {
             const pIdx = activePhotos[room.id] ?? 0;
             const shownPhoto = room.photos[pIdx] ?? room.photos[0];
             return (
-              <Reveal key={room.id} variant="card">
+              <Reveal key={room.id} variant={reversed ? 'right' : 'left'}>
                 <article
                   id={room.id}
                   className="grid grid-cols-1 items-center gap-10 border-b border-stone-border pb-20 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-14"

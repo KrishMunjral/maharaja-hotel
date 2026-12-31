@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Star } from 'lucide-rea
 import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { ImageLightbox, LightboxImage } from '../components/ImageLightbox';
 import { GuestReviews } from '../components/GuestReviews';
 
@@ -52,10 +53,12 @@ export function About() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">About the Property</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Hospitality built around comfort and straightforward access.
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Hospitality built around comfort and straightforward access."
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={42}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.72] text-umber">
               Located on Suratgarh Road (NH 62) in Hardeep Colony near Shiv Circle,{' '}
               <strong className="text-espresso">Maharaja Hotel</strong> serves business travelers,
@@ -108,7 +111,7 @@ export function About() {
               </div>
             </Reveal>
 
-            <Reveal className="lg:col-span-6" delayMs={100}>
+            <Reveal variant="curtain" className="lg:col-span-6" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {ABOUT_PHOTOS.map((photo, idx) => (
                   <button
@@ -143,7 +146,7 @@ export function About() {
       <section className="border-y border-stone-border bg-alabaster py-20">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
+            <Reveal variant="scale" className="lg:col-span-5">
               <div className="rounded-2xl border border-stone-border bg-paper p-8">
                 <p className="eyebrow">Guest Rating</p>
                 <div className="mt-4 flex items-baseline gap-3">

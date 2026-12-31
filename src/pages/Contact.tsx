@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
+import { SplitHeadline } from '../components/SplitHeadline';
 import {
   buildVerifiedWhatsAppUrl,
   checkRateLimit,
@@ -207,10 +208,12 @@ export function Contact() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Contact &amp; Reservations</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Direct Reservation Inquiry
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Direct Reservation Inquiry"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={60}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Submit your stay or dining request below, or call the front desk directly at{' '}
               <a

@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
 import { HOTEL, VERIFIED_FACILITY_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 
 export function Facilities() {
@@ -21,10 +22,12 @@ export function Facilities() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Facilities &amp; Services</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Amenities &amp; Guest Services
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Amenities & Guest Services"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={60}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Everything designed to make your stay in Sri Ganganagar comfortable — from cool, quiet
               rooms and complimentary parking to round-the-clock room service and on-site dining.
@@ -37,7 +40,7 @@ export function Facilities() {
       <section className="py-16 sm:py-24">
         <div className="container-editorial space-y-16">
           {VERIFIED_FACILITY_CATEGORIES.map((category, idx) => (
-            <Reveal key={category.id} delayMs={Math.min(idx * 50, 150)}>
+            <Reveal key={category.id} variant="card" delayMs={Math.min(idx * 55, 165)}>
               <div className="grid grid-cols-1 gap-8 border-b border-stone-border pb-16 last:border-b-0 last:pb-0 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                   <p className="eyebrow tabular-nums">0{idx + 1}</p>

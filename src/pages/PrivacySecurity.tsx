@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Lock, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
+import { SplitHeadline } from '../components/SplitHeadline';
 
 export function PrivacySecurity() {
   usePageMeta({
@@ -18,10 +19,12 @@ export function PrivacySecurity() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Trust &amp; Compliance</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.06] text-espresso">
-              Privacy, Security &amp; Legal Notice
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Privacy, Security & Legal Notice"
+              className="mt-3 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.06] text-espresso"
+              staggerMs={55}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[64ch] text-[16px] leading-[1.72] text-umber">
               This page explains how Maharaja Hotel, Sri Ganganagar collects, uses, and protects
               guest information in alignment with applicable Indian laws, including the Digital

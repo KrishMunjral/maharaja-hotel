@@ -292,29 +292,128 @@
   outline-offset: 6px;
 }
 
-/* Zero-glitch scroll reveals: start cleanly hidden before viewport, glide smoothly once */
+/* Zero-glitch cinematic scroll reveals: distinct motion metaphors per section.
+   Every variant starts cleanly hidden via CSS before viewport, then settles to
+   transform/clip-path/filter: none so text and images render razor-sharp. */
 .reveal-smooth {
   opacity: 0;
   transition:
-    opacity 0.56s var(--ease-settle),
-    transform 0.58s var(--ease-settle);
+    opacity 0.62s var(--ease-settle),
+    transform 0.68s var(--ease-settle),
+    clip-path 0.78s var(--ease-settle),
+    filter 0.7s var(--ease-settle);
 }
 
 .reveal-up {
-  transform: translateY(18px);
+  transform: translateY(20px);
 }
 
 .reveal-left {
-  transform: translateX(-16px);
+  transform: translateX(-20px);
 }
 
 .reveal-row {
   transform: translateX(16px);
 }
 
+.reveal-scale {
+  transform: scale(0.95);
+}
+
+/* Subtle 3D architectural card perspective entrance */
+.reveal-card {
+  transform: perspective(900px) translateY(24px) rotateX(4deg) scale(0.985);
+  transform-origin: center bottom;
+}
+
+/* Editorial velvet-curtain image mask reveal (gentle inset, never harsh 80% slicing) */
+.reveal-curtain {
+  clip-path: inset(0 0 14% 0 round 24px);
+  transform: translateY(16px) scale(1.02);
+}
+
+/* Photographic blur-to-focus entrance for gallery mosaic frames */
+.reveal-focus {
+  filter: blur(5px);
+  transform: scale(1.03);
+}
+
 .reveal-smooth.is-revealed {
   opacity: 1;
   transform: none;
+  clip-path: none;
+  filter: none;
+}
+
+/* Smooth magnetic return transition on desktop buttons */
+.btn-primary,
+.btn-ivory {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    translate 0.34s var(--ease-spring);
+}
+
+/* Gentle masked word-by-word split headline reveal */
+@keyframes splitWordRise {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.split-word {
+  animation: splitWordRise 0.72s var(--ease-settle) backwards;
+}
+
+/* Slow, regal Ken Burns drift for Hero & Dining photography */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+/* Subtle editorial dark-band gradient breath */
+@keyframes subtleWarmShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.warm-gradient-band {
+  background-image: linear-gradient(125deg, #231e1a 0%, #2e2722 45%, #231e1a 100%);
+  background-size: 200% 200%;
+  animation: subtleWarmShift 16s ease-in-out infinite;
+}
+
+/* Subtle accordion content fade-slide on open */
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > p {
+  animation: faqReveal 0.3s var(--ease-settle) backwards;
 }
 
 .courtyard-motes {
@@ -483,14 +582,6 @@
       display: none;
     }
   }
-
-  @supports (animation-timeline: scroll()) {
-    .hero-parallax-wrap {
-      animation: heroParallax linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-  }
 }
 
 /* Keyframes */
@@ -536,12 +627,6 @@
   }
 }
 
-@keyframes heroParallax {
-  to {
-    transform: translateY(6%) scale(1.06);
-  }
-}
-
 @keyframes heroRise {
   from {
     opacity: 0;
@@ -550,15 +635,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes heroDrift {
-  0% {
-    transform: scale(1.03);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 
@@ -648,17 +724,6 @@
   }
 }
 
-@keyframes mobileNavArrive {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes mobileNavItem {
   from {
     opacity: 0;
@@ -671,7 +736,8 @@
 }
 
 .hero-drift {
-  animation: heroDrift 1.8s var(--ease-settle) backwards;
+  animation: heroKenBurns 24s ease-in-out infinite;
+  will-change: transform;
 }
 
 .crest-unfold .crest-rule-left {
@@ -700,10 +766,6 @@
 
 .hero-rise-delay-3 {
   animation: heroRise 0.7s var(--ease-settle) 0.24s backwards;
-}
-
-.hero-image-settle {
-  animation: heroDrift 1.6s var(--ease-settle) backwards;
 }
 
 .hero-rule-draw {
@@ -758,9 +820,14 @@
   .reveal-smooth {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
     transition: none !important;
   }
 
+  .split-word,
+  .warm-gradient-band,
+  .hero-drift,
   .courtyard-motes,
   .jali-band::before {
     animation: none !important;

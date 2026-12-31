@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { HOTEL, LEGAL_LINKS, NAV_LINKS } from '../data/hotelData';
-import { mountElasticScroll } from '../lib/motion';
+import { mountElasticScroll, mountHeroParallax, mountMagneticButtons } from '../lib/motion';
 import { BrandMark } from './BrandMark';
 import { FloatingMotes } from './FloatingMotes';
 import { useInquiryDrawer } from './QuickInquiryDrawer';
@@ -32,6 +32,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     return mountElasticScroll(mainRef.current, footerRef.current);
   }, []);
+
+  useEffect(() => {
+    return mountMagneticButtons();
+  }, []);
+
+  useEffect(() => {
+    return mountHeroParallax();
+  }, [pathname]);
 
   useEffect(() => {
     let rafId = 0;

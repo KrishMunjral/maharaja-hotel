@@ -60,19 +60,21 @@ export function Reveal({
       ? 'reveal-left'
       : variant === 'right' || variant === 'row'
       ? 'reveal-row'
+      : variant === 'curtain'
+      ? 'reveal-curtain'
+      : variant === 'focus'
+      ? 'reveal-focus'
+      : variant === 'card'
+      ? 'reveal-card'
+      : variant === 'scale'
+      ? 'reveal-scale'
       : 'reveal-up';
 
   return (
     <div
       ref={ref}
       className={`reveal-smooth ${variantClass} ${revealed ? 'is-revealed' : ''} ${className}`}
-      style={
-        !revealed && delayMs > 0
-          ? { transitionDelay: `${Math.min(delayMs, 180)}ms` }
-          : delayMs > 0
-          ? { transitionDelay: `${Math.min(delayMs, 180)}ms` }
-          : undefined
-      }
+      style={delayMs > 0 ? { transitionDelay: `${Math.min(delayMs, 260)}ms` } : undefined}
     >
       {children}
     </div>

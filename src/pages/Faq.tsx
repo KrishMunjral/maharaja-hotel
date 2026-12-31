@@ -4,6 +4,8 @@ import { ChevronDown, Phone } from 'lucide-react';
 import { formatINR, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
+import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 
 const FAQS = [
   {
@@ -83,10 +85,12 @@ export function Faq() {
         <div className="container-editorial">
           <div className="max-w-3xl">
             <p className="eyebrow">Guest Help</p>
-            <h1 className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso">
-              Frequently Asked Questions
-            </h1>
-            <div className="mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <SplitHeadline
+              text="Frequently Asked Questions"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={60}
+            />
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
             <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
               Quick answers about room rates, booking inquiries, ID requirements, amenities, and
               visiting Maharaja Hotel on Suratgarh Road, Sri Ganganagar.
@@ -98,22 +102,23 @@ export function Faq() {
       <section className="py-16 sm:py-24">
         <div className="container-editorial max-w-4xl space-y-3">
           {FAQS.map((item, idx) => (
-            <details
-              key={item.q}
-              open={idx === 0}
-              className="group rounded-2xl border border-stone-border bg-paper px-6 py-4 transition-colors open:border-brass/60"
-            >
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-serif text-[22px] leading-snug text-espresso">
-                <span>{item.q}</span>
-                <ChevronDown
-                  className="h-5 w-5 shrink-0 text-brass-text transition-transform duration-200 group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-3 border-t border-stone-border/70 pt-3 text-[15px] leading-[1.72] text-umber">
-                {item.a}
-              </p>
-            </details>
+            <Reveal key={item.q} variant="up" delayMs={Math.min(idx * 35, 180)}>
+              <details
+                open={idx === 0}
+                className="group rounded-2xl border border-stone-border bg-paper px-6 py-4 transition-colors open:border-brass/60"
+              >
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-serif text-[22px] leading-snug text-espresso">
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-brass-text transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 border-t border-stone-border/70 pt-3 text-[15px] leading-[1.72] text-umber">
+                  {item.a}
+                </p>
+              </details>
+            </Reveal>
           ))}
 
           <div className="mt-10 flex flex-col gap-5 rounded-3xl border border-stone-border bg-alabaster p-7 sm:flex-row sm:items-center sm:justify-between">

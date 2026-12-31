@@ -3,6 +3,7 @@ import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 
 export function Dining() {
   const { openDrawer } = useInquiryDrawer();
@@ -18,23 +19,30 @@ export function Dining() {
     <div>
       {/* Editorial Dining Hero */}
       <section className="on-dark relative flex min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] items-end overflow-hidden bg-charcoal text-[#F5F0E8]">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div
+          data-parallax="0.14"
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
           <img
             src={assetUrl('images/restaurant-hall.webp')}
             alt=""
             width={1024}
             height={683}
             fetchPriority="high"
-            className="hero-image-settle h-full w-full object-cover object-center"
+            className="hero-drift h-full w-full object-cover object-center"
           />
           <div className="dining-hero-scrim absolute inset-0" />
         </div>
 
         <div className="container-editorial relative z-10 py-16 sm:py-24">
           <p className="hero-rise eyebrow-dark">Dining &amp; Lounge</p>
-          <h1 className="hero-rise-delay-1 mt-3 max-w-3xl font-serif text-[clamp(2.5rem,5.2vw,4.4rem)] leading-[1.06] text-[#F5F0E8]">
-            The Restaurant &amp; Madira Bar
-          </h1>
+          <SplitHeadline
+            text="The Restaurant & Madira Bar"
+            baseDelayMs={90}
+            staggerMs={65}
+            className="mt-3 max-w-3xl font-serif text-[clamp(2.5rem,5.2vw,4.4rem)] leading-[1.06] text-[#F5F0E8]"
+          />
           <div className="hero-rule-draw mt-6 h-[1px] w-20 bg-brass-light" aria-hidden="true" />
           <p className="hero-rise-delay-2 mt-5 max-w-[58ch] text-[16px] leading-[1.7] text-[#E6DDD1]">
             Enjoy warm family dining at our in-house restaurant and relaxed evenings at Madira Bar,
@@ -111,7 +119,7 @@ export function Dining() {
       </section>
 
       {/* Madira Bar Showcase (Charcoal Band) */}
-      <section className="on-dark bg-charcoal py-20 sm:py-28 text-[#F5F0E8]">
+      <section className="on-dark warm-gradient-band bg-charcoal py-20 sm:py-28 text-[#F5F0E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <Reveal variant="curtain" className="lg:col-span-7 lg:order-2">

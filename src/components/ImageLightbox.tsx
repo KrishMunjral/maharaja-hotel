@@ -104,9 +104,10 @@ export function ImageLightbox({
         )}
 
         <img
+          key={item.src}
           src={item.src}
           alt={item.alt}
-          className="max-h-[72vh] max-w-full rounded-xl border border-[#F5F0E8]/15 object-contain"
+          className="carousel-fade max-h-[72vh] max-w-full rounded-xl border border-[#F5F0E8]/15 object-contain"
         />
 
         {items.length > 1 && (

@@ -22,6 +22,7 @@ import {
 } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { ArchCrest } from '../components/ArchCrest';
 import { GoogleMapsIcon } from '../components/GoogleMapsIcon';
 import { useInquiryDrawer } from '../components/QuickInquiryDrawer';
@@ -55,6 +56,7 @@ export function Home() {
         className="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] items-center justify-center overflow-hidden bg-ivory pt-16"
       >
         <div
+          data-parallax="0.16"
           className="hero-parallax-wrap pointer-events-none absolute inset-0"
           aria-hidden="true"
         >
@@ -80,9 +82,12 @@ export function Home() {
         <div className="container-editorial relative z-10 flex flex-col items-center py-12 text-center sm:py-16 lg:-mt-16">
           <ArchCrest />
 
-          <h1 className="hero-rise-delay-1 mt-4 font-serif text-[clamp(3.2rem,8vw,6.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-espresso">
-            Maharaja Hotel
-          </h1>
+          <SplitHeadline
+            text="Maharaja Hotel"
+            baseDelayMs={110}
+            staggerMs={80}
+            className="mt-4 font-serif text-[clamp(3.2rem,8vw,6.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-espresso"
+          />
 
           <p className="hero-rise-delay-2 mt-4 font-serif text-[clamp(1.25rem,2.4vw,1.65rem)] font-normal text-burgundy">
             Rooms, Restaurant &amp; Madira Bar
@@ -175,7 +180,7 @@ export function Home() {
       </section>
 
       {/* 3. Deep Royal Garnet Band — Restaurant & Madira Bar */}
-      <section className="on-dark bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
+      <section className="on-dark warm-gradient-band bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="left" className="flex flex-col items-start lg:col-span-5">
@@ -287,7 +292,7 @@ export function Home() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-            <Reveal variant="curtain" className="flex lg:col-span-4">
+            <Reveal variant="focus" className="flex lg:col-span-4">
               <Link
                 to="/gallery"
                 className="group w-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -304,7 +309,7 @@ export function Home() {
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              <Reveal variant="card" delayMs={70} className="sm:col-span-2">
+              <Reveal variant="focus" delayMs={80} className="sm:col-span-2">
                 <Link
                   to="/gallery"
                   className="group block overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -319,7 +324,7 @@ export function Home() {
                   />
                 </Link>
               </Reveal>
-              <Reveal variant="card" delayMs={140}>
+              <Reveal variant="focus" delayMs={150}>
                 <Link
                   to="/gallery"
                   className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -334,7 +339,7 @@ export function Home() {
                   />
                 </Link>
               </Reveal>
-              <Reveal variant="card" delayMs={210}>
+              <Reveal variant="focus" delayMs={220}>
                 <Link
                   to="/gallery"
                   className="group block h-full overflow-hidden rounded-3xl border border-stone-border bg-charcoal"
@@ -355,7 +360,7 @@ export function Home() {
       </section>
 
       {/* 6. Deep Royal Garnet Band — Visit Us & Map */}
-      <section className="on-dark bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
+      <section className="on-dark warm-gradient-band bg-charcoal py-20 sm:py-24 text-[#FBF4E8]">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">

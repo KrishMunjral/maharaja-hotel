@@ -1,7 +1,7 @@
 export const EASE_SETTLE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 export const EASE_SPRING = 'cubic-bezier(0.2, 1.5, 0.35, 1)';
 
-export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'curtain' | 'row' | 'card';
+export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'curtain' | 'focus' | 'row' | 'card';
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -267,5 +267,109 @@ export function mountElasticScroll(
     controller?.abort();
     reset();
     root.classList.remove('elastic');
+  };
+}
+
+/**
+ * Universal rAF scroll parallax for hero photography wrappers (`[data-parallax]`).
+ * Works reliably on Android WebView & Safari even where CSS scroll-timeline is unsupported.
+ */
+export function mountHeroParallax(): () => void {
+  if (typeof window === 'undefined' || prefersReducedMotion()) return () => {};
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+  if (!nodes.length) return () => {};
+
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const y = window.scrollY;
+    const vh = window.innerHeight || 800;
+    for (const el of nodes) {
+      if (y > vh * 1.4) continue;
+      const speed = Number(el.dataset.parallax) || 0.14;
+      const offset = Math.min(90, Math.max(-20, y * speed));
+      const scale = 1 + Math.min(0.05, (y / vh) * 0.04);
+      el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    }
+  };
+
+  const onScroll = () => {
+    if (!rafId) rafId = window.requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  return () => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    if (rafId) window.cancelAnimationFrame(rafId);
+    for (const el of nodes) el.style.transform = '';
+  };
+}
+
+/**
+ * Subtle magnetic pointer pull (max ±5px) for luxury primary CTAs on fine-pointer desktops.
+ * Zero React re-renders; cleanly bypassed on touch/mobile and reduced-motion.
+ */
+export function mountMagneticButtons(): () => void {
+  if (
+    typeof window === 'undefined' ||
+    prefersReducedMotion() ||
+    !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    return () => {};
+  }
+
+  let activeBtn: HTMLElement | null = null;
+  let rafId = 0;
+
+  const resetBtn = (btn: HTMLElement | null) => {
+    if (!btn) return;
+    btn.style.translate = '';
+  };
+
+  const onPointerMove = (e: PointerEvent) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+      '.btn-primary, .btn-ivory'
+    );
+    if (!target || target.hasAttribute('disabled')) {
+      if (activeBtn) {
+        resetBtn(activeBtn);
+        activeBtn = null;
+      }
+      return;
+    }
+
+    if (activeBtn && activeBtn !== target) resetBtn(activeBtn);
+    activeBtn = target;
+
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafId) window.cancelAnimationFrame(rafId);
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      const rect = target.getBoundingClientRect();
+      const dx = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const dy = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      const tx = Math.max(-5, Math.min(5, dx * 4.5));
+      const ty = Math.max(-3.5, Math.min(3.5, dy * 3.2));
+      target.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+    });
+  };
+
+  const onPointerLeave = () => {
+    resetBtn(activeBtn);
+    activeBtn = null;
+  };
+
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  return () => {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    resetBtn(activeBtn);
+    document.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointerleave', onPointerLeave);
   };
 }
