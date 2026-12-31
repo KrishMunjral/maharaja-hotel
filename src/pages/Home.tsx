@@ -253,12 +253,19 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 items-stretch gap-4 md:grid-cols-4">
             {HOME_FACILITIES.map(({ icon: Icon, label }, idx) => (
-              <Reveal key={label} variant="row" delayMs={idx * 45}>
-                <div className="flex items-center gap-3.5 rounded-2xl border border-stone-border bg-paper px-5 py-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-espresso/30">
-                  <Icon className="h-[18px] w-[18px] shrink-0 text-burgundy" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="font-serif text-[21px] leading-snug text-espresso">{label}</span>
+              <Reveal key={label} variant="row" delayMs={idx * 45} className="flex h-full">
+                <div className="flex h-full min-h-[78px] w-full items-center gap-3.5 rounded-2xl border border-stone-border bg-paper px-4 py-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-espresso/30 sm:px-5">
+                  <span
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                  </span>
+                  <span className="font-serif text-[19px] leading-snug text-espresso sm:text-[21px]">
+                    {label}
+                  </span>
                 </div>
               </Reveal>
             ))}

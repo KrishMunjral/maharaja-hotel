@@ -162,13 +162,15 @@
     border-radius: 99px;
     background-color: currentColor;
     transform-origin: left center;
-    transform: scaleX(0.32);
-    transition: transform 0.34s var(--ease-settle);
+    transform: scaleX(1);
+    opacity: 0.65;
+    transition: opacity 0.24s var(--ease-settle), height 0.24s var(--ease-settle);
   }
 
   .link-underline:hover::after,
   .link-underline:focus-visible::after {
-    transform: scaleX(1);
+    opacity: 1;
+    height: 2px;
   }
 
   .field-input {
@@ -206,7 +208,7 @@
   );
 }
 
-/* Refined animated champagne-brass & warm sandstone architectural frieze (replaces red criss-cross) */
+/* Mathematically exact inline SVG jali lattice (dot sits dead-center at 24,11 on the X crossing) */
 .jali-band {
   position: relative;
   height: 22px;
@@ -222,10 +224,8 @@
   inset: 0;
   left: -48px;
   width: calc(100% + 96px);
-  background-image:
-    radial-gradient(circle at 24px 11px, rgba(158, 116, 50, 0.82) 2px, transparent 2.5px),
-    linear-gradient(135deg, transparent 45%, rgba(182, 137, 59, 0.42) 46%, rgba(182, 137, 59, 0.42) 48.5%, transparent 49.5%),
-    linear-gradient(45deg, transparent 45%, rgba(182, 137, 59, 0.42) 46%, rgba(182, 137, 59, 0.42) 48.5%, transparent 49.5%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 0L48 22M48 0L0 22' stroke='%23b6893b' stroke-opacity='0.48' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='11' r='2.1' fill='%239e7432' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
   background-size: 48px 22px;
   animation: jaliGlide 18s linear infinite;
 }
@@ -236,10 +236,7 @@
 }
 
 .jali-band-dark::before {
-  background-image:
-    radial-gradient(circle at 24px 11px, rgba(223, 192, 131, 0.82) 2px, transparent 2.5px),
-    linear-gradient(135deg, transparent 45%, rgba(223, 192, 131, 0.32) 46%, rgba(223, 192, 131, 0.32) 48.5%, transparent 49.5%),
-    linear-gradient(45deg, transparent 45%, rgba(223, 192, 131, 0.32) 46%, rgba(223, 192, 131, 0.32) 48.5%, transparent 49.5%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 0L48 22M48 0L0 22' stroke='%23dfc083' stroke-opacity='0.36' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='11' r='2.1' fill='%23dfc083' fill-opacity='0.88'/%3E%3C/svg%3E");
 }
 
 /* Three-line animated hamburger button */

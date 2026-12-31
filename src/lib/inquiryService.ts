@@ -8,6 +8,8 @@ export interface ReservationInquiryPayload {
   checkOut: string;
   adults: string;
   children: string;
+  age?: string;
+  consent?: boolean;
   inquiryType: string;
   roomCategory: string;
   notes: string;

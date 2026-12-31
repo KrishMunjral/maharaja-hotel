@@ -154,8 +154,8 @@ export function Dining() {
                 seating, and an illuminated bar counter for evening gatherings.
               </p>
               <p className="mt-4 text-[13px] leading-relaxed text-[#C7BCB0]">
-                Welcoming evening guests and hotel residents with comfortable booth and table
-                seating.
+                Alcohol service strictly for guests aged 18+ with valid government-issued photo
+                ID, in accordance with Rajasthan Excise regulations. Closed on notified dry days.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

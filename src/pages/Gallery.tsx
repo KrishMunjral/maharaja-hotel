@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/hotelData';
-import { captureFlipPositions, lockBackgroundScroll, playFlipReflow } from '../lib/motion';
+import { captureFlipPositions, playFlipReflow } from '../lib/motion';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { ImageLightbox } from '../components/ImageLightbox';
 
 const CATEGORIES: Array<'All' | GalleryCategory> = [
   'All',
@@ -27,7 +26,6 @@ export function Gallery() {
   const [activeCategory, setActiveCategory] = useState<'All' | GalleryCategory>('All');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const flipBeforeRef = useRef<Map<string, DOMRect> | null>(null);
 
@@ -54,42 +52,9 @@ export function Gallery() {
     window.setTimeout(() => openerRef.current?.focus({ preventScroll: true }), 0);
   }, []);
 
-  const showPrev = useCallback(() => {
-    setSelectedIndex((curr) => {
-      if (curr === null) return null;
-      return (curr - 1 + visibleItems.length) % visibleItems.length;
-    });
-  }, [visibleItems.length]);
-
-  const showNext = useCallback(() => {
-    setSelectedIndex((curr) => {
-      if (curr === null) return null;
-      return (curr + 1) % visibleItems.length;
-    });
-  }, [visibleItems.length]);
-
   useEffect(() => {
     setSelectedIndex(null);
   }, [activeCategory]);
-
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const unlock = lockBackgroundScroll();
-    closeBtnRef.current?.focus({ preventScroll: true });
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      unlock();
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [selectedIndex, closeLightbox, showPrev, showNext]);
-
-  const selectedItem = selectedIndex !== null ? visibleItems[selectedIndex] : null;
 
   return (
     <div>
@@ -192,86 +157,12 @@ export function Gallery() {
         </div>
       </section>
 
-      {/* Fullscreen Accessible Lightbox (portaled to body with full background lock) */}
-      {selectedItem && selectedIndex !== null &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedItem.title}
-            onClick={closeLightbox}
-            onTouchMove={(e) => e.preventDefault()}
-            onWheel={(e) => e.preventDefault()}
-            className="drawer-backdrop on-dark fixed inset-0 z-[90] flex touch-none select-none overscroll-none flex-col justify-between bg-[#191613]/95 p-4 sm:p-8 text-[#F5F0E8]"
-          >
-            {/* Top Bar */}
-            <div
-              className="flex items-center justify-between gap-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div>
-                <p className="eyebrow-dark tabular-nums">
-                  {selectedItem.category} · {selectedIndex + 1} / {visibleItems.length}
-                </p>
-                <h2 className="mt-1 font-serif text-xl sm:text-2xl text-[#F5F0E8]">
-                  {selectedItem.title}
-                </h2>
-              </div>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Close fullscreen gallery viewer"
-                className="drawer-close inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F5F0E8]/30 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Center Image Stage */}
-            <div
-              className="relative my-4 flex flex-1 items-center justify-center overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {visibleItems.length > 1 && (
-                <button
-                  type="button"
-                  onClick={showPrev}
-                  aria-label="Previous photograph"
-                  className="absolute left-0 sm:left-2 z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-              )}
-
-              <img
-                src={selectedItem.src}
-                alt={selectedItem.alt}
-                className="max-h-[72vh] max-w-full rounded-xl object-contain border border-[#F5F0E8]/15"
-              />
-
-              {visibleItems.length > 1 && (
-                <button
-                  type="button"
-                  onClick={showNext}
-                  aria-label="Next photograph"
-                  className="absolute right-0 sm:right-2 z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5F0E8]/30 bg-charcoal/80 text-[#F5F0E8] transition-colors hover:border-brass-light hover:text-brass-light"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              )}
-            </div>
-
-            {/* Footer Caption */}
-            <div
-              className="flex items-center justify-between gap-4 border-t border-[#F5F0E8]/15 pt-4 text-[12px] text-[#C7BCB0]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <p>{selectedItem.alt}</p>
-            </div>
-          </div>,
-          document.body
-        )}
+      <ImageLightbox
+        items={visibleItems}
+        index={selectedIndex}
+        onClose={closeLightbox}
+        onChangeIndex={setSelectedIndex}
+      />
     </div>
   );
 }

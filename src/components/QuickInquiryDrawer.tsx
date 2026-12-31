@@ -57,6 +57,8 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
   const [checkIn, setCheckIn] = useState<string>('');
   const [checkOut, setCheckOut] = useState<string>('');
   const [guests, setGuests] = useState<number>(2);
+  const [age, setAge] = useState('');
+  const [consent, setConsent] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -150,6 +152,17 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
       setError('Please enter a valid phone number.');
       return;
     }
+    const numericAge = Number(age);
+    if (!age || !Number.isFinite(numericAge) || numericAge < 1 || numericAge > 120) {
+      setError('Please enter the primary guest age.');
+      return;
+    }
+    if (mode === 'stay' && numericAge < 18) {
+      setError(
+        'Primary guest must be 18 or older to make a room booking. For minor guests, please book through a parent or legal guardian.'
+      );
+      return;
+    }
     if (mode === 'stay') {
       if (!checkIn || !checkOut) {
         setError('Please choose both check-in and check-out dates.');
@@ -159,6 +172,10 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
         setError('Check-out date must be after check-in.');
         return;
       }
+    }
+    if (!consent) {
+      setError('Please accept the Privacy & Security policy before continuing.');
+      return;
     }
 
     setStep('review');
@@ -177,6 +194,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
             ? [`Estimated room tariff: ${formatINR(estimatedTotal)} (excl. applicable taxes)`]
             : []),
           `Name: ${cleanText(name, 80)}`,
+          `Primary guest age: ${age}`,
           `Phone: ${cleanText(phone, 24)}`,
           ...(cleanText(note, 220) ? [`Notes: ${cleanText(note, 220)}`] : []),
           ``,
@@ -187,6 +205,7 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
           `Guests: ${guests}`,
           ...(checkIn ? [`Preferred date: ${formatReadableDate(checkIn)}`] : []),
           `Name: ${cleanText(name, 80)}`,
+          `Primary guest age: ${age}`,
           `Phone: ${cleanText(phone, 24)}`,
           ...(cleanText(note, 220) ? [`Notes: ${cleanText(note, 220)}`] : []),
           ``,
@@ -498,24 +517,46 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                       </div>
                     )}
 
-                    <div>
-                      <label
-                        htmlFor="qi-name"
-                        className="mb-1.5 block text-[13px] font-medium text-espresso"
-                      >
-                        Guest name
-                      </label>
-                      <input
-                        id="qi-name"
-                        type="text"
-                        autoComplete="name"
-                        maxLength={80}
-                        placeholder="Full name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="field-input"
-                        required
-                      />
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="col-span-2">
+                        <label
+                          htmlFor="qi-name"
+                          className="mb-1.5 block text-[13px] font-medium text-espresso"
+                        >
+                          Guest name
+                        </label>
+                        <input
+                          id="qi-name"
+                          type="text"
+                          autoComplete="name"
+                          maxLength={80}
+                          placeholder="Full name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className="field-input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="qi-age"
+                          className="mb-1.5 block text-[13px] font-medium text-espresso"
+                        >
+                          Age
+                        </label>
+                        <input
+                          id="qi-age"
+                          type="number"
+                          inputMode="numeric"
+                          min={mode === 'stay' ? 18 : 1}
+                          max={120}
+                          placeholder={mode === 'stay' ? '18+' : 'Age'}
+                          value={age}
+                          onChange={(e) => setAge(e.target.value)}
+                          className="field-input px-3 tabular-nums"
+                          required
+                        />
+                      </div>
                     </div>
 
                     <div>
@@ -555,6 +596,27 @@ export function InquiryDrawerProvider({ children }: { children: React.ReactNode 
                         className="field-input min-h-[72px] resize-none py-2.5"
                       />
                     </div>
+
+                    <label className="flex cursor-pointer items-start gap-2.5 text-[12px] leading-relaxed text-umber">
+                      <input
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => setConsent(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#6D1D2C]"
+                        required
+                      />
+                      <span>
+                        I agree to the{' '}
+                        <Link
+                          to="/privacy"
+                          onClick={closeDrawer}
+                          className="font-medium text-burgundy underline underline-offset-2"
+                        >
+                          Privacy &amp; Security Policy
+                        </Link>{' '}
+                        and consent to Maharaja Hotel contacting me about this inquiry.
+                      </span>
+                    </label>
 
                     {error && (
                       <p

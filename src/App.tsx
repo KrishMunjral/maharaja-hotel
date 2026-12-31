@@ -9,6 +9,8 @@ import { Gallery } from './pages/Gallery';
 import { Facilities } from './pages/Facilities';
 import { Location } from './pages/Location';
 import { Contact } from './pages/Contact';
+import { Faq } from './pages/Faq';
+import { PrivacySecurity } from './pages/PrivacySecurity';
 import { NotFound } from './pages/NotFound';
 
 export default function App() {
@@ -24,6 +26,9 @@ export default function App() {
           <Route path="/facilities" element={<Facilities />} />
           <Route path="/location" element={<Location />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/privacy" element={<PrivacySecurity />} />
+          <Route path="/security" element={<PrivacySecurity />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>

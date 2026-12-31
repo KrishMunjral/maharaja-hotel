@@ -1,10 +1,42 @@
+import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Star } from 'lucide-react';
 import { assetUrl, HOTEL } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
+import { ImageLightbox, LightboxImage } from '../components/ImageLightbox';
+import { GuestReviews } from '../components/GuestReviews';
+
+const ABOUT_PHOTOS: LightboxImage[] = [
+  {
+    src: assetUrl('images/exterior-facade.webp'),
+    alt: 'Daylight facade of Maharaja Hotel Sri Ganganagar along Suratgarh Road',
+    title: 'Hotel Facade — Suratgarh Road',
+    category: 'Exterior',
+  },
+  {
+    src: assetUrl('images/restaurant-hall.webp'),
+    alt: 'Restaurant dining area with carved jali screens and burgundy booths',
+    title: 'In-House Restaurant Hall',
+    category: 'Dining',
+  },
+  {
+    src: assetUrl('images/room-super-deluxe.webp'),
+    alt: 'Super Deluxe guest room interior at Maharaja Hotel Sri Ganganagar',
+    title: 'Super Deluxe Room',
+    category: 'Rooms',
+  },
+];
 
 export function About() {
+  const [photoIdx, setPhotoIdx] = useState<number | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+
+  const closePhoto = useCallback(() => {
+    setPhotoIdx(null);
+    window.setTimeout(() => openerRef.current?.focus({ preventScroll: true }), 0);
+  }, []);
+
   usePageMeta({
     title: 'About Us | Maharaja Hotel, Sri Ganganagar',
     description:
@@ -78,35 +110,29 @@ export function About() {
 
             <Reveal className="lg:col-span-6" delayMs={100}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal sm:col-span-2">
-                  <img
-                    src={assetUrl('images/exterior-facade.webp')}
-                    alt="Daylight facade of Maharaja Hotel Sri Ganganagar along Suratgarh Road"
-                    width={1100}
-                    height={792}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal">
-                  <img
-                    src={assetUrl('images/restaurant-hall.webp')}
-                    alt="Restaurant dining area with carved jali screens and burgundy booths"
-                    width={1024}
-                    height={683}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-stone-border bg-charcoal">
-                  <img
-                    src={assetUrl('images/room-super-deluxe.webp')}
-                    alt="Super Deluxe guest room interior at Maharaja Hotel Sri Ganganagar"
-                    width={1200}
-                    height={800}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
+                {ABOUT_PHOTOS.map((photo, idx) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={(e) => {
+                      openerRef.current = e.currentTarget;
+                      setPhotoIdx(idx);
+                    }}
+                    aria-label={`View fullscreen: ${photo.title}`}
+                    className={`group overflow-hidden rounded-2xl border border-stone-border bg-charcoal text-left focus-visible:outline-offset-4 ${
+                      idx === 0 ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={idx === 0 ? 1100 : 1200}
+                      height={idx === 0 ? 792 : 800}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
+                    />
+                  </button>
+                ))}
               </div>
             </Reveal>
           </div>
@@ -184,8 +210,17 @@ export function About() {
               </p>
             </Reveal>
           </div>
+
+          <GuestReviews />
         </div>
       </section>
+
+      <ImageLightbox
+        items={ABOUT_PHOTOS}
+        index={photoIdx}
+        onClose={closePhoto}
+        onChangeIndex={setPhotoIdx}
+      />
     </div>
   );
 }

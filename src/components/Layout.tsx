@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { HOTEL, NAV_LINKS } from '../data/hotelData';
+import { HOTEL, LEGAL_LINKS, NAV_LINKS } from '../data/hotelData';
 import { mountElasticScroll } from '../lib/motion';
 import { BrandMark } from './BrandMark';
 import { FloatingMotes } from './FloatingMotes';
-import { GoogleMapsIcon } from './GoogleMapsIcon';
 import { useInquiryDrawer } from './QuickInquiryDrawer';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -13,7 +12,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const [headerHidden, setHeaderHidden] = useState(false);
-  const lastScrollYRef = useRef(0);
+  const anchorYRef = useRef(0);
+  const lastDirRef = useRef<'up' | 'down'>('up');
+  const lastRawYRef = useRef(0);
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -22,7 +23,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setMenuOpen(false);
     setHeaderHidden(false);
-    lastScrollYRef.current = 0;
+    anchorYRef.current = 0;
+    lastRawYRef.current = 0;
+    lastDirRef.current = 'up';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
 
@@ -40,18 +43,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
         return;
       }
       const currentY = Math.max(0, window.scrollY);
-      const prevY = lastScrollYRef.current;
-      const delta = currentY - prevY;
+      const step = currentY - lastRawYRef.current;
 
       if (currentY <= 72) {
         setHeaderHidden(false);
-      } else if (delta > 6) {
-        setHeaderHidden(true);
-      } else if (delta < -4) {
-        setHeaderHidden(false);
+        anchorYRef.current = currentY;
+        lastDirRef.current = 'up';
+      } else if (step !== 0) {
+        const dir: 'up' | 'down' = step > 0 ? 'down' : 'up';
+        if (dir !== lastDirRef.current) {
+          anchorYRef.current = lastRawYRef.current;
+          lastDirRef.current = dir;
+        }
+        const traveled = currentY - anchorYRef.current;
+        if (traveled > 18) {
+          setHeaderHidden(true);
+          anchorYRef.current = currentY;
+        } else if (traveled < -14) {
+          setHeaderHidden(false);
+          anchorYRef.current = currentY;
+        }
       }
 
-      lastScrollYRef.current = currentY;
+      lastRawYRef.current = currentY;
     };
 
     const onScroll = () => {
@@ -176,27 +190,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className="dropdown-menu-enter xl:hidden absolute right-4 sm:right-8 top-[calc(100%+10px)] z-[85] w-[min(calc(100vw-2rem),340px)] rounded-3xl border border-stone-border bg-paper p-5 text-espresso shadow-[0_24px_60px_-20px_rgba(35,30,26,0.28)]"
             >
               <ul className="grid grid-cols-2 gap-1.5">
-                {NAV_LINKS.map((link, idx) => (
+                {[...NAV_LINKS, ...LEGAL_LINKS].map((link, idx) => (
                   <li
                     key={link.to}
                     className="mobile-drawer-item"
-                    style={{ animationDelay: `${idx * 24}ms` }}
+                    style={{ animationDelay: `${idx * 20}ms` }}
                   >
                     <NavLink
                       to={link.to}
                       end={link.to === '/'}
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex min-h-[44px] items-center justify-between rounded-2xl px-3.5 py-2.5 text-[15px] transition-colors ${
+                        `flex min-h-[42px] items-center justify-between rounded-2xl px-3.5 py-2 text-[14px] transition-colors ${
                           isActive
                             ? 'bg-alabaster font-medium text-brass-text'
                             : 'text-espresso hover:bg-ivory hover:text-brass-text'
                         }`
                       }
                     >
-                      <span className="font-serif text-[21px] leading-none">{link.label}</span>
+                      <span className="font-serif text-[19px] leading-none">{link.label}</span>
                       <span className="text-[11px] font-medium text-brass-text tabular-nums">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                     </NavLink>
                   </li>
@@ -244,82 +258,44 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <footer ref={footerRef} className="on-dark bg-charcoal text-[#FBF4E8]">
         <div className="jali-band jali-band-dark" aria-hidden="true" />
-        <div className="container-editorial py-16 lg:py-20">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-            <div className="md:col-span-5 space-y-5">
-              <Link to="/" className="brand-link inline-flex">
-                <span className="brand-motion inline-flex">
-                  <BrandMark inverted />
-                </span>
-              </Link>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => openDrawer({ mode: 'stay' })}
-                  className="btn-ivory px-6"
-                >
-                  Send inquiry
-                </button>
-                <a
-                  href={HOTEL.mapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-light px-6"
-                >
-                  <GoogleMapsIcon className="h-4 w-4 text-[#EADCC8]" />
-                  <span>Directions</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="md:col-span-3">
-              <p className="eyebrow-dark mb-4">Explore</p>
-              <ul className="grid grid-cols-2 md:grid-cols-1 gap-y-1 text-[14px] text-[#EADCC8]">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="inline-flex min-h-[40px] items-center hover:text-[#FBF4E8] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-4 space-y-4">
-              <p className="eyebrow-dark">Direct contact</p>
-              <ul className="space-y-3 text-[14px] text-[#EADCC8]">
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-[#CBB6A0] shrink-0 mt-1" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{HOTEL.fullAddress}</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-[#CBB6A0] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  <a
-                    href={HOTEL.phoneHref}
-                    className="tabular-nums hover:text-[#FBF4E8] transition-colors"
+        <div className="container-editorial py-10 lg:py-12">
+          <nav aria-label="Footer navigation">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-[#EADCC8]">
+              {[...NAV_LINKS, ...LEGAL_LINKS].map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-[38px] items-center hover:text-[#FBF4E8] transition-colors"
                   >
-                    {HOTEL.phoneDisplay} ({HOTEL.phoneIntl})
-                  </a>
+                    {link.label}
+                  </Link>
                 </li>
-                <li className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#CBB6A0] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  <a
-                    href={`mailto:${HOTEL.email}`}
-                    className="break-all hover:text-[#FBF4E8] transition-colors"
-                  >
-                    {HOTEL.email}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+              ))}
+            </ul>
+          </nav>
 
-          <div className="mt-14 flex flex-col gap-3 border-t border-[#FBF4E8]/15 pt-6 text-[12px] text-[#CBB6A0] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-7 flex flex-col items-center gap-2 border-t border-[#FBF4E8]/15 pt-6 text-center text-[12px] text-[#CBB6A0] sm:flex-row sm:justify-between sm:text-left">
             <span>© {new Date().getFullYear()} Maharaja Hotel, Sri Ganganagar.</span>
-            <span className="tabular-nums">{HOTEL.plusCode}</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <a
+                href={HOTEL.phoneHref}
+                className="inline-flex items-center gap-1.5 tabular-nums hover:text-[#FBF4E8] transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>{HOTEL.phoneDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${HOTEL.email}`}
+                className="inline-flex items-center gap-1.5 break-all hover:text-[#FBF4E8] transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>{HOTEL.email}</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5 tabular-nums">
+                <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>{HOTEL.plusCode}</span>
+              </span>
+            </div>
           </div>
         </div>
       </footer>

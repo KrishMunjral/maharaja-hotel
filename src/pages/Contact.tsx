@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
@@ -21,6 +21,7 @@ import {
 
 interface FormState {
   name: string;
+  age: string;
   phone: string;
   email: string;
   checkIn: string;
@@ -30,6 +31,7 @@ interface FormState {
   inquiryType: 'Room Reservation' | 'Dining / Group Table';
   roomCategory: string;
   notes: string;
+  consent: boolean;
   website: string; // honeypot spam trap
 }
 
@@ -51,8 +53,14 @@ export function Contact() {
   const initialInquiryType =
     params.get('inquiry') === 'dining' ? 'Dining / Group Table' : 'Room Reservation';
 
+  const roomParam = params.get('room');
+  const initialRoom = ROOM_CATEGORIES.some((r) => r.name === roomParam)
+    ? (roomParam as string)
+    : ROOM_CATEGORIES[0].name;
+
   const [form, setForm] = useState<FormState>({
     name: '',
+    age: '',
     phone: '',
     email: '',
     checkIn: params.get('checkIn') ?? '',
@@ -60,8 +68,9 @@ export function Contact() {
     adults: params.get('adults') ?? '2',
     children: '0',
     inquiryType: initialInquiryType,
-    roomCategory: params.get('room') ?? '',
+    roomCategory: initialRoom,
     notes: '',
+    consent: false,
     website: '',
   });
 
@@ -89,6 +98,12 @@ export function Contact() {
     const emailClean = sanitizeField(form.email, 160);
 
     if (nameClean.length < 2) next.name = 'Please enter the guest full name (at least 2 characters).';
+    const numericAge = Number(form.age);
+    if (!form.age || !Number.isFinite(numericAge) || numericAge < 1 || numericAge > 120) {
+      next.age = 'Please enter the primary guest age.';
+    } else if (isRoomInquiry && numericAge < 18) {
+      next.age = 'Primary guest must be 18 or older to make a room booking.';
+    }
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
       next.phone = 'Please enter a valid 10–15 digit phone number.';
     }
@@ -101,11 +116,17 @@ export function Contact() {
         : 'Please select your preferred date.';
     }
     if (isRoomInquiry) {
+      if (!form.roomCategory) {
+        next.roomCategory = 'Please select a room category.';
+      }
       if (!form.checkOut) {
         next.checkOut = 'Please select a check-out date.';
       } else if (form.checkIn && form.checkOut <= form.checkIn) {
         next.checkOut = 'Check-out date must be after check-in date.';
       }
+    }
+    if (!form.consent) {
+      next.consent = 'Please confirm consent under our Privacy & Security policy.';
     }
     return next;
   };
@@ -155,6 +176,8 @@ export function Contact() {
         checkOut: isRoomInquiry ? form.checkOut : '',
         adults: form.adults,
         children: form.children,
+        age: form.age,
+        consent: form.consent,
         inquiryType: form.inquiryType,
         roomCategory: isRoomInquiry ? form.roomCategory : '',
         notes: sanitizeField(form.notes, 1000),
@@ -432,8 +455,8 @@ export function Contact() {
                     </div>
                   </fieldset>
 
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
+                    <div className="sm:col-span-5">
                       <label
                         htmlFor="name"
                         className="mb-2 block text-[11px] font-medium uppercase tracking-wideLabel text-espresso"
@@ -460,7 +483,35 @@ export function Contact() {
                       )}
                     </div>
 
-                    <div>
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="age"
+                        className="mb-2 block text-[11px] font-medium uppercase tracking-wideLabel text-espresso"
+                      >
+                        Age *
+                      </label>
+                      <input
+                        id="age"
+                        type="number"
+                        inputMode="numeric"
+                        min={isRoomInquiry ? 18 : 1}
+                        max={120}
+                        required
+                        value={form.age}
+                        onChange={(e) => update('age', e.target.value)}
+                        aria-invalid={Boolean(errors.age)}
+                        aria-describedby={errors.age ? 'age-error' : undefined}
+                        className="field-input px-3 tabular-nums"
+                        placeholder={isRoomInquiry ? '18+' : 'Age'}
+                      />
+                      {errors.age && (
+                        <p id="age-error" className="mt-1.5 text-[12px] text-burgundy">
+                          {errors.age}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="sm:col-span-5">
                       <label
                         htmlFor="phone"
                         className="mb-2 block text-[11px] font-medium uppercase tracking-wideLabel text-espresso"
@@ -613,21 +664,25 @@ export function Contact() {
                           htmlFor="roomCategory"
                           className="mb-2 block text-[11px] font-medium uppercase tracking-wideLabel text-espresso"
                         >
-                          Room Category
+                          Room Category *
                         </label>
                         <select
                           id="roomCategory"
+                          required
                           value={form.roomCategory}
                           onChange={(e) => update('roomCategory', e.target.value)}
+                          aria-invalid={Boolean(errors.roomCategory)}
                           className="field-input"
                         >
-                          <option value="">No preference</option>
                           {ROOM_CATEGORIES.map((room) => (
                             <option key={room.id} value={room.name}>
                               {room.name} — {formatINR(room.priceSingle)}+
                             </option>
                           ))}
                         </select>
+                        {errors.roomCategory && (
+                          <p className="mt-1.5 text-[12px] text-burgundy">{errors.roomCategory}</p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -648,6 +703,33 @@ export function Contact() {
                       className="field-input min-h-[116px] resize-y"
                       placeholder="Arrival time, extra bedding request, breakfast inclusion question, dietary note..."
                     />
+                  </div>
+
+                  <div>
+                    <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-umber">
+                      <input
+                        id="consent"
+                        type="checkbox"
+                        checked={form.consent}
+                        onChange={(e) => update('consent', e.target.checked)}
+                        aria-invalid={Boolean(errors.consent)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#6D1D2C]"
+                        required
+                      />
+                      <span>
+                        I agree to the{' '}
+                        <Link
+                          to="/privacy"
+                          className="font-medium text-burgundy underline underline-offset-4"
+                        >
+                          Privacy &amp; Security Policy
+                        </Link>{' '}
+                        and consent to Maharaja Hotel processing this inquiry to contact me. *
+                      </span>
+                    </label>
+                    {errors.consent && (
+                      <p className="mt-1.5 text-[12px] text-burgundy">{errors.consent}</p>
+                    )}
                   </div>
 
                   <div className="flex flex-col gap-4 border-t border-stone-border pt-6 sm:flex-row sm:items-center sm:justify-between">

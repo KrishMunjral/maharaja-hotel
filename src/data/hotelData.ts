@@ -68,6 +68,11 @@ export const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ] as const;
 
+export const LEGAL_LINKS = [
+  { to: '/faq', label: 'FAQ' },
+  { to: '/privacy', label: 'Privacy & Security' },
+] as const;
+
 export interface RoomPhoto {
   src: string;
   alt: string;
