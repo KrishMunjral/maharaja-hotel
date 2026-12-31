@@ -2,21 +2,16 @@ import React, { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
-  ArrowDown,
-  ArrowRight,
-  Check,
   CheckCircle2,
-  Copy,
+  ExternalLink,
   Mail,
+  MapPin,
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { assetUrl, formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
+import { formatINR, HOTEL, ROOM_CATEGORIES } from '../data/hotelData';
 import { usePageMeta } from '../lib/seo';
 import { SplitHeadline } from '../components/SplitHeadline';
-import { ArchCrest } from '../components/ArchCrest';
-import { GoogleMapsIcon } from '../components/GoogleMapsIcon';
-import { ImageLightbox } from '../components/ImageLightbox';
 import {
   buildVerifiedWhatsAppUrl,
   checkRateLimit,
@@ -83,27 +78,6 @@ export function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
-  const [copiedAddr, setCopiedAddr] = useState(false);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
-  const contactPhoto = [
-    {
-      src: assetUrl('images/exterior-facade.webp'),
-      alt: 'Daylight exterior facade of Maharaja Hotel on Suratgarh Road, Sri Ganganagar',
-      title: 'Maharaja Hotel — Suratgarh Road',
-      category: 'Exterior',
-    },
-  ];
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(HOTEL.fullAddress);
-      setCopiedAddr(true);
-      window.setTimeout(() => setCopiedAddr(false), 2200);
-    } catch {
-      setCopiedAddr(false);
-    }
-  };
 
   const whatsappUrl = buildVerifiedWhatsAppUrl(
     `Hello Maharaja Hotel Sri Ganganagar, I would like to inquire about a ${form.inquiryType.toLowerCase()}.`
@@ -230,194 +204,133 @@ export function Contact() {
 
   return (
     <div>
-      <section className="border-b border-stone-border bg-alabaster py-16 sm:py-20">
-        <div className="container-editorial text-center">
-          <ArchCrest />
-          <SplitHeadline
-            text="Contact us"
-            className="mt-4 font-serif text-[clamp(2.8rem,5.5vw,4.5rem)] leading-[1.04] text-espresso"
-            staggerMs={70}
-          />
-          <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-umber">
-            Call reception directly, get instant directions, or send a reservation inquiry below.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a href={HOTEL.phoneHref} className="btn-primary">
-              <Phone className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
-              <span className="tabular-nums">Call {HOTEL.phoneDisplay}</span>
-            </a>
-            <a href="#inquiry-form" className="btn-outline-dark bg-paper">
-              <span>Booking form</span>
-              <ArrowDown className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Instant 3-Second Contact Directory & Arch-Framed Property Photo */}
-      <section className="py-14 sm:py-20">
+      <section className="border-b border-stone-border bg-alabaster py-16 sm:py-24">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="space-y-7 lg:col-span-6">
-              <div className="border-b border-stone-border pb-7">
-                <h2 className="font-serif text-[clamp(1.9rem,3vw,2.5rem)] text-espresso">
-                  Reception
-                </h2>
-                <ul className="mt-4 space-y-2.5">
-                  <li>
-                    <a
-                      href={HOTEL.phoneHref}
-                      className="group inline-flex min-h-[48px] items-center gap-3.5 text-[20px] sm:text-[22px] font-semibold tabular-nums text-espresso transition-colors hover:text-burgundy"
-                    >
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy transition-colors group-hover:bg-burgundy group-hover:text-paper">
-                        <Phone className="h-5 w-5" strokeWidth={1.65} aria-hidden="true" />
-                      </span>
-                      <span>{HOTEL.phoneIntl}</span>
-                    </a>
-                  </li>
-                  {HOTEL.legacyPhones.map((lp) => (
-                    <li key={lp.href}>
-                      <a
-                        href={lp.href}
-                        className="group inline-flex min-h-[44px] items-center gap-3.5 text-[17px] font-medium tabular-nums text-espresso/90 transition-colors hover:text-burgundy"
-                      >
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy transition-colors group-hover:bg-burgundy group-hover:text-paper">
-                          <Phone className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
-                        </span>
-                        <span>{lp.display}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border-b border-stone-border pb-7">
-                <h2 className="font-serif text-[clamp(1.9rem,3vw,2.5rem)] text-espresso">
-                  Email
-                </h2>
-                <a
-                  href={`mailto:${HOTEL.email}`}
-                  className="group mt-4 inline-flex min-h-[48px] max-w-full items-center gap-3.5 text-[16px] sm:text-[18px] font-medium text-espresso transition-colors hover:text-burgundy"
-                >
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-alabaster text-burgundy transition-colors group-hover:bg-burgundy group-hover:text-paper">
-                    <Mail className="h-5 w-5" strokeWidth={1.65} aria-hidden="true" />
-                  </span>
-                  <span className="break-all">{HOTEL.email}</span>
-                </a>
-              </div>
-
-              {whatsappUrl && (
-                <div className="border-b border-stone-border pb-7">
-                  <h2 className="font-serif text-[clamp(1.9rem,3vw,2.5rem)] text-espresso">
-                    WhatsApp
-                  </h2>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-dark mt-4"
-                  >
-                    <MessageCircle className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                    <span>Message on WhatsApp</span>
-                  </a>
-                </div>
-              )}
-
-              <div className="text-[14px] leading-relaxed text-umber">
-                <p>
-                  <strong className="text-espresso">Check-in / Check-out:</strong>{' '}
-                  {HOTEL.checkInPolicyNote}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6 lg:col-span-6">
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(0)}
-                aria-label="Enlarge Maharaja Hotel exterior photo"
-                className="arch-frame group block w-full overflow-hidden bg-charcoal text-left focus-visible:outline-offset-8"
-              >
-                <img
-                  src={assetUrl('images/exterior-facade.webp')}
-                  alt="Daylight facade of Maharaja Hotel Sri Ganganagar along Suratgarh Road"
-                  width={1100}
-                  height={792}
-                  fetchPriority="high"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
-                />
-              </button>
-
-              <div className="space-y-2">
-                <h2 className="font-serif text-[clamp(1.9rem,3vw,2.5rem)] text-espresso">
-                  Maharaja Hotel
-                </h2>
-                <address className="not-italic text-[16px] leading-relaxed text-espresso">
-                  {HOTEL.fullAddress}
-                </address>
-                <p className="text-[14px] text-umber">{HOTEL.landmarkNote}</p>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={HOTEL.mapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <GoogleMapsIcon className="h-4 w-4 text-paper" />
-                  <span>Get directions</span>
-                  <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyAddress}
-                  className="btn-outline-dark"
-                >
-                  {copiedAddr ? (
-                    <>
-                      <Check className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                      <span>Copied address</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" aria-hidden="true" />
-                      <span>Copy address</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Full-width compact Interactive Map */}
-          <div className="mt-12 overflow-hidden rounded-3xl border border-stone-border bg-alabaster">
-            <iframe
-              title="Map showing Maharaja Hotel Sri Ganganagar"
-              src={HOTEL.mapsEmbedUrl}
-              className="aspect-[21/9] min-h-[260px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+          <div className="max-w-3xl">
+            <p className="eyebrow">Contact &amp; Reservations</p>
+            <SplitHeadline
+              text="Direct Reservation Inquiry"
+              className="mt-3 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.06] text-espresso"
+              staggerMs={60}
             />
-          </div>
-        </div>
-      </section>
-
-      {/* Online Reservation & Dining Inquiry Form */}
-      <section id="inquiry-form" className="border-t border-stone-border bg-alabaster py-16 sm:py-24">
-        <div className="container-editorial max-w-4xl">
-          <div className="mb-8 text-center">
-            <p className="eyebrow">Online Request</p>
-            <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] text-espresso">
-              Reservation &amp; Dining Inquiry
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-[14px] text-umber">
-              Published rates exclude applicable taxes. No payment is taken online — reception
-              confirms availability and final total directly.
+            <div className="hero-rule-draw mt-6 h-[1px] w-16 bg-brass" aria-hidden="true" />
+            <p className="mt-6 max-w-[62ch] text-[16px] leading-[1.72] text-umber">
+              Submit your stay or dining request below, or call the front desk directly at{' '}
+              <a
+                href={HOTEL.phoneHref}
+                className="font-medium text-burgundy underline underline-offset-4 tabular-nums"
+              >
+                {HOTEL.phoneDisplay}
+              </a>
+              . Bookings are not confirmed automatically until verified by Maharaja Hotel.
             </p>
           </div>
+        </div>
+      </section>
 
-          <div>
+      <section className="py-16 sm:py-24">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            {/* Contact Column */}
+            <div className="space-y-6 lg:col-span-4">
+              <div className="rounded-2xl border border-stone-border bg-alabaster p-7 space-y-6">
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+                  <div>
+                    <p className="eyebrow">Primary Telephone</p>
+                    <a
+                      href={HOTEL.phoneHref}
+                      className="mt-1 inline-block text-[20px] font-medium tabular-nums text-espresso hover:text-burgundy transition-colors"
+                    >
+                      {HOTEL.phoneDisplay}
+                    </a>
+                    <p className="text-[12px] text-umber tabular-nums">{HOTEL.phoneIntl}</p>
+                    <div className="mt-3 space-y-1 border-t border-stone-border/70 pt-2.5 text-[12px] text-umber">
+                      {HOTEL.legacyPhones.map((lp) => (
+                        <p key={lp.href}>
+                          {lp.label.replace(' (Legacy)', '')}:{' '}
+                          <a href={lp.href} className="tabular-nums text-espresso hover:text-burgundy">
+                            {lp.display}
+                          </a>
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 border-t border-stone-border pt-5">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="eyebrow">Email</p>
+                    <a
+                      href={`mailto:${HOTEL.email}`}
+                      className="mt-1 block break-all text-[14px] font-medium text-espresso hover:text-burgundy transition-colors"
+                    >
+                      {HOTEL.email}
+                    </a>
+                  </div>
+                </div>
+
+                {whatsappUrl && (
+                  <div className="flex items-start gap-3 border-t border-stone-border pt-5">
+                    <MessageCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-burgundy"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="eyebrow">WhatsApp</p>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline-dark mt-2 px-4 py-2 text-[11px]"
+                      >
+                        Message on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex items-start gap-3 border-t border-stone-border pt-5">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" aria-hidden="true" />
+                  <div>
+                    <p className="eyebrow">Address</p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-espresso">
+                      {HOTEL.fullAddress}
+                    </p>
+                    <a
+                      href={HOTEL.mapsDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-medium text-burgundy underline underline-offset-4 hover:text-espresso"
+                    >
+                      <span>Get Google Maps directions</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="border-t border-stone-border pt-5 text-[12px] leading-relaxed text-umber">
+                  <p>
+                    <strong className="text-espresso">Check-in / Check-out:</strong>{' '}
+                    {HOTEL.checkInPolicyNote}
+                  </p>
+                </div>
+              </div>
+
+              <div className="overflow-hidden rounded-2xl border border-stone-border bg-alabaster">
+                <iframe
+                  title="Map showing Maharaja Hotel Sri Ganganagar"
+                  src={HOTEL.mapsEmbedUrl}
+                  className="aspect-[4/3] w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </div>
+
+            {/* Form Column */}
+            <div className="lg:col-span-8">
               {result ? (
                 <div
                   role="status"
@@ -837,16 +750,10 @@ export function Contact() {
                   </div>
                 </form>
               )}
+            </div>
           </div>
         </div>
       </section>
-
-      <ImageLightbox
-        items={contactPhoto}
-        index={lightboxIdx}
-        onClose={() => setLightboxIdx(null)}
-        onChangeIndex={setLightboxIdx}
-      />
     </div>
   );
 }
