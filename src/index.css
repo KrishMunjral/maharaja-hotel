@@ -34,8 +34,9 @@
   --color-stone-muted: var(--primitive-stone-400);
   --color-espresso: var(--primitive-ink-850);
   --color-umber: var(--primitive-ink-600);
-  --color-on-dark: var(--primitive-ink-200);
-  --color-on-dark-muted: var(--primitive-ink-300);
+  --color-on-dark: #f5f0e8;
+  --color-on-dark-secondary: #d8cfc3;
+  --color-on-dark-muted: #b8aba0;
   --color-burgundy: var(--primitive-maroon-700);
   --color-burgundy-dark: var(--primitive-maroon-800);
   --color-burgundy-light: var(--primitive-maroon-600);
@@ -124,31 +125,31 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-editorial text-brass-text;
+    @apply text-[13px] font-medium tracking-[0.01em] text-brass-text;
   }
 
   .eyebrow-dark {
-    @apply text-[11px] font-medium uppercase tracking-editorial text-brass-light;
+    @apply text-[13px] font-medium tracking-[0.01em] text-brass-light;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2.5 bg-burgundy px-7 py-3 text-[12px] font-medium uppercase tracking-wideLabel text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] bg-burgundy px-6 py-2.5 text-[14px] font-medium text-paper transition-colors duration-200 hover:bg-burgundy-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline-dark {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-espresso/30 px-7 py-3 text-[12px] font-medium uppercase tracking-wideLabel text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-espresso/25 px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:border-burgundy hover:text-burgundy active:scale-[0.99];
   }
 
   .btn-outline-light {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-[#F5F0E8]/45 px-7 py-3 text-[12px] font-medium uppercase tracking-wideLabel text-[#F5F0E8] transition-colors duration-200 hover:border-brass-light hover:text-brass-light active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#F5F0E8]/35 px-6 py-2.5 text-[14px] font-medium text-[#F5F0E8] transition-colors duration-200 hover:border-[#F5F0E8]/70 hover:bg-[#F5F0E8]/10 active:scale-[0.99];
   }
 
   .btn-ivory {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2.5 bg-ivory px-7 py-3 text-[12px] font-medium uppercase tracking-wideLabel text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] bg-ivory px-6 py-2.5 text-[14px] font-medium text-espresso transition-colors duration-200 hover:bg-brass-pale active:scale-[0.99];
   }
 
   .link-underline {
-    @apply relative inline-flex min-h-[44px] items-center gap-2 text-[12px] font-medium uppercase tracking-wideLabel text-burgundy transition-colors duration-200 hover:text-espresso;
+    @apply relative inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-burgundy transition-colors duration-200 hover:text-espresso;
   }
 
   .link-underline::after {
@@ -160,8 +161,8 @@
     height: 1px;
     background-color: currentColor;
     transform-origin: left center;
-    transform: scaleX(0.38);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scaleX(0.35);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .link-underline:hover::after,
@@ -170,7 +171,7 @@
   }
 
   .field-input {
-    @apply min-h-[46px] w-full border border-stone-border bg-ivory/60 px-4 py-2.5 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:bg-paper focus:outline-none;
+    @apply min-h-[44px] w-full rounded-[2px] border border-stone-border bg-ivory/60 px-4 py-2 text-[15px] text-espresso placeholder:text-umber/70 transition-colors duration-150 focus:border-burgundy focus:bg-paper focus:outline-none;
   }
 }
 

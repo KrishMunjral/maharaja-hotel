@@ -447,12 +447,12 @@ export const NEARBY_LANDMARKS = [
   },
   {
     name: 'Gauri Shankar Mandir',
-    distance: '~9-min walk',
+    distance: '9-min walk',
     detail: 'Historic Hindu temple dedicated to Lord Shiva, cited in the Google Maps location summary.',
   },
   {
     name: 'Sri Ganganagar Junction Railway Station',
-    distance: '~3 km',
+    distance: '3 km',
     detail: 'Primary rail hub serving Sri Ganganagar, referenced directly on the Google Maps listing.',
   },
 ] as const;
