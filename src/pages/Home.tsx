@@ -97,7 +97,7 @@ export function Home() {
             href={HOTEL.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hero-rise-delay-2 mt-3 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper/80 px-4 py-1.5 text-[14px] font-medium text-umber transition-colors hover:text-burgundy"
+            className="hero-rise-delay-2 mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-[14px] font-medium text-umber transition-colors hover:text-burgundy"
           >
             <GoogleMapsIcon className="h-3.5 w-3.5 shrink-0 text-burgundy" />
             <span>Suratgarh Road, Sri Ganganagar</span>
@@ -167,7 +167,7 @@ export function Home() {
                     <button
                       type="button"
                       onClick={() => openDrawer({ mode: 'stay', room: room.name })}
-                      className="btn-outline-dark"
+                      className="btn-primary"
                     >
                       Book
                     </button>
@@ -196,7 +196,7 @@ export function Home() {
                 <button
                   type="button"
                   onClick={() => openDrawer({ mode: 'dining' })}
-                  className="btn-outline-light"
+                  className="btn-outline-light border-[#FBF4E8]/85 text-[#FBF4E8] hover:border-[#FBF4E8] hover:bg-[#FBF4E8]/15"
                 >
                   Table inquiry
                 </button>
@@ -283,7 +283,7 @@ export function Home() {
         <div className="container-editorial">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
             <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-espresso">
-              Inside Maharaja Hotel
+              Photos of Maharaja Hotel
             </h2>
             <Link to="/gallery" className="link-underline group shrink-0">
               <span>Open gallery</span>
@@ -402,35 +402,37 @@ export function Home() {
               </ul>
 
               <Reveal variant="up" delayMs={190}>
-                <div className="mt-7 flex flex-wrap gap-2.5">
+                <ul className="mt-7 space-y-2 border-t border-[#FBF4E8]/15 pt-5 text-[13px] text-[#EADCC8] tabular-nums">
                   {NEARBY_LANDMARKS.slice(1).map((lm) => (
-                    <span
-                      key={lm.name}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#FBF4E8]/20 bg-[#FBF4E8]/5 px-4 py-1.5 text-[13px] text-[#EADCC8] tabular-nums"
-                    >
+                    <li key={lm.name} className="flex items-center gap-2.5">
+                      <MapPin
+                        className="h-3.5 w-3.5 shrink-0 text-brass-light/85"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
                       <span>{lm.name.replace(' Railway Station', '')}</span>
                       <span className="text-brass-light">{lm.distance}</span>
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
                 <div className="mt-8 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openDrawer({ mode: 'stay' })}
+                    className="btn-ivory"
+                  >
+                    Reservation inquiry
+                  </button>
                   <a
                     href={HOTEL.mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-ivory"
+                    className="btn-outline-light border-[#FBF4E8]/85 text-[#FBF4E8] hover:border-[#FBF4E8] hover:bg-[#FBF4E8]/15"
                   >
-                    <GoogleMapsIcon className="h-4 w-4 text-burgundy" />
+                    <GoogleMapsIcon className="h-4 w-4 text-[#FBF4E8]" />
                     <span>Get directions</span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => openDrawer({ mode: 'stay' })}
-                    className="btn-outline-light"
-                  >
-                    Reservation inquiry
-                  </button>
                 </div>
               </Reveal>
             </div>
